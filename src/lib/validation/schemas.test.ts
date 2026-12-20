@@ -14,8 +14,8 @@ import {
 } from './schemas';
 
 test('loginSchema normalise email et accepte un mot de passe', () => {
-  const parsed = loginSchema.parse({ email: '  TEST@JobsInc.sn  ', password: 'secret123' });
-  assert.equal(parsed.email, 'test@jobsinc.sn');
+  const parsed = loginSchema.parse({ email: '  TEST@CapEmploi.sn  ', password: 'secret123' });
+  assert.equal(parsed.email, 'test@capemploi.sn');
   assert.equal(parsed.adminOnly, false);
 });
 

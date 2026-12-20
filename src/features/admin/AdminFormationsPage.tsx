@@ -49,7 +49,7 @@ export async function AdminFormationsPage() {
                   <td style={{ fontWeight: 600 }}>
                     {pathway.title}
                     <div className="text-muted" style={{ fontSize: 13 }}>
-                      {pathway.company?.name ?? 'JobsInc'}
+                      {pathway.company?.name ?? 'CAP EMPLOI'}
                     </div>
                   </td>
                   <td>{pathway.creator.name}</td>

@@ -1,15 +1,19 @@
-/* Design tokens JobsInc — couleurs, typographies. Source unique de vérité du design. */
+/* Design tokens CAP EMPLOI — charte graphique 2026. Source unique de vérité du design. */
 :root {
-  --color-primary: #ff6a00;
-  --color-primary-dark: #c24d00;
-  --color-primary-ink: #b04400;
-  --color-primary-soft: #fff1e6;
-  --color-primary-border: #ffc9a3;
+  --color-primary: #ffb003;
+  --color-primary-dark: #cc8d00;
+  --color-primary-ink: #5c3f00;
+  --color-primary-soft: #fbf2d5;
+  --color-primary-border: #f0d88a;
 
-  --color-ink: #2a2522;
-  --color-ink-soft: #44403c;
-  --color-muted: #5f5750;
-  --color-placeholder: #a8a29e;
+  --color-ink: #001d25;
+  --color-ink-soft: #1f3a40;
+  --color-muted: #4d646a;
+  --color-placeholder: #8aa0a5;
+
+  --color-accent: #00a585;
+  --color-accent-dark: #007a63;
+  --color-accent-soft: #e6f7f3;
 
   --color-border: #e7e5e4;
   --color-border-strong: #d6d3d1;
@@ -17,9 +21,9 @@
   --color-hover: #f5f5f4;
   --color-white: #fff;
 
-  /* --font-bricolage / --font-dm-sans sont injectées par next/font (voir app/layout.tsx) */
-  --font-display: var(--font-bricolage), sans-serif;
-  --font-body: var(--font-dm-sans), sans-serif;
+  /* --font-montserrat / --font-poppins sont injectées par next/font (voir app/layout.tsx) */
+  --font-display: var(--font-montserrat), sans-serif;
+  --font-body: var(--font-poppins), sans-serif;
 }
 
 /* Motion */

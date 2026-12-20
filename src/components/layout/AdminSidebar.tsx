@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -47,16 +46,12 @@ export function AdminSidebar({ counts = {} }: { counts?: AdminCounts }) {
       <Link
         href={routes.admin.dashboard}
         className="admin-brand"
-        aria-label="JobsInc administration"
+        aria-label="CAP EMPLOI administration"
       >
-        <Image
-          src="/logo.png"
-          alt="JobsInc"
-          width={132}
-          height={46}
-          className="admin-brand__logo"
-          priority
-        />
+        <span className="brand" aria-hidden="true">
+          <span className="brand__cap" style={{ fontSize: 28 }}>CAP</span>
+          <span className="brand__emploi" style={{ fontSize: 24 }}>EMPLOI</span>
+        </span>
       </Link>
       <p className="text-muted admin-sidebar__label">Administration</p>
       <div ref={navRef} className="admin-sidebar__nav">

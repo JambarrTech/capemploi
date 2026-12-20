@@ -60,11 +60,11 @@ export async function LoginPage() {
             >
               <strong>Comptes de démonstration</strong>
               <br />
-              Candidat : aminata@jobsinc.sn / Candidat123!
+              Candidat : candidat@capemploi.sn / Candidat123!
               <br />
               Entreprise : contact@terangadigital.sn / Entreprise123!
               <br />
-              Admin : admin@jobsinc.sn / Admin123!
+              Admin : admin@capemploi.sn / Admin123!
             </div>
           )}
         </div>

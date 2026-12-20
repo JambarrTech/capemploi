@@ -47,7 +47,7 @@ export function PathwayEvaluationPage({
           {pathway.title}
         </h1>
         <p className="text-muted" style={{ marginTop: 8 }}>
-          Par {pathway.companyName ?? 'JobsInc'} · étapes validées : {completion.validatedSteps}/
+          Par {pathway.companyName ?? 'CAP EMPLOI'} · étapes validées : {completion.validatedSteps}/
           {completion.totalSteps}
         </p>
       </div>

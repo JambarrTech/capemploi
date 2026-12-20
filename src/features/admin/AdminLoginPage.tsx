@@ -39,7 +39,7 @@ export async function AdminLoginPage() {
             >
               J
             </span>
-            JobsInc
+            CAP EMPLOI
           </div>
           <div style={{ marginTop: 32 }}>
             <Badge tone="soft">Accès réservé</Badge>
@@ -70,7 +70,7 @@ export async function AdminLoginPage() {
                 textDecoration: 'underline',
               }}
             >
-              Retour au site JobsInc
+              Retour au site CAP EMPLOI
             </Link>
           </p>
         </div>

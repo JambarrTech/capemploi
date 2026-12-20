@@ -109,7 +109,7 @@ function drawCentered(
 export async function buildCertificatePdf(data: CertificatePdfData): Promise<Uint8Array> {
   const pdf = await PDFDocument.create();
   pdf.setTitle(`Certificat ${toPdfText(data.code)} - ${toPdfText(data.pathwayTitle)}`);
-  pdf.setAuthor('JobsInc');
+  pdf.setAuthor('CAP EMPLOI');
   pdf.setSubject('Certificat de réussite à un parcours de formation pré-emploi');
 
   const page = pdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
@@ -138,7 +138,7 @@ export async function buildCertificatePdf(data: CertificatePdfData): Promise<Uin
 
   const maxTextWidth = PAGE_WIDTH - 170;
 
-  drawCentered(page, 'JOBSINC', 536, bold, 15);
+  drawCentered(page, 'CAP EMPLOI', 536, bold, 15);
   page.drawLine({
     start: { x: PAGE_WIDTH / 2 - 70, y: 526 },
     end: { x: PAGE_WIDTH / 2 + 70, y: 526 },
@@ -197,7 +197,7 @@ export async function buildCertificatePdf(data: CertificatePdfData): Promise<Uin
     color: BLACK,
   });
 
-  const companyName = data.companyName?.trim() || 'JobsInc';
+  const companyName = data.companyName?.trim() || 'CAP EMPLOI';
   const company = fitLines(companyName, bold, 275, 2, 12, 9);
   page.drawText('ENTREPRISE FORMATRICE', {
     x: 80,

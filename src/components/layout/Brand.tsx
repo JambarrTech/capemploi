@@ -1,19 +1,12 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
 
-/** Logo JobsInc (image `public/logo.png`), lien vers l'accueil. */
+/** Logo CAP EMPLOI (wordmark), lien vers l'accueil. */
 export function Brand() {
   return (
-    <Link href={routes.home} className="brand">
-      <Image
-        src="/logo.png"
-        alt="JobsInc"
-        width={144}
-        height={50}
-        className="brand__logo"
-        priority
-      />
+    <Link href={routes.home} className="brand" aria-label="CAP EMPLOI - Accueil">
+      <span className="brand__cap">CAP</span>
+      <span className="brand__emploi">EMPLOI</span>
     </Link>
   );
 }

@@ -18,7 +18,7 @@ test('buildCertificatePdf génère un PDF d’une page avec ses métadonnées', 
     score: 80,
     issuedAt: new Date('2026-12-20T12:00:00Z'),
     companyName: 'Jambarr Tech',
-    verificationUrl: 'https://jobsinc.sn/verification/ABCDEFGH2345',
+    verificationUrl: 'https://capemploi.sn/verification/ABCDEFGH2345',
   });
 
   assert.ok(bytes.length > 1000);
@@ -26,7 +26,7 @@ test('buildCertificatePdf génère un PDF d’une page avec ses métadonnées', 
 
   const pdf = await PDFDocument.load(bytes);
   assert.equal(pdf.getPageCount(), 1);
-  assert.equal(pdf.getAuthor(), 'JobsInc');
+  assert.equal(pdf.getAuthor(), 'CAP EMPLOI');
   assert.equal(pdf.getTitle(), 'Certificat ABCDEFGH2345 - Découvrir le monde professionnel');
 });
 
@@ -39,7 +39,7 @@ test('buildCertificatePdf supporte les textes longs et les caractères spéciaux
     score: 100,
     issuedAt: new Date('2026-12-20T12:00:00Z'),
     companyName: 'Entreprise partenaire au nom particulièrement long pour tester la mise en page',
-    verificationUrl: 'https://jobsinc.sn/verification/XYZ2345678AB',
+    verificationUrl: 'https://capemploi.sn/verification/XYZ2345678AB',
   });
 
   const pdf = await PDFDocument.load(bytes);

@@ -101,7 +101,7 @@ export async function CandidateCertificatesPage() {
                       {certificate.pathway.title}
                     </h2>
                     <p className="text-muted" style={{ marginTop: 4 }}>
-                      {certificate.pathway.company?.name ?? 'JobsInc'} · délivré le{' '}
+                      {certificate.pathway.company?.name ?? 'CAP EMPLOI'} · délivré le{' '}
                       {formatDateLong(certificate.issuedAt)}
                     </p>
                   </div>

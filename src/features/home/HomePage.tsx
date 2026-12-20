@@ -50,11 +50,10 @@ export async function HomePage() {
                 lineHeight: 1.05,
               }}
             >
-              Des offres vérifiées, du stage au CDI.
+              Donnez un cap à votre parcours.
             </h1>
             <p style={{ maxWidth: 560, marginTop: 20, fontSize: 'clamp(15px, 2.5vw, 18px)' }}>
-              Chaque entreprise s&apos;inscrit avec son NINEA. Vous postulez en quelques minutes,
-              sans intermédiaire.
+              Des offres vérifiées, des entreprises contrôlées par NINEA, et une préparation concrète pour décrocher votre premier emploi.
             </p>
           </Reveal>
         </PageContainer>
@@ -224,7 +223,7 @@ export async function HomePage() {
 
       <PageContainer as="section" className="section-block" aria-labelledby="chiffres-title">
         <div className="section-block__heading">
-          <h2 id="chiffres-title" className="section-block__title">JobsInc en chiffres</h2>
+          <h2 id="chiffres-title" className="section-block__title">CAP EMPLOI en chiffres</h2>
           <p className="section-block__subtitle">
             Une plateforme qui grandit avec la communauté emploi au Sénégal.
           </p>

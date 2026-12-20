@@ -77,7 +77,7 @@ export async function AdminCertificationsPage() {
                   <td>
                     {certificate.pathway.title}
                     <div className="text-muted" style={{ fontSize: 13 }}>
-                      {certificate.pathway.company?.name ?? 'JobsInc'}
+                      {certificate.pathway.company?.name ?? 'CAP EMPLOI'}
                     </div>
                   </td>
                   <td>{certificate.score} %</td>

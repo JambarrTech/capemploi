@@ -47,7 +47,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
             marginTop: 8,
           }}
         >
-          Vérifier un certificat JobsInc
+          Vérifier un certificat CAP EMPLOI
         </h1>
         <p className="text-muted" style={{ marginTop: 10, fontSize: 17, lineHeight: 1.7 }}>
           Saisissez le code de vérification figurant sur un certificat pour contrôler sa
@@ -113,7 +113,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
                   border: '1px solid #f3c4c4',
                 }}
               >
-                Ce certificat a été révoqué par l’administration de JobsInc et ne doit plus être
+                Ce certificat a été révoqué par l’administration de CAP EMPLOI et ne doit plus être
                 présenté comme valide.
               </p>
             )}
@@ -125,7 +125,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
                 href={routes.home}
                 style={{ color: 'var(--color-primary-dark)', textDecoration: 'underline' }}
               >
-                contactez JobsInc
+                contactez CAP EMPLOI
               </Link>
               .
             </p>

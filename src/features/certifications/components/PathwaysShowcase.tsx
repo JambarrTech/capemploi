@@ -123,7 +123,7 @@ export async function PathwaysShowcase({
                       <Badge tone={certificateStatusTones.VALID ?? 'solid'}>Valide</Badge>
                     </div>
                     <p className="text-muted" style={{ marginTop: 4, fontSize: 14 }}>
-                      {certificate.pathway.company?.name ?? 'JobsInc'} · délivré le{' '}
+                      {certificate.pathway.company?.name ?? 'CAP EMPLOI'} · délivré le{' '}
                       {formatDate(certificate.issuedAt)} · code {certificate.code}
                     </p>
                     {certificate.skills.length > 0 && (
