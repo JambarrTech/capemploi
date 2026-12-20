@@ -347,6 +347,68 @@ async function main() {
     },
   });
 
+  // Parcours pré-emploi
+  await prisma.pathway.upsert({
+    where: { id: 'seed-pathway-1' },
+    update: {
+      title: 'Découvrir le monde professionnel',
+      description: "Un parcours pour comprendre les bases du travail en entreprise : posture, communication, CV et préparation à l'entretien.",
+      level: 'BEGINNER',
+      status: 'PUBLISHED',
+      creatorId: companyOwner.id,
+      companyId: company.id,
+      publishedAt: new Date(),
+    },
+    create: {
+      id: 'seed-pathway-1',
+      title: 'Découvrir le monde professionnel',
+      description: "Un parcours pour comprendre les bases du travail en entreprise : posture, communication, CV et préparation à l'entretien.",
+      level: 'BEGINNER',
+      status: 'PUBLISHED',
+      creatorId: companyOwner.id,
+      companyId: company.id,
+      publishedAt: new Date(),
+      steps: {
+        create: [
+          { position: 1, type: 'LESSON', title: 'Comprendre les attentes en entreprise', content: 'Découvrez les codes de base : ponctualité, communication, respect des consignes et travail en équipe.' },
+          { position: 2, type: 'WORKSHOP', title: 'Préparer son CV', content: 'Construisez un CV simple et clair mettant en valeur vos compétences, projets scolaires et engagements.', activityId: 'seed-activity-1' },
+          { position: 3, type: 'PROJECT', title: 'Rédiger sa présentation professionnelle', content: "Rédigez un court texte de présentation (5 à 8 lignes) pour vous présenter à un recruteur. Déposez le lien ou le texte de votre rendu." },
+          { position: 4, type: 'INTERVIEW_SIM', title: "Simuler un entretien d'embauche", content: 'Préparez des réponses aux questions fréquentes : présentez-vous, vos forces, un exemple de travail en équipe.' },
+        ],
+      },
+    },
+  });
+
+  await prisma.pathway.upsert({
+    where: { id: 'seed-pathway-2' },
+    update: {
+      title: 'Premiers pas dans le numérique',
+      description: 'Un parcours pratique pour démarrer dans les métiers du numérique avec des habitudes de travail professionnelles.',
+      level: 'BEGINNER',
+      status: 'PUBLISHED',
+      creatorId: companyOwner.id,
+      companyId: company.id,
+      publishedAt: new Date(),
+    },
+    create: {
+      id: 'seed-pathway-2',
+      title: 'Premiers pas dans le numérique',
+      description: 'Un parcours pratique pour démarrer dans les métiers du numérique avec des habitudes de travail professionnelles.',
+      level: 'BEGINNER',
+      status: 'PUBLISHED',
+      creatorId: companyOwner.id,
+      companyId: company.id,
+      publishedAt: new Date(),
+      steps: {
+        create: [
+          { position: 1, type: 'LESSON', title: 'Panorama des métiers du numérique', content: 'Explorez les rôles principaux : développement, design, data, support et gestion de produit.' },
+          { position: 2, type: 'PROJECT', title: 'Créer un mini portfolio', content: "Créez une page ou un document présentant un projet (école, personnel ou associatif). Soumettez le lien ou une description." },
+          { position: 3, type: 'WORKSHOP', title: 'Collaborer avec une équipe', content: 'Apprenez les bases de la collaboration : messages clairs, suivi des tâches et retours constructifs.' },
+        ],
+      },
+    },
+  });
+
   console.log('Seed terminé.');
   console.log('Comptes de démonstration :');
   console.log('- Admin      : admin@jobsinc.sn / Password123!');
