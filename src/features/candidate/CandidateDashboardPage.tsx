@@ -15,7 +15,7 @@ export async function CandidateDashboardPage() {
   const user = await getSession();
   if (!user) return null;
 
-  const [applications, registrations, profile] = await Promise.all([
+  const [applications, registrations, enrollments, profile] = await Promise.all([
     db().application.findMany({
       where: { candidateId: user.id },
       include: {
@@ -39,6 +39,15 @@ export async function CandidateDashboardPage() {
       },
       orderBy: { createdAt: 'desc' },
       take: 10,
+    }),
+    db().pathwayEnrollment.findMany({
+      where: { userId: user.id },
+      include: {
+        pathway: { select: { id: true, title: true, _count: { select: { steps: true } } } },
+        progress: { select: { completedAt: true } },
+      },
+      orderBy: { updatedAt: 'desc' },
+      take: 3,
     }),
     db().user.findUnique({
       where: { id: user.id },
@@ -164,6 +173,78 @@ export async function CandidateDashboardPage() {
               ))}
             </ul>
           )}
+
+          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 40 }}>
+            Mes parcours
+          </h2>
+          {enrollments.length === 0 ? (
+            <p className="text-muted" style={{ marginTop: 16 }}>
+              Vous n&apos;êtes inscrit à aucun parcours.{' '}
+              <a
+                href={routes.formations}
+                style={{ color: 'var(--color-primary-dark)', textDecoration: 'underline' }}
+              >
+                Découvrir les formations
+              </a>
+            </p>
+          ) : (
+            <ul
+              style={{
+                listStyle: 'none',
+                margin: '16px 0 0',
+                padding: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 12,
+              }}
+            >
+              {enrollments.map((enrollment) => {
+                const total = enrollment.pathway._count.steps;
+                const done = enrollment.progress.filter((p) => p.completedAt).length;
+                const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+                return (
+                  <li
+                    key={enrollment.id}
+                    className="card"
+                    style={{ padding: 18, display: 'flex', justifyContent: 'space-between', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}
+                  >
+                    <div style={{ minWidth: 0 }}>
+                      <p style={{ fontWeight: 700 }}>{enrollment.pathway.title}</p>
+                      <p className="text-muted" style={{ marginTop: 4, fontSize: 14 }}>
+                        {done}/{total} étapes terminées ({percent} %)
+                      </p>
+                    </div>
+                    <a
+                      href={routes.formationDetail(enrollment.pathway.id)}
+                      style={{ color: 'var(--color-primary-dark)', fontWeight: 600, textDecoration: 'underline' }}
+                    >
+                      Continuer
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <div style={{ marginTop: 12 }}>
+            <Button href={routes.candidate.pathways} variant="outline" style={{ padding: '8px 16px' }}>
+              Voir tous mes parcours
+            </Button>
+          </div>
+
+          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 40 }}>
+            Diagnostic CV
+          </h2>
+          <p className="text-muted" style={{ marginTop: 8 }}>
+            Obtenez une note, des conseils concrets et des parcours adaptés au métier que vous
+            visez.
+          </p>
+          <Button
+            href={routes.candidate.cvDiagnostic}
+            variant="outline"
+            style={{ marginTop: 16 }}
+          >
+            Analyser mon CV
+          </Button>
 
           <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 40 }}>
             Mes publications

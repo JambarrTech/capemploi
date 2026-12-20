@@ -165,3 +165,121 @@ export const adminPostSchema = z.object({
 export const adminActivitySchema = z.object({
   status: z.enum(['PUBLISHED', 'CANCELLED']),
 });
+
+const pathwayLevel = z.enum(['BEGINNER', 'INTERMEDIATE', 'ADVANCED']);
+const stepType = z.enum(['LESSON', 'WORKSHOP', 'PROJECT', 'INTERVIEW_SIM']);
+
+export const pathwaySchema = z.object({
+  title: z.string().trim().min(3, 'Le titre est obligatoire.').max(160),
+  description: z
+    .string()
+    .trim()
+    .min(20, 'La description doit contenir au moins 20 caractères.')
+    .max(5000),
+  level: pathwayLevel.default('BEGINNER'),
+});
+
+export const pathwayStepSchema = z.object({
+  type: stepType,
+  title: z.string().trim().min(3, 'Le titre est obligatoire.').max(160),
+  content: z.string().trim().min(10, 'Le contenu est trop court.').max(8000),
+  activityId: z.string().trim().optional().or(z.literal('')).transform((v) => (v ? v : undefined)),
+});
+
+export const pathwayCreateSchema = pathwaySchema.extend({
+  steps: z.array(pathwayStepSchema).min(1, 'Ajoutez au moins une étape.').max(20),
+  publish: z.boolean().optional().default(false),
+});
+
+export const pathwayStatusSchema = z.object({
+  status: z.enum(['DRAFT', 'PUBLISHED', 'HIDDEN']),
+});
+
+export const stepCompleteSchema = z.object({
+  completed: z.boolean().optional().default(true),
+});
+
+export const projectSubmissionSchema = z.object({
+  submissionUrl: optionalUrl,
+  submissionText: optionalText(5000),
+}).refine((v) => v.submissionUrl || v.submissionText, {
+  message: 'Ajoutez un lien ou un texte pour votre rendu.',
+});
+
+export const reviewSubmissionSchema = z.object({
+  reviewStatus: z.enum(['VALIDATED', 'TO_REVISE']),
+  reviewComment: optionalText(2000),
+});
+
+const cvScoreField = z.coerce.number().int().min(0).max(100);
+
+const cvCriterionSchema = z.object({
+  score: cvScoreField,
+  comment: z.string().trim().min(1, 'Le commentaire est obligatoire.').max(1000),
+});
+
+const cvCriteriaSchema = z.object({
+  structure: cvCriterionSchema,
+  clarity: cvCriterionSchema,
+  relevance: cvCriterionSchema,
+  keywords: cvCriterionSchema,
+  writing: cvCriterionSchema,
+  potential: cvCriterionSchema,
+});
+
+const cvDiagnosticCoreSchema = z.object({
+  globalScore: cvScoreField,
+  criteria: cvCriteriaSchema,
+  strengths: z.array(z.string().trim().min(1).max(500)).min(1).max(10),
+  improvements: z.array(z.string().trim().min(1).max(500)).min(1).max(10),
+  advice: z.array(z.string().trim().min(1).max(600)).min(1).max(10),
+});
+
+export const cvDiagnosticAiResultSchema = cvDiagnosticCoreSchema.extend({
+  recommendedPathways: z
+    .array(
+      z.object({
+        pathwayId: z.string().trim().min(1).max(60),
+        reason: z.string().trim().min(1).max(600),
+      }),
+    )
+    .max(3)
+    .default([]),
+});
+
+export const cvDiagnosticStoredResultSchema = cvDiagnosticCoreSchema.extend({
+  recommendedPathways: z
+    .array(
+      z.object({
+        pathwayId: z.string().trim().min(1).max(60),
+        title: z.string().trim().min(1).max(160),
+        reason: z.string().trim().min(1).max(600),
+      }),
+    )
+    .max(3),
+});
+
+export const cvDiagnosticTargetJobSchema = z
+  .string()
+  .trim()
+  .min(2, 'Indiquez le métier visé.')
+  .max(120, 'Le métier visé ne peut pas dépasser 120 caractères.');
+
+export const CV_DIAGNOSTIC_MAX_TEXT_LENGTH = 20_000;
+
+export const cvDiagnosticTextSchema = z
+  .string()
+  .trim()
+  .min(200, 'Le texte du CV est trop court (200 caractères minimum).')
+  .max(
+    CV_DIAGNOSTIC_MAX_TEXT_LENGTH,
+    'Le texte du CV ne peut pas dépasser 20 000 caractères.',
+  );
+
+export const cvDiagnosticRequestSchema = z.object({
+  targetJob: cvDiagnosticTargetJobSchema,
+  cvText: cvDiagnosticTextSchema,
+});
+
+export type CvDiagnosticAiResult = z.infer<typeof cvDiagnosticAiResultSchema>;
+export type CvDiagnosticResult = z.infer<typeof cvDiagnosticStoredResultSchema>;

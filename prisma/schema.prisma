@@ -72,27 +72,60 @@ enum ActivityStatus {
   CANCELLED
 }
 
+enum PathwayStatus {
+  DRAFT
+  PUBLISHED
+  HIDDEN
+}
+
+enum PathwayLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum StepType {
+  LESSON
+  WORKSHOP
+  PROJECT
+  INTERVIEW_SIM
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+}
+
+enum ReviewStatus {
+  PENDING
+  VALIDATED
+  TO_REVISE
+}
+
 model User {
-  id                  String                @id @default(cuid())
-  email               String                @unique
-  passwordHash        String
-  name                String
-  phone               String?
-  role                Role
-  status              UserStatus            @default(ACTIVE)
-  city                String?
-  headline            String?
-  bio                 String?
-  skills              String[]              @default([])
-  cvUrl               String?
-  company             Company?
-  sessions            Session[]
-  applications        Application[]
-  posts               Post[]
+  id                    String                 @id @default(cuid())
+  email                 String                 @unique
+  passwordHash          String
+  name                  String
+  phone                 String?
+  role                  Role
+  status                UserStatus             @default(ACTIVE)
+  city                  String?
+  headline              String?
+  bio                   String?
+  skills                String[]               @default([])
+  cvUrl                 String?
+  company               Company?
+  sessions              Session[]
+  applications          Application[]
+  posts                 Post[]
   activityRegistrations ActivityRegistration[]
-  passwordResetTokens PasswordResetToken[]
-  createdAt           DateTime              @default(now())
-  updatedAt           DateTime              @updatedAt
+  passwordResetTokens   PasswordResetToken[]
+  createdPathways       Pathway[]              @relation("PathwayCreator")
+  enrollments           PathwayEnrollment[]
+  cvDiagnostics         CvDiagnostic[]
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
 
   @@index([role, status])
 }
@@ -114,6 +147,7 @@ model Company {
   verifiedAt      DateTime?
   offers          Offer[]
   activities      Activity[]
+  pathways        Pathway[]
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
 
@@ -212,6 +246,7 @@ model Activity {
   capacity      Int?
   status        ActivityStatus         @default(PUBLISHED)
   registrations ActivityRegistration[]
+  pathwaySteps  PathwayStep[]
   createdAt     DateTime               @default(now())
   updatedAt     DateTime               @updatedAt
 
@@ -229,4 +264,95 @@ model ActivityRegistration {
 
   @@unique([activityId, userId])
   @@index([userId])
+}
+model Pathway {
+  id          String          @id @default(cuid())
+  title       String
+  description String
+  level       PathwayLevel    @default(BEGINNER)
+  status      PathwayStatus   @default(DRAFT)
+  creatorId   String
+  creator     User            @relation("PathwayCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+  companyId   String?
+  company     Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  publishedAt DateTime?
+  steps       PathwayStep[]
+  enrollments PathwayEnrollment[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([status, createdAt])
+  @@index([creatorId])
+  @@index([companyId])
+}
+
+model PathwayStep {
+  id          String       @id @default(cuid())
+  pathwayId   String
+  pathway     Pathway      @relation(fields: [pathwayId], references: [id], onDelete: Cascade)
+  position    Int
+  type        StepType
+  title       String
+  content     String
+  activityId  String?
+  activity    Activity?    @relation(fields: [activityId], references: [id], onDelete: SetNull)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  progress    StepProgress[]
+
+  @@unique([pathwayId, position])
+  @@index([pathwayId])
+  @@index([activityId])
+}
+
+model PathwayEnrollment {
+  id          String           @id @default(cuid())
+  pathwayId   String
+  pathway     Pathway          @relation(fields: [pathwayId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status      EnrollmentStatus @default(ACTIVE)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  progress    StepProgress[]
+
+  @@unique([pathwayId, userId])
+  @@index([userId, status])
+}
+
+model StepProgress {
+  id            String            @id @default(cuid())
+  enrollmentId  String
+  enrollment    PathwayEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  stepId        String
+  step          PathwayStep       @relation(fields: [stepId], references: [id], onDelete: Cascade)
+  completedAt   DateTime?
+  submissionUrl String?
+  submissionText String?
+  reviewStatus  ReviewStatus?
+  reviewComment String?
+  reviewedAt    DateTime?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@unique([enrollmentId, stepId])
+  @@index([stepId])
+}
+
+model CvDiagnostic {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetJob      String
+  overallScore   Int
+  structureScore Int
+  clarityScore   Int
+  relevanceScore Int
+  keywordsScore  Int
+  writingScore   Int
+  potentialScore Int
+  result         Json
+  createdAt      DateTime @default(now())
+
+  @@index([userId, createdAt])
 }

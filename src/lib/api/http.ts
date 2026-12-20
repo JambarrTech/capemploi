@@ -106,7 +106,12 @@ function rateLimitMemory(key: string, limit: number, windowMs: number): boolean 
  * - Utilise Upstash Redis REST si UPSTASH_REDIS_REST_URL/TOKEN sont définis (multi-instance).
  * - Sinon fallback mémoire (instance Node unique).
  */
-export async function rateLimit(key: string, limit: number, windowMs: number): Promise<void> {
+export async function rateLimit(
+  key: string,
+  limit: number,
+  windowMs: number,
+  message = 'Trop de tentatives. Réessayez dans quelques minutes.',
+): Promise<void> {
   let allowed: boolean;
   try {
     const shared = await rateLimitUpstash(key, limit, windowMs);
@@ -117,7 +122,7 @@ export async function rateLimit(key: string, limit: number, windowMs: number): P
   }
 
   if (!allowed) {
-    throw new ApiError(429, 'Trop de tentatives. Réessayez dans quelques minutes.', {
+    throw new ApiError(429, message, {
       retryAfterMs: windowMs,
     });
   }

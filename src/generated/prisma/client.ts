@@ -86,3 +86,28 @@ export type Activity = Prisma.ActivityModel
  * 
  */
 export type ActivityRegistration = Prisma.ActivityRegistrationModel
+/**
+ * Model Pathway
+ * 
+ */
+export type Pathway = Prisma.PathwayModel
+/**
+ * Model PathwayStep
+ * 
+ */
+export type PathwayStep = Prisma.PathwayStepModel
+/**
+ * Model PathwayEnrollment
+ * 
+ */
+export type PathwayEnrollment = Prisma.PathwayEnrollmentModel
+/**
+ * Model StepProgress
+ * 
+ */
+export type StepProgress = Prisma.StepProgressModel
+/**
+ * Model CvDiagnostic
+ * 
+ */
+export type CvDiagnostic = Prisma.CvDiagnosticModel

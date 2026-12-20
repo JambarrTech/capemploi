@@ -105,3 +105,40 @@ export const roleLabels: Record<string, string> = {
   COMPANY: 'Entreprise',
   ADMIN: 'Administrateur',
 };
+
+export const pathwayLevelLabels: Record<string, string> = {
+  BEGINNER: 'Débutant',
+  INTERMEDIATE: 'Intermédiaire',
+  ADVANCED: 'Avancé',
+};
+
+export const pathwayStatusLabels: Record<string, string> = {
+  DRAFT: 'Brouillon',
+  PUBLISHED: 'Publié',
+  HIDDEN: 'Masqué',
+};
+
+export const pathwayStatusTones: Record<string, BadgeTone> = {
+  DRAFT: 'neutral',
+  PUBLISHED: 'solid',
+  HIDDEN: 'dark',
+};
+
+export const stepTypeLabels: Record<string, string> = {
+  LESSON: 'Leçon',
+  WORKSHOP: 'Atelier',
+  PROJECT: 'Projet',
+  INTERVIEW_SIM: 'Simulation d’entretien',
+};
+
+export const reviewStatusLabels: Record<string, string> = {
+  PENDING: 'En attente de relecture',
+  VALIDATED: 'Validé',
+  TO_REVISE: 'À reprendre',
+};
+
+export const reviewStatusTones: Record<string, BadgeTone> = {
+  PENDING: 'soft',
+  VALIDATED: 'solid',
+  TO_REVISE: 'dark',
+};

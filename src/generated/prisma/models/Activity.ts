@@ -149,7 +149,7 @@ export type ActivityAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inter
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `?n` Activities from the position of the cursor.
+   * Take `±n` Activities from the position of the cursor.
    */
   take?: number
   /**
@@ -266,6 +266,7 @@ export type ActivityWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
   registrations?: Prisma.ActivityRegistrationListRelationFilter
+  pathwaySteps?: Prisma.PathwayStepListRelationFilter
 }
 
 export type ActivityOrderByWithRelationInput = {
@@ -282,6 +283,7 @@ export type ActivityOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   company?: Prisma.CompanyOrderByWithRelationInput
   registrations?: Prisma.ActivityRegistrationOrderByRelationAggregateInput
+  pathwaySteps?: Prisma.PathwayStepOrderByRelationAggregateInput
 }
 
 export type ActivityWhereUniqueInput = Prisma.AtLeast<{
@@ -301,6 +303,7 @@ export type ActivityWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
   registrations?: Prisma.ActivityRegistrationListRelationFilter
+  pathwaySteps?: Prisma.PathwayStepListRelationFilter
 }, "id">
 
 export type ActivityOrderByWithAggregationInput = {
@@ -352,6 +355,7 @@ export type ActivityCreateInput = {
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutActivitiesInput
   registrations?: Prisma.ActivityRegistrationCreateNestedManyWithoutActivityInput
+  pathwaySteps?: Prisma.PathwayStepCreateNestedManyWithoutActivityInput
 }
 
 export type ActivityUncheckedCreateInput = {
@@ -367,6 +371,7 @@ export type ActivityUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   registrations?: Prisma.ActivityRegistrationUncheckedCreateNestedManyWithoutActivityInput
+  pathwaySteps?: Prisma.PathwayStepUncheckedCreateNestedManyWithoutActivityInput
 }
 
 export type ActivityUpdateInput = {
@@ -382,6 +387,7 @@ export type ActivityUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutActivitiesNestedInput
   registrations?: Prisma.ActivityRegistrationUpdateManyWithoutActivityNestedInput
+  pathwaySteps?: Prisma.PathwayStepUpdateManyWithoutActivityNestedInput
 }
 
 export type ActivityUncheckedUpdateInput = {
@@ -397,6 +403,7 @@ export type ActivityUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.ActivityRegistrationUncheckedUpdateManyWithoutActivityNestedInput
+  pathwaySteps?: Prisma.PathwayStepUncheckedUpdateManyWithoutActivityNestedInput
 }
 
 export type ActivityCreateManyInput = {
@@ -505,6 +512,11 @@ export type ActivityScalarRelationFilter = {
   isNot?: Prisma.ActivityWhereInput
 }
 
+export type ActivityNullableScalarRelationFilter = {
+  is?: Prisma.ActivityWhereInput | null
+  isNot?: Prisma.ActivityWhereInput | null
+}
+
 export type ActivityCreateNestedManyWithoutCompanyInput = {
   create?: Prisma.XOR<Prisma.ActivityCreateWithoutCompanyInput, Prisma.ActivityUncheckedCreateWithoutCompanyInput> | Prisma.ActivityCreateWithoutCompanyInput[] | Prisma.ActivityUncheckedCreateWithoutCompanyInput[]
   connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutCompanyInput | Prisma.ActivityCreateOrConnectWithoutCompanyInput[]
@@ -577,6 +589,22 @@ export type ActivityUpdateOneRequiredWithoutRegistrationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ActivityUpdateToOneWithWhereWithoutRegistrationsInput, Prisma.ActivityUpdateWithoutRegistrationsInput>, Prisma.ActivityUncheckedUpdateWithoutRegistrationsInput>
 }
 
+export type ActivityCreateNestedOneWithoutPathwayStepsInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutPathwayStepsInput, Prisma.ActivityUncheckedCreateWithoutPathwayStepsInput>
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutPathwayStepsInput
+  connect?: Prisma.ActivityWhereUniqueInput
+}
+
+export type ActivityUpdateOneWithoutPathwayStepsNestedInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutPathwayStepsInput, Prisma.ActivityUncheckedCreateWithoutPathwayStepsInput>
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutPathwayStepsInput
+  upsert?: Prisma.ActivityUpsertWithoutPathwayStepsInput
+  disconnect?: Prisma.ActivityWhereInput | boolean
+  delete?: Prisma.ActivityWhereInput | boolean
+  connect?: Prisma.ActivityWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ActivityUpdateToOneWithWhereWithoutPathwayStepsInput, Prisma.ActivityUpdateWithoutPathwayStepsInput>, Prisma.ActivityUncheckedUpdateWithoutPathwayStepsInput>
+}
+
 export type ActivityCreateWithoutCompanyInput = {
   id?: string
   title: string
@@ -589,6 +617,7 @@ export type ActivityCreateWithoutCompanyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   registrations?: Prisma.ActivityRegistrationCreateNestedManyWithoutActivityInput
+  pathwaySteps?: Prisma.PathwayStepCreateNestedManyWithoutActivityInput
 }
 
 export type ActivityUncheckedCreateWithoutCompanyInput = {
@@ -603,6 +632,7 @@ export type ActivityUncheckedCreateWithoutCompanyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   registrations?: Prisma.ActivityRegistrationUncheckedCreateNestedManyWithoutActivityInput
+  pathwaySteps?: Prisma.PathwayStepUncheckedCreateNestedManyWithoutActivityInput
 }
 
 export type ActivityCreateOrConnectWithoutCompanyInput = {
@@ -660,6 +690,7 @@ export type ActivityCreateWithoutRegistrationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutActivitiesInput
+  pathwaySteps?: Prisma.PathwayStepCreateNestedManyWithoutActivityInput
 }
 
 export type ActivityUncheckedCreateWithoutRegistrationsInput = {
@@ -674,6 +705,7 @@ export type ActivityUncheckedCreateWithoutRegistrationsInput = {
   status?: $Enums.ActivityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  pathwaySteps?: Prisma.PathwayStepUncheckedCreateNestedManyWithoutActivityInput
 }
 
 export type ActivityCreateOrConnectWithoutRegistrationsInput = {
@@ -704,6 +736,7 @@ export type ActivityUpdateWithoutRegistrationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutActivitiesNestedInput
+  pathwaySteps?: Prisma.PathwayStepUpdateManyWithoutActivityNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutRegistrationsInput = {
@@ -718,6 +751,83 @@ export type ActivityUncheckedUpdateWithoutRegistrationsInput = {
   status?: Prisma.EnumActivityStatusFieldUpdateOperationsInput | $Enums.ActivityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pathwaySteps?: Prisma.PathwayStepUncheckedUpdateManyWithoutActivityNestedInput
+}
+
+export type ActivityCreateWithoutPathwayStepsInput = {
+  id?: string
+  title: string
+  type: $Enums.ActivityType
+  description: string
+  date: Date | string
+  location: string
+  capacity?: number | null
+  status?: $Enums.ActivityStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutActivitiesInput
+  registrations?: Prisma.ActivityRegistrationCreateNestedManyWithoutActivityInput
+}
+
+export type ActivityUncheckedCreateWithoutPathwayStepsInput = {
+  id?: string
+  companyId: string
+  title: string
+  type: $Enums.ActivityType
+  description: string
+  date: Date | string
+  location: string
+  capacity?: number | null
+  status?: $Enums.ActivityStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  registrations?: Prisma.ActivityRegistrationUncheckedCreateNestedManyWithoutActivityInput
+}
+
+export type ActivityCreateOrConnectWithoutPathwayStepsInput = {
+  where: Prisma.ActivityWhereUniqueInput
+  create: Prisma.XOR<Prisma.ActivityCreateWithoutPathwayStepsInput, Prisma.ActivityUncheckedCreateWithoutPathwayStepsInput>
+}
+
+export type ActivityUpsertWithoutPathwayStepsInput = {
+  update: Prisma.XOR<Prisma.ActivityUpdateWithoutPathwayStepsInput, Prisma.ActivityUncheckedUpdateWithoutPathwayStepsInput>
+  create: Prisma.XOR<Prisma.ActivityCreateWithoutPathwayStepsInput, Prisma.ActivityUncheckedCreateWithoutPathwayStepsInput>
+  where?: Prisma.ActivityWhereInput
+}
+
+export type ActivityUpdateToOneWithWhereWithoutPathwayStepsInput = {
+  where?: Prisma.ActivityWhereInput
+  data: Prisma.XOR<Prisma.ActivityUpdateWithoutPathwayStepsInput, Prisma.ActivityUncheckedUpdateWithoutPathwayStepsInput>
+}
+
+export type ActivityUpdateWithoutPathwayStepsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumActivityStatusFieldUpdateOperationsInput | $Enums.ActivityStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutActivitiesNestedInput
+  registrations?: Prisma.ActivityRegistrationUpdateManyWithoutActivityNestedInput
+}
+
+export type ActivityUncheckedUpdateWithoutPathwayStepsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumActivityStatusFieldUpdateOperationsInput | $Enums.ActivityStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrations?: Prisma.ActivityRegistrationUncheckedUpdateManyWithoutActivityNestedInput
 }
 
 export type ActivityCreateManyCompanyInput = {
@@ -745,6 +855,7 @@ export type ActivityUpdateWithoutCompanyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.ActivityRegistrationUpdateManyWithoutActivityNestedInput
+  pathwaySteps?: Prisma.PathwayStepUpdateManyWithoutActivityNestedInput
 }
 
 export type ActivityUncheckedUpdateWithoutCompanyInput = {
@@ -759,6 +870,7 @@ export type ActivityUncheckedUpdateWithoutCompanyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.ActivityRegistrationUncheckedUpdateManyWithoutActivityNestedInput
+  pathwaySteps?: Prisma.PathwayStepUncheckedUpdateManyWithoutActivityNestedInput
 }
 
 export type ActivityUncheckedUpdateManyWithoutCompanyInput = {
@@ -781,10 +893,12 @@ export type ActivityUncheckedUpdateManyWithoutCompanyInput = {
 
 export type ActivityCountOutputType = {
   registrations: number
+  pathwaySteps: number
 }
 
 export type ActivityCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   registrations?: boolean | ActivityCountOutputTypeCountRegistrationsArgs
+  pathwaySteps?: boolean | ActivityCountOutputTypeCountPathwayStepsArgs
 }
 
 /**
@@ -804,6 +918,13 @@ export type ActivityCountOutputTypeCountRegistrationsArgs<ExtArgs extends runtim
   where?: Prisma.ActivityRegistrationWhereInput
 }
 
+/**
+ * ActivityCountOutputType without action
+ */
+export type ActivityCountOutputTypeCountPathwayStepsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PathwayStepWhereInput
+}
+
 
 export type ActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -819,6 +940,7 @@ export type ActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   updatedAt?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   registrations?: boolean | Prisma.Activity$registrationsArgs<ExtArgs>
+  pathwaySteps?: boolean | Prisma.Activity$pathwayStepsArgs<ExtArgs>
   _count?: boolean | Prisma.ActivityCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["activity"]>
 
@@ -870,6 +992,7 @@ export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type ActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   registrations?: boolean | Prisma.Activity$registrationsArgs<ExtArgs>
+  pathwaySteps?: boolean | Prisma.Activity$pathwayStepsArgs<ExtArgs>
   _count?: boolean | Prisma.ActivityCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ActivityIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -884,6 +1007,7 @@ export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     company: Prisma.$CompanyPayload<ExtArgs>
     registrations: Prisma.$ActivityRegistrationPayload<ExtArgs>[]
+    pathwaySteps: Prisma.$PathwayStepPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1293,6 +1417,7 @@ export interface Prisma__ActivityClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   company<T extends Prisma.CompanyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CompanyDefaultArgs<ExtArgs>>): Prisma.Prisma__CompanyClient<runtime.Types.Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   registrations<T extends Prisma.Activity$registrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pathwaySteps<T extends Prisma.Activity$pathwayStepsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$pathwayStepsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PathwayStepPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1416,7 +1541,7 @@ export type ActivityFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inter
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `?n` Activities from the position of the cursor.
+   * Take `±n` Activities from the position of the cursor.
    */
   take?: number
   /**
@@ -1468,7 +1593,7 @@ export type ActivityFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extension
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `?n` Activities from the position of the cursor.
+   * Take `±n` Activities from the position of the cursor.
    */
   take?: number
   /**
@@ -1520,7 +1645,7 @@ export type ActivityFindManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `?n` Activities from the position of the cursor.
+   * Take `±n` Activities from the position of the cursor.
    */
   take?: number
   /**
@@ -1755,6 +1880,30 @@ export type Activity$registrationsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.ActivityRegistrationScalarFieldEnum | Prisma.ActivityRegistrationScalarFieldEnum[]
+}
+
+/**
+ * Activity.pathwaySteps
+ */
+export type Activity$pathwayStepsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PathwayStep
+   */
+  select?: Prisma.PathwayStepSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PathwayStep
+   */
+  omit?: Prisma.PathwayStepOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PathwayStepInclude<ExtArgs> | null
+  where?: Prisma.PathwayStepWhereInput
+  orderBy?: Prisma.PathwayStepOrderByWithRelationInput | Prisma.PathwayStepOrderByWithRelationInput[]
+  cursor?: Prisma.PathwayStepWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PathwayStepScalarFieldEnum | Prisma.PathwayStepScalarFieldEnum[]
 }
 
 /**

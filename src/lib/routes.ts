@@ -1,9 +1,11 @@
-/** Toutes les URL de l'application, au même endroit. */
+﻿/** Toutes les URL de l'application, au mǦme endroit. */
 export const routes = {
   home: '/',
   offers: '/offres',
   offerDetail: (id: string) => `/offres/${id}`,
   employability: '/employabilite',
+  formations: '/formations',
+  formationDetail: (id: string) => `/formations/${id}`,
   community: '/communaute',
   enterprises: '/entreprises',
   signup: '/inscription',
@@ -15,6 +17,8 @@ export const routes = {
     dashboard: '/candidat',
     profile: '/candidat/profil',
     newPost: '/candidat/nouvelle-publication',
+    pathways: '/candidat/parcours',
+    cvDiagnostic: '/candidat/diagnostic-cv',
   },
   company: {
     dashboard: '/entreprise',
@@ -23,6 +27,7 @@ export const routes = {
     newPost: '/entreprise/nouvelle-publication',
     applications: '/entreprise/candidatures',
     applicantProfile: '/entreprise/candidatures/profil',
+    pathways: '/entreprise/formations',
   },
   admin: {
     login: '/admin/connexion',
@@ -31,6 +36,7 @@ export const routes = {
     companyReview: '/admin/entreprises/dossier',
     users: '/admin/utilisateurs',
     listings: '/admin/offres',
+    formations: '/admin/formations',
     community: '/admin/communaute',
     settings: '/admin/parametres',
   },

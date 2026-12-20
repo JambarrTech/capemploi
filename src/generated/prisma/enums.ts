@@ -99,3 +99,48 @@ export const ActivityStatus = {
 } as const
 
 export type ActivityStatus = (typeof ActivityStatus)[keyof typeof ActivityStatus]
+
+
+export const PathwayStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  HIDDEN: 'HIDDEN'
+} as const
+
+export type PathwayStatus = (typeof PathwayStatus)[keyof typeof PathwayStatus]
+
+
+export const PathwayLevel = {
+  BEGINNER: 'BEGINNER',
+  INTERMEDIATE: 'INTERMEDIATE',
+  ADVANCED: 'ADVANCED'
+} as const
+
+export type PathwayLevel = (typeof PathwayLevel)[keyof typeof PathwayLevel]
+
+
+export const StepType = {
+  LESSON: 'LESSON',
+  WORKSHOP: 'WORKSHOP',
+  PROJECT: 'PROJECT',
+  INTERVIEW_SIM: 'INTERVIEW_SIM'
+} as const
+
+export type StepType = (typeof StepType)[keyof typeof StepType]
+
+
+export const EnrollmentStatus = {
+  ACTIVE: 'ACTIVE',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type EnrollmentStatus = (typeof EnrollmentStatus)[keyof typeof EnrollmentStatus]
+
+
+export const ReviewStatus = {
+  PENDING: 'PENDING',
+  VALIDATED: 'VALIDATED',
+  TO_REVISE: 'TO_REVISE'
+} as const
+
+export type ReviewStatus = (typeof ReviewStatus)[keyof typeof ReviewStatus]

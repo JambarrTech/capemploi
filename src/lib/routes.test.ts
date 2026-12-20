@@ -6,6 +6,7 @@ test('routes expose les chemins publics principaux', () => {
   assert.equal(routes.home, '/');
   assert.equal(routes.offers, '/offres');
   assert.equal(routes.login, '/connexion');
+  assert.equal(routes.candidate.cvDiagnostic, '/candidat/diagnostic-cv');
   assert.equal(routes.admin.login, '/admin/connexion');
 });
 

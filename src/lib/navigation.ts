@@ -11,16 +11,18 @@ export interface NavItem {
 export const visitorNav: NavItem[] = [
   { label: 'Accueil', href: routes.home, matches: [routes.home] },
   { label: 'Offres', href: routes.offers, matches: [routes.offers] },
-  { label: 'Employabilité', href: routes.employability, matches: [routes.employability] },
-  { label: 'Communauté', href: routes.community, matches: [routes.community] },
+  { label: 'EmployabilitǸ', href: routes.employability, matches: [routes.employability] },
+  { label: 'Formations', href: routes.formations, matches: [routes.formations] },
+  { label: 'CommunautǸ', href: routes.community, matches: [routes.community] },
   { label: 'Entreprises', href: routes.enterprises, matches: [routes.enterprises] },
 ];
 
 const sharedSections: NavItem[] = [
   { label: 'Accueil', href: routes.home, matches: [routes.home] },
   { label: 'Offres', href: routes.offers, matches: [routes.offers] },
-  { label: 'Employabilité', href: routes.employability, matches: [routes.employability] },
-  { label: 'Communauté', href: routes.community, matches: [routes.community] },
+  { label: 'EmployabilitǸ', href: routes.employability, matches: [routes.employability] },
+  { label: 'Formations', href: routes.formations, matches: [routes.formations] },
+  { label: 'CommunautǸ', href: routes.community, matches: [routes.community] },
 ];
 
 /** Navigation des espaces connectés : « Mon espace » est actif sur tout le segment. */
@@ -48,9 +50,10 @@ export const adminNav: AdminNavItem[] = [
   { label: 'Tableau de bord', href: routes.admin.dashboard, exact: true },
   { label: 'Entreprises', href: routes.admin.companies, countKey: 'companies' },
   { label: 'Utilisateurs', href: routes.admin.users },
-  { label: 'Offres et activités', href: routes.admin.listings, countKey: 'listings' },
-  { label: 'Communauté', href: routes.admin.community, countKey: 'community' },
-  { label: 'Paramètres', href: routes.admin.settings },
+  { label: 'Offres et activitǸs', href: routes.admin.listings, countKey: 'listings' },
+  { label: 'Formations', href: routes.admin.formations },
+  { label: 'CommunautǸ', href: routes.admin.community, countKey: 'community' },
+  { label: 'Param��tres', href: routes.admin.settings },
 ];
 
 /** Vrai si `pathname` correspond à `prefix` (ou à l'une de ses sous-pages). */

@@ -405,7 +405,12 @@ export const ModelName = {
   PasswordResetToken: 'PasswordResetToken',
   Post: 'Post',
   Activity: 'Activity',
-  ActivityRegistration: 'ActivityRegistration'
+  ActivityRegistration: 'ActivityRegistration',
+  Pathway: 'Pathway',
+  PathwayStep: 'PathwayStep',
+  PathwayEnrollment: 'PathwayEnrollment',
+  StepProgress: 'StepProgress',
+  CvDiagnostic: 'CvDiagnostic'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -421,7 +426,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "company" | "offer" | "application" | "session" | "passwordResetToken" | "post" | "activity" | "activityRegistration"
+    modelProps: "user" | "company" | "offer" | "application" | "session" | "passwordResetToken" | "post" | "activity" | "activityRegistration" | "pathway" | "pathwayStep" | "pathwayEnrollment" | "stepProgress" | "cvDiagnostic"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1091,6 +1096,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Pathway: {
+      payload: Prisma.$PathwayPayload<ExtArgs>
+      fields: Prisma.PathwayFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PathwayFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PathwayFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayPayload>
+        }
+        findFirst: {
+          args: Prisma.PathwayFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PathwayFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayPayload>
+        }
+        findMany: {
+          args: Prisma.PathwayFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayPayload>[]
+        }
+        create: {
+          args: Prisma.PathwayCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayPayload>
+        }
+        createMany: {
+          args: Prisma.PathwayCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PathwayCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayPayload>[]
+        }
+        delete: {
+          args: Prisma.PathwayDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayPayload>
+        }
+        update: {
+          args: Prisma.PathwayUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayPayload>
+        }
+        deleteMany: {
+          args: Prisma.PathwayDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PathwayUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PathwayUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayPayload>[]
+        }
+        upsert: {
+          args: Prisma.PathwayUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayPayload>
+        }
+        aggregate: {
+          args: Prisma.PathwayAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePathway>
+        }
+        groupBy: {
+          args: Prisma.PathwayGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PathwayGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PathwayCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PathwayCountAggregateOutputType> | number
+        }
+      }
+    }
+    PathwayStep: {
+      payload: Prisma.$PathwayStepPayload<ExtArgs>
+      fields: Prisma.PathwayStepFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PathwayStepFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayStepPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PathwayStepFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayStepPayload>
+        }
+        findFirst: {
+          args: Prisma.PathwayStepFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayStepPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PathwayStepFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayStepPayload>
+        }
+        findMany: {
+          args: Prisma.PathwayStepFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayStepPayload>[]
+        }
+        create: {
+          args: Prisma.PathwayStepCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayStepPayload>
+        }
+        createMany: {
+          args: Prisma.PathwayStepCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PathwayStepCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayStepPayload>[]
+        }
+        delete: {
+          args: Prisma.PathwayStepDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayStepPayload>
+        }
+        update: {
+          args: Prisma.PathwayStepUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayStepPayload>
+        }
+        deleteMany: {
+          args: Prisma.PathwayStepDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PathwayStepUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PathwayStepUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayStepPayload>[]
+        }
+        upsert: {
+          args: Prisma.PathwayStepUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayStepPayload>
+        }
+        aggregate: {
+          args: Prisma.PathwayStepAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePathwayStep>
+        }
+        groupBy: {
+          args: Prisma.PathwayStepGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PathwayStepGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PathwayStepCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PathwayStepCountAggregateOutputType> | number
+        }
+      }
+    }
+    PathwayEnrollment: {
+      payload: Prisma.$PathwayEnrollmentPayload<ExtArgs>
+      fields: Prisma.PathwayEnrollmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PathwayEnrollmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayEnrollmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PathwayEnrollmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayEnrollmentPayload>
+        }
+        findFirst: {
+          args: Prisma.PathwayEnrollmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayEnrollmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PathwayEnrollmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayEnrollmentPayload>
+        }
+        findMany: {
+          args: Prisma.PathwayEnrollmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayEnrollmentPayload>[]
+        }
+        create: {
+          args: Prisma.PathwayEnrollmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayEnrollmentPayload>
+        }
+        createMany: {
+          args: Prisma.PathwayEnrollmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PathwayEnrollmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayEnrollmentPayload>[]
+        }
+        delete: {
+          args: Prisma.PathwayEnrollmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayEnrollmentPayload>
+        }
+        update: {
+          args: Prisma.PathwayEnrollmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayEnrollmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.PathwayEnrollmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PathwayEnrollmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PathwayEnrollmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayEnrollmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.PathwayEnrollmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PathwayEnrollmentPayload>
+        }
+        aggregate: {
+          args: Prisma.PathwayEnrollmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePathwayEnrollment>
+        }
+        groupBy: {
+          args: Prisma.PathwayEnrollmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PathwayEnrollmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PathwayEnrollmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PathwayEnrollmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    StepProgress: {
+      payload: Prisma.$StepProgressPayload<ExtArgs>
+      fields: Prisma.StepProgressFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StepProgressFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepProgressPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StepProgressFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepProgressPayload>
+        }
+        findFirst: {
+          args: Prisma.StepProgressFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepProgressPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StepProgressFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepProgressPayload>
+        }
+        findMany: {
+          args: Prisma.StepProgressFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepProgressPayload>[]
+        }
+        create: {
+          args: Prisma.StepProgressCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepProgressPayload>
+        }
+        createMany: {
+          args: Prisma.StepProgressCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StepProgressCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepProgressPayload>[]
+        }
+        delete: {
+          args: Prisma.StepProgressDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepProgressPayload>
+        }
+        update: {
+          args: Prisma.StepProgressUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepProgressPayload>
+        }
+        deleteMany: {
+          args: Prisma.StepProgressDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StepProgressUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StepProgressUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepProgressPayload>[]
+        }
+        upsert: {
+          args: Prisma.StepProgressUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepProgressPayload>
+        }
+        aggregate: {
+          args: Prisma.StepProgressAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStepProgress>
+        }
+        groupBy: {
+          args: Prisma.StepProgressGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StepProgressGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StepProgressCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StepProgressCountAggregateOutputType> | number
+        }
+      }
+    }
+    CvDiagnostic: {
+      payload: Prisma.$CvDiagnosticPayload<ExtArgs>
+      fields: Prisma.CvDiagnosticFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CvDiagnosticFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CvDiagnosticPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CvDiagnosticFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CvDiagnosticPayload>
+        }
+        findFirst: {
+          args: Prisma.CvDiagnosticFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CvDiagnosticPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CvDiagnosticFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CvDiagnosticPayload>
+        }
+        findMany: {
+          args: Prisma.CvDiagnosticFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CvDiagnosticPayload>[]
+        }
+        create: {
+          args: Prisma.CvDiagnosticCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CvDiagnosticPayload>
+        }
+        createMany: {
+          args: Prisma.CvDiagnosticCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CvDiagnosticCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CvDiagnosticPayload>[]
+        }
+        delete: {
+          args: Prisma.CvDiagnosticDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CvDiagnosticPayload>
+        }
+        update: {
+          args: Prisma.CvDiagnosticUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CvDiagnosticPayload>
+        }
+        deleteMany: {
+          args: Prisma.CvDiagnosticDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CvDiagnosticUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CvDiagnosticUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CvDiagnosticPayload>[]
+        }
+        upsert: {
+          args: Prisma.CvDiagnosticUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CvDiagnosticPayload>
+        }
+        aggregate: {
+          args: Prisma.CvDiagnosticAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCvDiagnostic>
+        }
+        groupBy: {
+          args: Prisma.CvDiagnosticGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CvDiagnosticGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CvDiagnosticCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CvDiagnosticCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1270,12 +1645,97 @@ export const ActivityRegistrationScalarFieldEnum = {
 export type ActivityRegistrationScalarFieldEnum = (typeof ActivityRegistrationScalarFieldEnum)[keyof typeof ActivityRegistrationScalarFieldEnum]
 
 
+export const PathwayScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  level: 'level',
+  status: 'status',
+  creatorId: 'creatorId',
+  companyId: 'companyId',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PathwayScalarFieldEnum = (typeof PathwayScalarFieldEnum)[keyof typeof PathwayScalarFieldEnum]
+
+
+export const PathwayStepScalarFieldEnum = {
+  id: 'id',
+  pathwayId: 'pathwayId',
+  position: 'position',
+  type: 'type',
+  title: 'title',
+  content: 'content',
+  activityId: 'activityId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PathwayStepScalarFieldEnum = (typeof PathwayStepScalarFieldEnum)[keyof typeof PathwayStepScalarFieldEnum]
+
+
+export const PathwayEnrollmentScalarFieldEnum = {
+  id: 'id',
+  pathwayId: 'pathwayId',
+  userId: 'userId',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PathwayEnrollmentScalarFieldEnum = (typeof PathwayEnrollmentScalarFieldEnum)[keyof typeof PathwayEnrollmentScalarFieldEnum]
+
+
+export const StepProgressScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  stepId: 'stepId',
+  completedAt: 'completedAt',
+  submissionUrl: 'submissionUrl',
+  submissionText: 'submissionText',
+  reviewStatus: 'reviewStatus',
+  reviewComment: 'reviewComment',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StepProgressScalarFieldEnum = (typeof StepProgressScalarFieldEnum)[keyof typeof StepProgressScalarFieldEnum]
+
+
+export const CvDiagnosticScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  targetJob: 'targetJob',
+  overallScore: 'overallScore',
+  structureScore: 'structureScore',
+  clarityScore: 'clarityScore',
+  relevanceScore: 'relevanceScore',
+  keywordsScore: 'keywordsScore',
+  writingScore: 'writingScore',
+  potentialScore: 'potentialScore',
+  result: 'result',
+  createdAt: 'createdAt'
+} as const
+
+export type CvDiagnosticScalarFieldEnum = (typeof CvDiagnosticScalarFieldEnum)[keyof typeof CvDiagnosticScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1292,6 +1752,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1483,6 +1952,90 @@ export type ListEnumActivityStatusFieldRefInput<$PrismaModel> = FieldRefInputTyp
 
 
 /**
+ * Reference to a field of type 'PathwayLevel'
+ */
+export type EnumPathwayLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PathwayLevel'>
+    
+
+
+/**
+ * Reference to a field of type 'PathwayLevel[]'
+ */
+export type ListEnumPathwayLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PathwayLevel[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PathwayStatus'
+ */
+export type EnumPathwayStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PathwayStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PathwayStatus[]'
+ */
+export type ListEnumPathwayStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PathwayStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'StepType'
+ */
+export type EnumStepTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StepType'>
+    
+
+
+/**
+ * Reference to a field of type 'StepType[]'
+ */
+export type ListEnumStepTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StepType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'EnrollmentStatus'
+ */
+export type EnumEnrollmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EnrollmentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'EnrollmentStatus[]'
+ */
+export type ListEnumEnrollmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EnrollmentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ReviewStatus'
+ */
+export type EnumReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReviewStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ReviewStatus[]'
+ */
+export type ListEnumReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReviewStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -1655,6 +2208,11 @@ export type GlobalOmitConfig = {
   post?: Prisma.PostOmit
   activity?: Prisma.ActivityOmit
   activityRegistration?: Prisma.ActivityRegistrationOmit
+  pathway?: Prisma.PathwayOmit
+  pathwayStep?: Prisma.PathwayStepOmit
+  pathwayEnrollment?: Prisma.PathwayEnrollmentOmit
+  stepProgress?: Prisma.StepProgressOmit
+  cvDiagnostic?: Prisma.CvDiagnosticOmit
 }
 
 /* Types for Logging */

@@ -76,7 +76,10 @@ export async function CompanyDashboardPage() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <Button href={routes.company.publishOffer}>Publier une offre</Button>
             <Button href={routes.company.publishActivity} variant="outline">
-              Publier une activité
+              Publier une activitǸ
+            </Button>
+            <Button href={routes.company.pathways} variant="outline">
+              Mes formations
             </Button>
             <Button href={routes.company.newPost} variant="outline">
               Nouvelle publication

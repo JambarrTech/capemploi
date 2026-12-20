@@ -59,7 +59,12 @@ export const ModelName = {
   PasswordResetToken: 'PasswordResetToken',
   Post: 'Post',
   Activity: 'Activity',
-  ActivityRegistration: 'ActivityRegistration'
+  ActivityRegistration: 'ActivityRegistration',
+  Pathway: 'Pathway',
+  PathwayStep: 'PathwayStep',
+  PathwayEnrollment: 'PathwayEnrollment',
+  StepProgress: 'StepProgress',
+  CvDiagnostic: 'CvDiagnostic'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -218,12 +223,97 @@ export const ActivityRegistrationScalarFieldEnum = {
 export type ActivityRegistrationScalarFieldEnum = (typeof ActivityRegistrationScalarFieldEnum)[keyof typeof ActivityRegistrationScalarFieldEnum]
 
 
+export const PathwayScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  level: 'level',
+  status: 'status',
+  creatorId: 'creatorId',
+  companyId: 'companyId',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PathwayScalarFieldEnum = (typeof PathwayScalarFieldEnum)[keyof typeof PathwayScalarFieldEnum]
+
+
+export const PathwayStepScalarFieldEnum = {
+  id: 'id',
+  pathwayId: 'pathwayId',
+  position: 'position',
+  type: 'type',
+  title: 'title',
+  content: 'content',
+  activityId: 'activityId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PathwayStepScalarFieldEnum = (typeof PathwayStepScalarFieldEnum)[keyof typeof PathwayStepScalarFieldEnum]
+
+
+export const PathwayEnrollmentScalarFieldEnum = {
+  id: 'id',
+  pathwayId: 'pathwayId',
+  userId: 'userId',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PathwayEnrollmentScalarFieldEnum = (typeof PathwayEnrollmentScalarFieldEnum)[keyof typeof PathwayEnrollmentScalarFieldEnum]
+
+
+export const StepProgressScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  stepId: 'stepId',
+  completedAt: 'completedAt',
+  submissionUrl: 'submissionUrl',
+  submissionText: 'submissionText',
+  reviewStatus: 'reviewStatus',
+  reviewComment: 'reviewComment',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StepProgressScalarFieldEnum = (typeof StepProgressScalarFieldEnum)[keyof typeof StepProgressScalarFieldEnum]
+
+
+export const CvDiagnosticScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  targetJob: 'targetJob',
+  overallScore: 'overallScore',
+  structureScore: 'structureScore',
+  clarityScore: 'clarityScore',
+  relevanceScore: 'relevanceScore',
+  keywordsScore: 'keywordsScore',
+  writingScore: 'writingScore',
+  potentialScore: 'potentialScore',
+  result: 'result',
+  createdAt: 'createdAt'
+} as const
+
+export type CvDiagnosticScalarFieldEnum = (typeof CvDiagnosticScalarFieldEnum)[keyof typeof CvDiagnosticScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -240,4 +330,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

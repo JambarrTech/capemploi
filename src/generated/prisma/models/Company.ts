@@ -155,7 +155,7 @@ export type CompanyAggregateArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `?n` Companies from the position of the cursor.
+   * Take `±n` Companies from the position of the cursor.
    */
   take?: number
   /**
@@ -265,6 +265,7 @@ export type CompanyWhereInput = {
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   offers?: Prisma.OfferListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
+  pathways?: Prisma.PathwayListRelationFilter
 }
 
 export type CompanyOrderByWithRelationInput = {
@@ -286,6 +287,7 @@ export type CompanyOrderByWithRelationInput = {
   owner?: Prisma.UserOrderByWithRelationInput
   offers?: Prisma.OfferOrderByRelationAggregateInput
   activities?: Prisma.ActivityOrderByRelationAggregateInput
+  pathways?: Prisma.PathwayOrderByRelationAggregateInput
 }
 
 export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -310,6 +312,7 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   offers?: Prisma.OfferListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
+  pathways?: Prisma.PathwayListRelationFilter
 }, "id" | "ownerId" | "name" | "ninea">
 
 export type CompanyOrderByWithAggregationInput = {
@@ -372,6 +375,7 @@ export type CompanyCreateInput = {
   owner: Prisma.UserCreateNestedOneWithoutCompanyInput
   offers?: Prisma.OfferCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
+  pathways?: Prisma.PathwayCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateInput = {
@@ -392,6 +396,7 @@ export type CompanyUncheckedCreateInput = {
   updatedAt?: Date | string
   offers?: Prisma.OfferUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
+  pathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUpdateInput = {
@@ -412,6 +417,7 @@ export type CompanyUpdateInput = {
   owner?: Prisma.UserUpdateOneRequiredWithoutCompanyNestedInput
   offers?: Prisma.OfferUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
+  pathways?: Prisma.PathwayUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateInput = {
@@ -432,6 +438,7 @@ export type CompanyUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   offers?: Prisma.OfferUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
+  pathways?: Prisma.PathwayUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateManyInput = {
@@ -619,6 +626,22 @@ export type CompanyUpdateOneRequiredWithoutActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutActivitiesInput, Prisma.CompanyUpdateWithoutActivitiesInput>, Prisma.CompanyUncheckedUpdateWithoutActivitiesInput>
 }
 
+export type CompanyCreateNestedOneWithoutPathwaysInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutPathwaysInput, Prisma.CompanyUncheckedCreateWithoutPathwaysInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutPathwaysInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneWithoutPathwaysNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutPathwaysInput, Prisma.CompanyUncheckedCreateWithoutPathwaysInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutPathwaysInput
+  upsert?: Prisma.CompanyUpsertWithoutPathwaysInput
+  disconnect?: Prisma.CompanyWhereInput | boolean
+  delete?: Prisma.CompanyWhereInput | boolean
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutPathwaysInput, Prisma.CompanyUpdateWithoutPathwaysInput>, Prisma.CompanyUncheckedUpdateWithoutPathwaysInput>
+}
+
 export type CompanyCreateWithoutOwnerInput = {
   id?: string
   name: string
@@ -636,6 +659,7 @@ export type CompanyCreateWithoutOwnerInput = {
   updatedAt?: Date | string
   offers?: Prisma.OfferCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
+  pathways?: Prisma.PathwayCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutOwnerInput = {
@@ -655,6 +679,7 @@ export type CompanyUncheckedCreateWithoutOwnerInput = {
   updatedAt?: Date | string
   offers?: Prisma.OfferUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
+  pathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutOwnerInput = {
@@ -690,6 +715,7 @@ export type CompanyUpdateWithoutOwnerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   offers?: Prisma.OfferUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
+  pathways?: Prisma.PathwayUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutOwnerInput = {
@@ -709,6 +735,7 @@ export type CompanyUncheckedUpdateWithoutOwnerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   offers?: Prisma.OfferUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
+  pathways?: Prisma.PathwayUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutOffersInput = {
@@ -728,6 +755,7 @@ export type CompanyCreateWithoutOffersInput = {
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
+  pathways?: Prisma.PathwayCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutOffersInput = {
@@ -747,6 +775,7 @@ export type CompanyUncheckedCreateWithoutOffersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
+  pathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutOffersInput = {
@@ -782,6 +811,7 @@ export type CompanyUpdateWithoutOffersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
+  pathways?: Prisma.PathwayUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutOffersInput = {
@@ -801,6 +831,7 @@ export type CompanyUncheckedUpdateWithoutOffersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
+  pathways?: Prisma.PathwayUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutActivitiesInput = {
@@ -820,6 +851,7 @@ export type CompanyCreateWithoutActivitiesInput = {
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutCompanyInput
   offers?: Prisma.OfferCreateNestedManyWithoutCompanyInput
+  pathways?: Prisma.PathwayCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutActivitiesInput = {
@@ -839,6 +871,7 @@ export type CompanyUncheckedCreateWithoutActivitiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   offers?: Prisma.OfferUncheckedCreateNestedManyWithoutCompanyInput
+  pathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutActivitiesInput = {
@@ -874,6 +907,7 @@ export type CompanyUpdateWithoutActivitiesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutCompanyNestedInput
   offers?: Prisma.OfferUpdateManyWithoutCompanyNestedInput
+  pathways?: Prisma.PathwayUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutActivitiesInput = {
@@ -893,6 +927,103 @@ export type CompanyUncheckedUpdateWithoutActivitiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   offers?: Prisma.OfferUncheckedUpdateManyWithoutCompanyNestedInput
+  pathways?: Prisma.PathwayUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyCreateWithoutPathwaysInput = {
+  id?: string
+  name: string
+  ninea: string
+  rccm?: string | null
+  sector: string
+  city: string
+  phone?: string | null
+  description?: string | null
+  website?: string | null
+  status?: $Enums.CompanyStatus
+  rejectionReason?: string | null
+  verifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutCompanyInput
+  offers?: Prisma.OfferCreateNestedManyWithoutCompanyInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutPathwaysInput = {
+  id?: string
+  ownerId: string
+  name: string
+  ninea: string
+  rccm?: string | null
+  sector: string
+  city: string
+  phone?: string | null
+  description?: string | null
+  website?: string | null
+  status?: $Enums.CompanyStatus
+  rejectionReason?: string | null
+  verifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutCompanyInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutPathwaysInput = {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutPathwaysInput, Prisma.CompanyUncheckedCreateWithoutPathwaysInput>
+}
+
+export type CompanyUpsertWithoutPathwaysInput = {
+  update: Prisma.XOR<Prisma.CompanyUpdateWithoutPathwaysInput, Prisma.CompanyUncheckedUpdateWithoutPathwaysInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutPathwaysInput, Prisma.CompanyUncheckedCreateWithoutPathwaysInput>
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutPathwaysInput = {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR<Prisma.CompanyUpdateWithoutPathwaysInput, Prisma.CompanyUncheckedUpdateWithoutPathwaysInput>
+}
+
+export type CompanyUpdateWithoutPathwaysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  ninea?: Prisma.StringFieldUpdateOperationsInput | string
+  rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sector?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCompanyStatusFieldUpdateOperationsInput | $Enums.CompanyStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutCompanyNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutCompanyNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutPathwaysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  ninea?: Prisma.StringFieldUpdateOperationsInput | string
+  rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sector?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCompanyStatusFieldUpdateOperationsInput | $Enums.CompanyStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutCompanyNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 
@@ -903,11 +1034,13 @@ export type CompanyUncheckedUpdateWithoutActivitiesInput = {
 export type CompanyCountOutputType = {
   offers: number
   activities: number
+  pathways: number
 }
 
 export type CompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   offers?: boolean | CompanyCountOutputTypeCountOffersArgs
   activities?: boolean | CompanyCountOutputTypeCountActivitiesArgs
+  pathways?: boolean | CompanyCountOutputTypeCountPathwaysArgs
 }
 
 /**
@@ -934,6 +1067,13 @@ export type CompanyCountOutputTypeCountActivitiesArgs<ExtArgs extends runtime.Ty
   where?: Prisma.ActivityWhereInput
 }
 
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountPathwaysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PathwayWhereInput
+}
+
 
 export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -954,6 +1094,7 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   offers?: boolean | Prisma.Company$offersArgs<ExtArgs>
   activities?: boolean | Prisma.Company$activitiesArgs<ExtArgs>
+  pathways?: boolean | Prisma.Company$pathwaysArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["company"]>
 
@@ -1018,6 +1159,7 @@ export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   offers?: boolean | Prisma.Company$offersArgs<ExtArgs>
   activities?: boolean | Prisma.Company$activitiesArgs<ExtArgs>
+  pathways?: boolean | Prisma.Company$pathwaysArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CompanyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1033,6 +1175,7 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     owner: Prisma.$UserPayload<ExtArgs>
     offers: Prisma.$OfferPayload<ExtArgs>[]
     activities: Prisma.$ActivityPayload<ExtArgs>[]
+    pathways: Prisma.$PathwayPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1447,6 +1590,7 @@ export interface Prisma__CompanyClient<T, Null = never, ExtArgs extends runtime.
   owner<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   offers<T extends Prisma.Company$offersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$offersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.Company$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pathways<T extends Prisma.Company$pathwaysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$pathwaysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PathwayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1574,7 +1718,7 @@ export type CompanyFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `?n` Companies from the position of the cursor.
+   * Take `±n` Companies from the position of the cursor.
    */
   take?: number
   /**
@@ -1626,7 +1770,7 @@ export type CompanyFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `?n` Companies from the position of the cursor.
+   * Take `±n` Companies from the position of the cursor.
    */
   take?: number
   /**
@@ -1678,7 +1822,7 @@ export type CompanyFindManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `?n` Companies from the position of the cursor.
+   * Take `±n` Companies from the position of the cursor.
    */
   take?: number
   /**
@@ -1937,6 +2081,30 @@ export type Company$activitiesArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.ActivityScalarFieldEnum | Prisma.ActivityScalarFieldEnum[]
+}
+
+/**
+ * Company.pathways
+ */
+export type Company$pathwaysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Pathway
+   */
+  select?: Prisma.PathwaySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Pathway
+   */
+  omit?: Prisma.PathwayOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PathwayInclude<ExtArgs> | null
+  where?: Prisma.PathwayWhereInput
+  orderBy?: Prisma.PathwayOrderByWithRelationInput | Prisma.PathwayOrderByWithRelationInput[]
+  cursor?: Prisma.PathwayWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PathwayScalarFieldEnum | Prisma.PathwayScalarFieldEnum[]
 }
 
 /**
