@@ -7,7 +7,7 @@ import { resetPasswordSchema } from '@/lib/validation/schemas';
 
 export async function POST(request: Request) {
   return runApi(request, async () => {
-    rateLimit(`reset:${clientIp(request)}`, 5, 15 * 60 * 1000);
+    await rateLimit(`reset:${clientIp(request)}`, 5, 15 * 60 * 1000);
 
     const data = await parseBody(request, resetPasswordSchema);
 

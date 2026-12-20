@@ -2,13 +2,13 @@ import { db } from '@/lib/db';
 import { hashPassword } from '@/lib/auth/password';
 import { createSession, toSessionUser } from '@/lib/auth/session';
 import { homeForUser } from '@/lib/auth/types';
-import { ApiError, clientIp, json, parseBody, rateLimit, runApi } from '@/lib/api/http';
+import { ApiError, clientIp, isSecureRequest, json, parseBody, rateLimit, runApi } from '@/lib/api/http';
 import { signupSchema } from '@/lib/validation/schemas';
 
 export async function POST(request: Request) {
   return runApi(request, async () => {
     const ip = clientIp(request);
-    rateLimit(`signup:${ip}`, 5, 15 * 60 * 1000);
+    await rateLimit(`signup:${ip}`, 5, 15 * 60 * 1000);
 
     const data = await parseBody(request, signupSchema);
 
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
         include: { company: true },
       });
 
-      await createSession(user.id, new URL(request.url).protocol === 'https:');
+      await createSession(user.id, isSecureRequest(request));
       const sessionUser = toSessionUser(user);
 
       return json({ user: sessionUser, redirectTo: homeForUser(sessionUser) }, { status: 201 });
@@ -61,7 +61,7 @@ export async function POST(request: Request) {
       include: { company: true },
     });
 
-    await createSession(user.id, new URL(request.url).protocol === 'https:');
+    await createSession(user.id, isSecureRequest(request));
     const sessionUser = toSessionUser(user);
 
     return json(

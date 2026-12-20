@@ -52,7 +52,8 @@ export const adminNav: AdminNavItem[] = [
   { label: 'Utilisateurs', href: routes.admin.users },
   { label: 'Offres et activitǸs', href: routes.admin.listings, countKey: 'listings' },
   { label: 'Formations', href: routes.admin.formations },
-  { label: 'CommunautǸ', href: routes.admin.community, countKey: 'community' },
+  { label: 'Certifications', href: routes.admin.certifications },
+  { label: 'Communauté', href: routes.admin.community, countKey: 'community' },
   { label: 'Param��tres', href: routes.admin.settings },
 ];
 

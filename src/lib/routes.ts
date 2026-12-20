@@ -13,11 +13,14 @@ export const routes = {
   login: '/connexion',
   forgotPassword: '/mot-de-passe-oublie',
   resetPassword: '/reinitialiser-mot-de-passe',
+  verification: (code: string) => `/verification/${encodeURIComponent(code)}`,
   candidate: {
     dashboard: '/candidat',
     profile: '/candidat/profil',
     newPost: '/candidat/nouvelle-publication',
     pathways: '/candidat/parcours',
+    pathwayEvaluation: (id: string) => `/candidat/parcours/${id}/evaluation`,
+    certificates: '/candidat/certificats',
     cvDiagnostic: '/candidat/diagnostic-cv',
   },
   company: {
@@ -28,6 +31,7 @@ export const routes = {
     applications: '/entreprise/candidatures',
     applicantProfile: '/entreprise/candidatures/profil',
     pathways: '/entreprise/formations',
+    pathwayQuestions: (id: string) => `/entreprise/formations/${id}/questions`,
   },
   admin: {
     login: '/admin/connexion',
@@ -37,6 +41,7 @@ export const routes = {
     users: '/admin/utilisateurs',
     listings: '/admin/offres',
     formations: '/admin/formations',
+    certifications: '/admin/certifications',
     community: '/admin/communaute',
     settings: '/admin/parametres',
   },

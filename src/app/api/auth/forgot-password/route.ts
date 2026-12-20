@@ -7,7 +7,7 @@ const RESET_TTL_MS = 60 * 60 * 1000;
 
 export async function POST(request: Request) {
   return runApi(request, async () => {
-    rateLimit(`forgot:${clientIp(request)}`, 5, 15 * 60 * 1000);
+    await rateLimit(`forgot:${clientIp(request)}`, 5, 15 * 60 * 1000);
 
     const data = await parseBody(request, forgotPasswordSchema);
     const user = await db().user.findUnique({ where: { email: data.email } });
@@ -28,10 +28,6 @@ export async function POST(request: Request) {
       const baseUrl =
         process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') ?? new URL(request.url).origin;
       resetUrl = `${baseUrl}/reinitialiser-mot-de-passe?token=${encodeURIComponent(token)}`;
-
-      // Aucun fournisseur d'e-mail n'est branché en phase 2 : le lien est
-      // affiché dans la console (et dans la réponse uniquement hors production).
-      console.info(`[auth] Lien de réinitialisation pour ${user.email} : ${resetUrl}`);
     }
 
     return json({

@@ -142,3 +142,18 @@ export const reviewStatusTones: Record<string, BadgeTone> = {
   VALIDATED: 'solid',
   TO_REVISE: 'dark',
 };
+
+export const certificateStatusLabels: Record<string, string> = {
+  VALID: 'Valide',
+  REVOKED: 'Révoqué',
+};
+
+export const certificateStatusTones: Record<string, BadgeTone> = {
+  VALID: 'solid',
+  REVOKED: 'dark',
+};
+
+export const enrollmentStatusLabels: Record<string, string> = {
+  ACTIVE: 'En cours',
+  COMPLETED: 'Terminé',
+};

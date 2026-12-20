@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ApiError, assertSameOrigin, clientIp, rateLimit, resetRateLimit } from './http';
+import {
+  ApiError,
+  assertSameOrigin,
+  clientIp,
+  isSecureRequest,
+  rateLimit,
+  resetRateLimit,
+} from './http';
 
 test('assertSameOrigin accepte une requête same-origin', () => {
   const request = new Request('https://jobsinc.sn/api/offers', {
@@ -21,6 +28,24 @@ test('assertSameOrigin refuse une origine étrangère', () => {
       return error instanceof ApiError && error.status === 403;
     },
   );
+});
+
+test('assertSameOrigin refuse une requête cross-site même sans origine', () => {
+  const request = new Request('https://jobsinc.sn/api/offers', {
+    method: 'POST',
+    headers: { 'sec-fetch-site': 'cross-site' },
+  });
+  assert.throws(
+    () => assertSameOrigin(request),
+    (error: unknown) => error instanceof ApiError && error.status === 403,
+  );
+});
+
+test('isSecureRequest reconnaît x-forwarded-proto', () => {
+  const request = new Request('http://jobsinc.sn/api/auth/login', {
+    headers: { 'x-forwarded-proto': 'https' },
+  });
+  assert.equal(isSecureRequest(request), true);
 });
 
 test('clientIp lit x-forwarded-for en priorité', () => {

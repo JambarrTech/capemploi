@@ -13,3 +13,11 @@ test('routes expose les chemins publics principaux', () => {
 test('routes dynamiques construisent un chemin stable', () => {
   assert.equal(routes.offerDetail('abc123'), '/offres/abc123');
 });
+
+test('routes du module certification et évaluation', () => {
+  assert.equal(routes.candidate.certificates, '/candidat/certificats');
+  assert.equal(routes.candidate.pathwayEvaluation('p1'), '/candidat/parcours/p1/evaluation');
+  assert.equal(routes.company.pathwayQuestions('p1'), '/entreprise/formations/p1/questions');
+  assert.equal(routes.admin.certifications, '/admin/certifications');
+  assert.equal(routes.verification('ABCD2345EFGH'), '/verification/ABCD2345EFGH');
+});

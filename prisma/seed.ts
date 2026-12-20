@@ -354,6 +354,14 @@ async function main() {
       title: 'Découvrir le monde professionnel',
       description: "Un parcours pour comprendre les bases du travail en entreprise : posture, communication, CV et préparation à l'entretien.",
       level: 'BEGINNER',
+      passingScore: 80,
+      skills: [
+        'Communication professionnelle',
+        'Rédaction de CV',
+        'Présentation de soi',
+        'Préparation aux entretiens',
+        'Travail en équipe',
+      ],
       status: 'PUBLISHED',
       creatorId: companyOwner.id,
       companyId: company.id,
@@ -364,6 +372,14 @@ async function main() {
       title: 'Découvrir le monde professionnel',
       description: "Un parcours pour comprendre les bases du travail en entreprise : posture, communication, CV et préparation à l'entretien.",
       level: 'BEGINNER',
+      passingScore: 80,
+      skills: [
+        'Communication professionnelle',
+        'Rédaction de CV',
+        'Présentation de soi',
+        'Préparation aux entretiens',
+        'Travail en équipe',
+      ],
       status: 'PUBLISHED',
       creatorId: companyOwner.id,
       companyId: company.id,
@@ -385,6 +401,13 @@ async function main() {
       title: 'Premiers pas dans le numérique',
       description: 'Un parcours pratique pour démarrer dans les métiers du numérique avec des habitudes de travail professionnelles.',
       level: 'BEGINNER',
+      passingScore: 80,
+      skills: [
+        'Connaissance des métiers du numérique',
+        "Création d'un portfolio",
+        'Collaboration en équipe',
+        'Communication écrite',
+      ],
       status: 'PUBLISHED',
       creatorId: companyOwner.id,
       companyId: company.id,
@@ -395,6 +418,13 @@ async function main() {
       title: 'Premiers pas dans le numérique',
       description: 'Un parcours pratique pour démarrer dans les métiers du numérique avec des habitudes de travail professionnelles.',
       level: 'BEGINNER',
+      passingScore: 80,
+      skills: [
+        'Connaissance des métiers du numérique',
+        "Création d'un portfolio",
+        'Collaboration en équipe',
+        'Communication écrite',
+      ],
       status: 'PUBLISHED',
       creatorId: companyOwner.id,
       companyId: company.id,
@@ -408,6 +438,92 @@ async function main() {
       },
     },
   });
+
+  // Questions d'évaluation (5 questions d'exemple pour le parcours 1)
+  const questions = [
+    {
+      id: 'seed-question-1',
+      statement: "Que devez-vous faire en arrivant à un entretien d'embauche ?",
+      options: [
+        'Arriver en retard pour montrer son détachement',
+        "Téléphoner pendant l'attente",
+        'Arriver quelques minutes en avance et saluer le recruteur',
+        'Ne pas préparer ses réponses',
+      ],
+      correctIndex: 2,
+      explanation:
+        "La ponctualité et la courtoisie donnent une première impression professionnelle. Mieux vaut arriver un peu en avance et préparer ses réponses.",
+    },
+    {
+      id: 'seed-question-2',
+      statement: 'Dans un CV, quel élément est le plus utile pour démontrer une compétence ?',
+      options: [
+        'Le nombre de loisirs pratiqués',
+        'Une expérience ou un projet concret avec un résultat',
+        'La couleur du papier',
+        'Le nom du quartier',
+      ],
+      correctIndex: 1,
+      explanation:
+        'Une expérience ou un projet décrit précisément, avec le résultat obtenu, prouve concrètement la compétence au recruteur.',
+    },
+    {
+      id: 'seed-question-3',
+      statement: "Pendant une réunion d'équipe, quelle attitude favorise la collaboration ?",
+      options: [
+        'Écouter, poser des questions et reformuler',
+        'Couper la parole systématiquement',
+        'Ignorer les messages des collègues',
+        'Imposer son idée sans explication',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Écouter activement et reformuler permet de comprendre les besoins de chacun et de construire une décision commune.',
+    },
+    {
+      id: 'seed-question-4',
+      statement: "Comment réagir face à une consigne professionnelle que l'on n'a pas comprise ?",
+      options: [
+        "Faire semblant d'avoir compris",
+        'Abandonner la tâche',
+        'Attendre sans rien dire',
+        'Poser une question précise pour clarifier',
+      ],
+      correctIndex: 3,
+      explanation:
+        'Demander une clarification précise évite les erreurs et fait avancer le travail plus sûrement.',
+    },
+    {
+      id: 'seed-question-5',
+      statement: "Pourquoi faut-il relire son message avant de l'envoyer à un recruteur ?",
+      options: [
+        "Pour ajouter le plus d'émojis possible",
+        "Pour vérifier l'orthographe, le ton et les informations",
+        'Pour rallonger le texte',
+        "Pour masquer l'objet du message",
+      ],
+      correctIndex: 1,
+      explanation:
+        'La relecture permet de corriger les fautes et de vérifier que le message est clair, respectueux et complet.',
+    },
+  ];
+
+  for (const question of questions) {
+    await prisma.question.upsert({
+      where: { id: question.id },
+      update: {
+        pathwayId: 'seed-pathway-1',
+        statement: question.statement,
+        options: question.options,
+        correctIndex: question.correctIndex,
+        explanation: question.explanation,
+      },
+      create: {
+        ...question,
+        pathwayId: 'seed-pathway-1',
+      },
+    });
+  }
 
   console.log('Seed terminé.');
   console.log('Comptes de démonstration :');

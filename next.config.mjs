@@ -27,6 +27,8 @@ const contentSecurityPolicy = [
 const securityHeaders = [
   { key: 'Content-Security-Policy', value: contentSecurityPolicy },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+  { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
+  { key: 'Origin-Agent-Cluster', value: '?1' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'DENY' },
@@ -48,7 +50,18 @@ const nextConfig = {
     root: projectRoot,
   },
   async headers() {
-    return [{ source: '/(.*)', headers: securityHeaders }];
+    const privateHeaders = [
+      { key: 'Cache-Control', value: 'no-store' },
+      { key: 'X-Robots-Tag', value: 'noindex' },
+    ];
+    return [
+      { source: '/(.*)', headers: securityHeaders },
+      { source: '/api/:path*', headers: privateHeaders },
+      ...['/candidat/:path*', '/entreprise/:path*', '/admin/:path*'].map((source) => ({
+        source,
+        headers: privateHeaders,
+      })),
+    ];
   },
 };
 

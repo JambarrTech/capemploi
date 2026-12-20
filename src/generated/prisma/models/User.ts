@@ -259,6 +259,8 @@ export type UserWhereInput = {
   createdPathways?: Prisma.PathwayListRelationFilter
   enrollments?: Prisma.PathwayEnrollmentListRelationFilter
   cvDiagnostics?: Prisma.CvDiagnosticListRelationFilter
+  evaluationAttempts?: Prisma.EvaluationAttemptListRelationFilter
+  certificates?: Prisma.CertificateListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -285,6 +287,8 @@ export type UserOrderByWithRelationInput = {
   createdPathways?: Prisma.PathwayOrderByRelationAggregateInput
   enrollments?: Prisma.PathwayEnrollmentOrderByRelationAggregateInput
   cvDiagnostics?: Prisma.CvDiagnosticOrderByRelationAggregateInput
+  evaluationAttempts?: Prisma.EvaluationAttemptOrderByRelationAggregateInput
+  certificates?: Prisma.CertificateOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -314,6 +318,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdPathways?: Prisma.PathwayListRelationFilter
   enrollments?: Prisma.PathwayEnrollmentListRelationFilter
   cvDiagnostics?: Prisma.CvDiagnosticListRelationFilter
+  evaluationAttempts?: Prisma.EvaluationAttemptListRelationFilter
+  certificates?: Prisma.CertificateListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -380,6 +386,8 @@ export type UserCreateInput = {
   createdPathways?: Prisma.PathwayCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -406,6 +414,8 @@ export type UserUncheckedCreateInput = {
   createdPathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -432,6 +442,8 @@ export type UserUpdateInput = {
   createdPathways?: Prisma.PathwayUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -458,6 +470,8 @@ export type UserUncheckedUpdateInput = {
   createdPathways?: Prisma.PathwayUncheckedUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -728,6 +742,34 @@ export type UserUpdateOneRequiredWithoutCvDiagnosticsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCvDiagnosticsInput, Prisma.UserUpdateWithoutCvDiagnosticsInput>, Prisma.UserUncheckedUpdateWithoutCvDiagnosticsInput>
 }
 
+export type UserCreateNestedOneWithoutEvaluationAttemptsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEvaluationAttemptsInput, Prisma.UserUncheckedCreateWithoutEvaluationAttemptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEvaluationAttemptsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutEvaluationAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEvaluationAttemptsInput, Prisma.UserUncheckedCreateWithoutEvaluationAttemptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEvaluationAttemptsInput
+  upsert?: Prisma.UserUpsertWithoutEvaluationAttemptsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEvaluationAttemptsInput, Prisma.UserUpdateWithoutEvaluationAttemptsInput>, Prisma.UserUncheckedUpdateWithoutEvaluationAttemptsInput>
+}
+
+export type UserCreateNestedOneWithoutCertificatesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCertificatesInput, Prisma.UserUncheckedCreateWithoutCertificatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCertificatesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCertificatesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCertificatesInput, Prisma.UserUncheckedCreateWithoutCertificatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCertificatesInput
+  upsert?: Prisma.UserUpsertWithoutCertificatesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCertificatesInput, Prisma.UserUpdateWithoutCertificatesInput>, Prisma.UserUncheckedUpdateWithoutCertificatesInput>
+}
+
 export type UserCreateWithoutCompanyInput = {
   id?: string
   email: string
@@ -751,6 +793,8 @@ export type UserCreateWithoutCompanyInput = {
   createdPathways?: Prisma.PathwayCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCompanyInput = {
@@ -776,6 +820,8 @@ export type UserUncheckedCreateWithoutCompanyInput = {
   createdPathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCompanyInput = {
@@ -817,6 +863,8 @@ export type UserUpdateWithoutCompanyInput = {
   createdPathways?: Prisma.PathwayUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCompanyInput = {
@@ -842,6 +890,8 @@ export type UserUncheckedUpdateWithoutCompanyInput = {
   createdPathways?: Prisma.PathwayUncheckedUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutApplicationsInput = {
@@ -867,6 +917,8 @@ export type UserCreateWithoutApplicationsInput = {
   createdPathways?: Prisma.PathwayCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutApplicationsInput = {
@@ -892,6 +944,8 @@ export type UserUncheckedCreateWithoutApplicationsInput = {
   createdPathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutApplicationsInput = {
@@ -933,6 +987,8 @@ export type UserUpdateWithoutApplicationsInput = {
   createdPathways?: Prisma.PathwayUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApplicationsInput = {
@@ -958,6 +1014,8 @@ export type UserUncheckedUpdateWithoutApplicationsInput = {
   createdPathways?: Prisma.PathwayUncheckedUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -983,6 +1041,8 @@ export type UserCreateWithoutSessionsInput = {
   createdPathways?: Prisma.PathwayCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1008,6 +1068,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   createdPathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1049,6 +1111,8 @@ export type UserUpdateWithoutSessionsInput = {
   createdPathways?: Prisma.PathwayUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1074,6 +1138,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   createdPathways?: Prisma.PathwayUncheckedUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -1099,6 +1165,8 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   createdPathways?: Prisma.PathwayCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -1124,6 +1192,8 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   createdPathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -1165,6 +1235,8 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   createdPathways?: Prisma.PathwayUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -1190,6 +1262,8 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   createdPathways?: Prisma.PathwayUncheckedUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPostsInput = {
@@ -1215,6 +1289,8 @@ export type UserCreateWithoutPostsInput = {
   createdPathways?: Prisma.PathwayCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPostsInput = {
@@ -1240,6 +1316,8 @@ export type UserUncheckedCreateWithoutPostsInput = {
   createdPathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPostsInput = {
@@ -1281,6 +1359,8 @@ export type UserUpdateWithoutPostsInput = {
   createdPathways?: Prisma.PathwayUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPostsInput = {
@@ -1306,6 +1386,8 @@ export type UserUncheckedUpdateWithoutPostsInput = {
   createdPathways?: Prisma.PathwayUncheckedUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutActivityRegistrationsInput = {
@@ -1331,6 +1413,8 @@ export type UserCreateWithoutActivityRegistrationsInput = {
   createdPathways?: Prisma.PathwayCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutActivityRegistrationsInput = {
@@ -1356,6 +1440,8 @@ export type UserUncheckedCreateWithoutActivityRegistrationsInput = {
   createdPathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutActivityRegistrationsInput = {
@@ -1397,6 +1483,8 @@ export type UserUpdateWithoutActivityRegistrationsInput = {
   createdPathways?: Prisma.PathwayUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutActivityRegistrationsInput = {
@@ -1422,6 +1510,8 @@ export type UserUncheckedUpdateWithoutActivityRegistrationsInput = {
   createdPathways?: Prisma.PathwayUncheckedUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPathwaysInput = {
@@ -1447,6 +1537,8 @@ export type UserCreateWithoutCreatedPathwaysInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPathwaysInput = {
@@ -1472,6 +1564,8 @@ export type UserUncheckedCreateWithoutCreatedPathwaysInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutUserInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPathwaysInput = {
@@ -1513,6 +1607,8 @@ export type UserUpdateWithoutCreatedPathwaysInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPathwaysInput = {
@@ -1538,6 +1634,8 @@ export type UserUncheckedUpdateWithoutCreatedPathwaysInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutUserNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEnrollmentsInput = {
@@ -1563,6 +1661,8 @@ export type UserCreateWithoutEnrollmentsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   createdPathways?: Prisma.PathwayCreateNestedManyWithoutCreatorInput
   cvDiagnostics?: Prisma.CvDiagnosticCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEnrollmentsInput = {
@@ -1588,6 +1688,8 @@ export type UserUncheckedCreateWithoutEnrollmentsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   createdPathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCreatorInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEnrollmentsInput = {
@@ -1629,6 +1731,8 @@ export type UserUpdateWithoutEnrollmentsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   createdPathways?: Prisma.PathwayUpdateManyWithoutCreatorNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEnrollmentsInput = {
@@ -1654,6 +1758,8 @@ export type UserUncheckedUpdateWithoutEnrollmentsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   createdPathways?: Prisma.PathwayUncheckedUpdateManyWithoutCreatorNestedInput
   cvDiagnostics?: Prisma.CvDiagnosticUncheckedUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCvDiagnosticsInput = {
@@ -1679,6 +1785,8 @@ export type UserCreateWithoutCvDiagnosticsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   createdPathways?: Prisma.PathwayCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCvDiagnosticsInput = {
@@ -1704,6 +1812,8 @@ export type UserUncheckedCreateWithoutCvDiagnosticsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   createdPathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCreatorInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCvDiagnosticsInput = {
@@ -1745,6 +1855,8 @@ export type UserUpdateWithoutCvDiagnosticsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   createdPathways?: Prisma.PathwayUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCvDiagnosticsInput = {
@@ -1770,6 +1882,256 @@ export type UserUncheckedUpdateWithoutCvDiagnosticsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   createdPathways?: Prisma.PathwayUncheckedUpdateManyWithoutCreatorNestedInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutEvaluationAttemptsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  phone?: string | null
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  city?: string | null
+  headline?: string | null
+  bio?: string | null
+  skills?: Prisma.UserCreateskillsInput | string[]
+  cvUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company?: Prisma.CompanyCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutCandidateInput
+  posts?: Prisma.PostCreateNestedManyWithoutAuthorInput
+  activityRegistrations?: Prisma.ActivityRegistrationCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdPathways?: Prisma.PathwayCreateNestedManyWithoutCreatorInput
+  enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutUserInput
+  cvDiagnostics?: Prisma.CvDiagnosticCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutEvaluationAttemptsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  phone?: string | null
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  city?: string | null
+  headline?: string | null
+  bio?: string | null
+  skills?: Prisma.UserCreateskillsInput | string[]
+  cvUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company?: Prisma.CompanyUncheckedCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutCandidateInput
+  posts?: Prisma.PostUncheckedCreateNestedManyWithoutAuthorInput
+  activityRegistrations?: Prisma.ActivityRegistrationUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdPathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCreatorInput
+  enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutUserInput
+  cvDiagnostics?: Prisma.CvDiagnosticUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutEvaluationAttemptsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutEvaluationAttemptsInput, Prisma.UserUncheckedCreateWithoutEvaluationAttemptsInput>
+}
+
+export type UserUpsertWithoutEvaluationAttemptsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutEvaluationAttemptsInput, Prisma.UserUncheckedUpdateWithoutEvaluationAttemptsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutEvaluationAttemptsInput, Prisma.UserUncheckedCreateWithoutEvaluationAttemptsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutEvaluationAttemptsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutEvaluationAttemptsInput, Prisma.UserUncheckedUpdateWithoutEvaluationAttemptsInput>
+}
+
+export type UserUpdateWithoutEvaluationAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skills?: Prisma.UserUpdateskillsInput | string[]
+  cvUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutCandidateNestedInput
+  posts?: Prisma.PostUpdateManyWithoutAuthorNestedInput
+  activityRegistrations?: Prisma.ActivityRegistrationUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdPathways?: Prisma.PathwayUpdateManyWithoutCreatorNestedInput
+  enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutUserNestedInput
+  cvDiagnostics?: Prisma.CvDiagnosticUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutEvaluationAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skills?: Prisma.UserUpdateskillsInput | string[]
+  cvUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUncheckedUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutCandidateNestedInput
+  posts?: Prisma.PostUncheckedUpdateManyWithoutAuthorNestedInput
+  activityRegistrations?: Prisma.ActivityRegistrationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdPathways?: Prisma.PathwayUncheckedUpdateManyWithoutCreatorNestedInput
+  enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  cvDiagnostics?: Prisma.CvDiagnosticUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCertificatesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  phone?: string | null
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  city?: string | null
+  headline?: string | null
+  bio?: string | null
+  skills?: Prisma.UserCreateskillsInput | string[]
+  cvUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company?: Prisma.CompanyCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutCandidateInput
+  posts?: Prisma.PostCreateNestedManyWithoutAuthorInput
+  activityRegistrations?: Prisma.ActivityRegistrationCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdPathways?: Prisma.PathwayCreateNestedManyWithoutCreatorInput
+  enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutUserInput
+  cvDiagnostics?: Prisma.CvDiagnosticCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCertificatesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  phone?: string | null
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  city?: string | null
+  headline?: string | null
+  bio?: string | null
+  skills?: Prisma.UserCreateskillsInput | string[]
+  cvUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company?: Prisma.CompanyUncheckedCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutCandidateInput
+  posts?: Prisma.PostUncheckedCreateNestedManyWithoutAuthorInput
+  activityRegistrations?: Prisma.ActivityRegistrationUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdPathways?: Prisma.PathwayUncheckedCreateNestedManyWithoutCreatorInput
+  enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutUserInput
+  cvDiagnostics?: Prisma.CvDiagnosticUncheckedCreateNestedManyWithoutUserInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCertificatesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCertificatesInput, Prisma.UserUncheckedCreateWithoutCertificatesInput>
+}
+
+export type UserUpsertWithoutCertificatesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCertificatesInput, Prisma.UserUncheckedUpdateWithoutCertificatesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCertificatesInput, Prisma.UserUncheckedCreateWithoutCertificatesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCertificatesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCertificatesInput, Prisma.UserUncheckedUpdateWithoutCertificatesInput>
+}
+
+export type UserUpdateWithoutCertificatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skills?: Prisma.UserUpdateskillsInput | string[]
+  cvUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutCandidateNestedInput
+  posts?: Prisma.PostUpdateManyWithoutAuthorNestedInput
+  activityRegistrations?: Prisma.ActivityRegistrationUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdPathways?: Prisma.PathwayUpdateManyWithoutCreatorNestedInput
+  enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutUserNestedInput
+  cvDiagnostics?: Prisma.CvDiagnosticUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCertificatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skills?: Prisma.UserUpdateskillsInput | string[]
+  cvUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUncheckedUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutCandidateNestedInput
+  posts?: Prisma.PostUncheckedUpdateManyWithoutAuthorNestedInput
+  activityRegistrations?: Prisma.ActivityRegistrationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdPathways?: Prisma.PathwayUncheckedUpdateManyWithoutCreatorNestedInput
+  enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  cvDiagnostics?: Prisma.CvDiagnosticUncheckedUpdateManyWithoutUserNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1786,6 +2148,8 @@ export type UserCountOutputType = {
   createdPathways: number
   enrollments: number
   cvDiagnostics: number
+  evaluationAttempts: number
+  certificates: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1797,6 +2161,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   createdPathways?: boolean | UserCountOutputTypeCountCreatedPathwaysArgs
   enrollments?: boolean | UserCountOutputTypeCountEnrollmentsArgs
   cvDiagnostics?: boolean | UserCountOutputTypeCountCvDiagnosticsArgs
+  evaluationAttempts?: boolean | UserCountOutputTypeCountEvaluationAttemptsArgs
+  certificates?: boolean | UserCountOutputTypeCountCertificatesArgs
 }
 
 /**
@@ -1865,6 +2231,20 @@ export type UserCountOutputTypeCountCvDiagnosticsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.CvDiagnosticWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountEvaluationAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EvaluationAttemptWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCertificatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CertificateWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1890,6 +2270,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdPathways?: boolean | Prisma.User$createdPathwaysArgs<ExtArgs>
   enrollments?: boolean | Prisma.User$enrollmentsArgs<ExtArgs>
   cvDiagnostics?: boolean | Prisma.User$cvDiagnosticsArgs<ExtArgs>
+  evaluationAttempts?: boolean | Prisma.User$evaluationAttemptsArgs<ExtArgs>
+  certificates?: boolean | Prisma.User$certificatesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1955,6 +2337,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdPathways?: boolean | Prisma.User$createdPathwaysArgs<ExtArgs>
   enrollments?: boolean | Prisma.User$enrollmentsArgs<ExtArgs>
   cvDiagnostics?: boolean | Prisma.User$cvDiagnosticsArgs<ExtArgs>
+  evaluationAttempts?: boolean | Prisma.User$evaluationAttemptsArgs<ExtArgs>
+  certificates?: boolean | Prisma.User$certificatesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1972,6 +2356,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdPathways: Prisma.$PathwayPayload<ExtArgs>[]
     enrollments: Prisma.$PathwayEnrollmentPayload<ExtArgs>[]
     cvDiagnostics: Prisma.$CvDiagnosticPayload<ExtArgs>[]
+    evaluationAttempts: Prisma.$EvaluationAttemptPayload<ExtArgs>[]
+    certificates: Prisma.$CertificatePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2391,6 +2777,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   createdPathways<T extends Prisma.User$createdPathwaysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdPathwaysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PathwayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   enrollments<T extends Prisma.User$enrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PathwayEnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cvDiagnostics<T extends Prisma.User$cvDiagnosticsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cvDiagnosticsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CvDiagnosticPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  evaluationAttempts<T extends Prisma.User$evaluationAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$evaluationAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EvaluationAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  certificates<T extends Prisma.User$certificatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$certificatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3035,6 +3423,54 @@ export type User$cvDiagnosticsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.CvDiagnosticScalarFieldEnum | Prisma.CvDiagnosticScalarFieldEnum[]
+}
+
+/**
+ * User.evaluationAttempts
+ */
+export type User$evaluationAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EvaluationAttempt
+   */
+  select?: Prisma.EvaluationAttemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EvaluationAttempt
+   */
+  omit?: Prisma.EvaluationAttemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EvaluationAttemptInclude<ExtArgs> | null
+  where?: Prisma.EvaluationAttemptWhereInput
+  orderBy?: Prisma.EvaluationAttemptOrderByWithRelationInput | Prisma.EvaluationAttemptOrderByWithRelationInput[]
+  cursor?: Prisma.EvaluationAttemptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EvaluationAttemptScalarFieldEnum | Prisma.EvaluationAttemptScalarFieldEnum[]
+}
+
+/**
+ * User.certificates
+ */
+export type User$certificatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Certificate
+   */
+  select?: Prisma.CertificateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Certificate
+   */
+  omit?: Prisma.CertificateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CertificateInclude<ExtArgs> | null
+  where?: Prisma.CertificateWhereInput
+  orderBy?: Prisma.CertificateOrderByWithRelationInput | Prisma.CertificateOrderByWithRelationInput[]
+  cursor?: Prisma.CertificateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CertificateScalarFieldEnum | Prisma.CertificateScalarFieldEnum[]
 }
 
 /**
