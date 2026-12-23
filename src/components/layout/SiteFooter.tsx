@@ -10,7 +10,8 @@ export function SiteFooter() {
         <div className="site-footer__about">
           <p className="site-footer__brand">CAP EMPLOI</p>
           <p className="text-muted" style={{ marginTop: 8 }}>
-            Emploi, stages et employabilité pour les candidats et les entreprises du Sénégal.
+            La plateforme qui relie candidats et entreprises, et prépare les étudiants à leur premier
+            emploi.
           </p>
         </div>
         <nav className="site-footer__nav">

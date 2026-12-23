@@ -29,6 +29,7 @@ export async function POST(request: Request) {
       const baseUrl =
         process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') ?? new URL(request.url).origin;
       resetUrl = `${baseUrl}/reinitialiser-mot-de-passe?token=${encodeURIComponent(token)}`;
+<<<<<<< HEAD
 
       await sendPasswordResetEmail({
         to: user.email,
@@ -36,6 +37,8 @@ export async function POST(request: Request) {
         resetUrl,
         idempotencyKey: `password-reset:${hashToken(token)}`,
       });
+=======
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
     }
 
     return json({

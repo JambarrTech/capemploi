@@ -267,20 +267,33 @@ export async function CandidateDashboardPage() {
                         {done}/{total} étapes terminées ({percent} %)
                       </p>
                     </div>
-                    <a
-                      href={routes.formationDetail(enrollment.pathway.id)}
-                      style={{ color: 'var(--color-primary-dark)', fontWeight: 600, textDecoration: 'underline' }}
-                    >
-                      Continuer
-                    </a>
+                    <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
+                      {total > 0 && done === total && (
+                        <a
+                          href={routes.candidate.pathwayEvaluation(enrollment.pathway.id)}
+                          style={{ color: 'var(--color-primary-dark)', fontWeight: 600, textDecoration: 'underline' }}
+                        >
+                          Passer l’évaluation
+                        </a>
+                      )}
+                      <a
+                        href={routes.formationDetail(enrollment.pathway.id)}
+                        style={{ color: 'var(--color-primary-dark)', fontWeight: 600, textDecoration: 'underline' }}
+                      >
+                        Continuer
+                      </a>
+                    </div>
                   </li>
                 );
               })}
             </ul>
           )}
-          <div style={{ marginTop: 12 }}>
+          <div style={{ marginTop: 12, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <Button href={routes.candidate.pathways} variant="outline" style={{ padding: '8px 16px' }}>
               Voir tous mes parcours
+            </Button>
+            <Button href={routes.candidate.certificates} variant="outline" style={{ padding: '8px 16px' }}>
+              Mes certificats
             </Button>
           </div>
 

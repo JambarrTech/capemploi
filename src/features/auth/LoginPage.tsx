@@ -46,6 +46,30 @@ export async function LoginPage() {
               Créer un compte
             </Link>
           </p>
+<<<<<<< HEAD
+=======
+
+          {process.env.NODE_ENV === 'development' && (
+            <div
+              style={{
+                marginTop: 24,
+                padding: 16,
+                border: '1px dashed var(--color-border)',
+                borderRadius: 10,
+                fontSize: 13,
+                lineHeight: 1.7,
+              }}
+            >
+              <strong>Comptes de démonstration</strong>
+              <br />
+              Candidat : candidat@capemploi.sn / Candidat123!
+              <br />
+              Entreprise : contact@terangadigital.sn / Entreprise123!
+              <br />
+              Admin : admin@capemploi.sn / Admin123!
+            </div>
+          )}
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
         </div>
       </PageContainer>
     </>

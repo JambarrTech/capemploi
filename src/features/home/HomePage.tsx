@@ -30,6 +30,7 @@ export async function HomePage() {
       <section className="cap-hero cap-hero--prototype">
         <PageContainer as="div" className="cap-hero__inner">
           <Reveal>
+<<<<<<< HEAD
             <div className="cap-hero__prototype-copy">
               <p className="cap-eyebrow cap-eyebrow--light">EMPLOI, STAGE, ALTERNANCE, FREELANCE</p>
               <h1>
@@ -59,6 +60,21 @@ export async function HomePage() {
                 <Link href={routes.employability}>Événements</Link>
               </div>
             </div>
+=======
+            <h1
+              style={{
+                maxWidth: 760,
+                fontSize: 'clamp(36px,6vw,60px)',
+                fontWeight: 800,
+                lineHeight: 1.05,
+              }}
+            >
+              Donnez un cap à votre parcours.
+            </h1>
+            <p style={{ maxWidth: 560, marginTop: 20, fontSize: 'clamp(15px, 2.5vw, 18px)' }}>
+              Des offres vérifiées, des entreprises contrôlées par NINEA, et une préparation concrète pour décrocher votre premier emploi.
+            </p>
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
           </Reveal>
         </PageContainer>
       </section>

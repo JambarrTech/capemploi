@@ -20,8 +20,18 @@ export type PathwayModel = runtime.Types.Result.DefaultSelection<Prisma.$Pathway
 
 export type AggregatePathway = {
   _count: PathwayCountAggregateOutputType | null
+  _avg: PathwayAvgAggregateOutputType | null
+  _sum: PathwaySumAggregateOutputType | null
   _min: PathwayMinAggregateOutputType | null
   _max: PathwayMaxAggregateOutputType | null
+}
+
+export type PathwayAvgAggregateOutputType = {
+  passingScore: number | null
+}
+
+export type PathwaySumAggregateOutputType = {
+  passingScore: number | null
 }
 
 export type PathwayMinAggregateOutputType = {
@@ -32,6 +42,7 @@ export type PathwayMinAggregateOutputType = {
   status: $Enums.PathwayStatus | null
   creatorId: string | null
   companyId: string | null
+  passingScore: number | null
   publishedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -45,6 +56,7 @@ export type PathwayMaxAggregateOutputType = {
   status: $Enums.PathwayStatus | null
   creatorId: string | null
   companyId: string | null
+  passingScore: number | null
   publishedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -58,12 +70,22 @@ export type PathwayCountAggregateOutputType = {
   status: number
   creatorId: number
   companyId: number
+  passingScore: number
+  skills: number
   publishedAt: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type PathwayAvgAggregateInputType = {
+  passingScore?: true
+}
+
+export type PathwaySumAggregateInputType = {
+  passingScore?: true
+}
 
 export type PathwayMinAggregateInputType = {
   id?: true
@@ -73,6 +95,7 @@ export type PathwayMinAggregateInputType = {
   status?: true
   creatorId?: true
   companyId?: true
+  passingScore?: true
   publishedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -86,6 +109,7 @@ export type PathwayMaxAggregateInputType = {
   status?: true
   creatorId?: true
   companyId?: true
+  passingScore?: true
   publishedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -99,6 +123,8 @@ export type PathwayCountAggregateInputType = {
   status?: true
   creatorId?: true
   companyId?: true
+  passingScore?: true
+  skills?: true
   publishedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -143,6 +169,18 @@ export type PathwayAggregateArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: PathwayAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: PathwaySumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: PathwayMinAggregateInputType
@@ -173,6 +211,8 @@ export type PathwayGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   _count?: PathwayCountAggregateInputType | true
+  _avg?: PathwayAvgAggregateInputType
+  _sum?: PathwaySumAggregateInputType
   _min?: PathwayMinAggregateInputType
   _max?: PathwayMaxAggregateInputType
 }
@@ -185,10 +225,14 @@ export type PathwayGroupByOutputType = {
   status: $Enums.PathwayStatus
   creatorId: string
   companyId: string | null
+  passingScore: number
+  skills: string[]
   publishedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: PathwayCountAggregateOutputType | null
+  _avg: PathwayAvgAggregateOutputType | null
+  _sum: PathwaySumAggregateOutputType | null
   _min: PathwayMinAggregateOutputType | null
   _max: PathwayMaxAggregateOutputType | null
 }
@@ -219,6 +263,8 @@ export type PathwayWhereInput = {
   status?: Prisma.EnumPathwayStatusFilter<"Pathway"> | $Enums.PathwayStatus
   creatorId?: Prisma.StringFilter<"Pathway"> | string
   companyId?: Prisma.StringNullableFilter<"Pathway"> | string | null
+  passingScore?: Prisma.IntFilter<"Pathway"> | number
+  skills?: Prisma.StringNullableListFilter<"Pathway">
   publishedAt?: Prisma.DateTimeNullableFilter<"Pathway"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Pathway"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Pathway"> | Date | string
@@ -226,6 +272,9 @@ export type PathwayWhereInput = {
   company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
   steps?: Prisma.PathwayStepListRelationFilter
   enrollments?: Prisma.PathwayEnrollmentListRelationFilter
+  questions?: Prisma.QuestionListRelationFilter
+  evaluationAttempts?: Prisma.EvaluationAttemptListRelationFilter
+  certificates?: Prisma.CertificateListRelationFilter
 }
 
 export type PathwayOrderByWithRelationInput = {
@@ -236,6 +285,8 @@ export type PathwayOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   companyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  passingScore?: Prisma.SortOrder
+  skills?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -243,6 +294,9 @@ export type PathwayOrderByWithRelationInput = {
   company?: Prisma.CompanyOrderByWithRelationInput
   steps?: Prisma.PathwayStepOrderByRelationAggregateInput
   enrollments?: Prisma.PathwayEnrollmentOrderByRelationAggregateInput
+  questions?: Prisma.QuestionOrderByRelationAggregateInput
+  evaluationAttempts?: Prisma.EvaluationAttemptOrderByRelationAggregateInput
+  certificates?: Prisma.CertificateOrderByRelationAggregateInput
 }
 
 export type PathwayWhereUniqueInput = Prisma.AtLeast<{
@@ -256,6 +310,8 @@ export type PathwayWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumPathwayStatusFilter<"Pathway"> | $Enums.PathwayStatus
   creatorId?: Prisma.StringFilter<"Pathway"> | string
   companyId?: Prisma.StringNullableFilter<"Pathway"> | string | null
+  passingScore?: Prisma.IntFilter<"Pathway"> | number
+  skills?: Prisma.StringNullableListFilter<"Pathway">
   publishedAt?: Prisma.DateTimeNullableFilter<"Pathway"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Pathway"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Pathway"> | Date | string
@@ -263,6 +319,9 @@ export type PathwayWhereUniqueInput = Prisma.AtLeast<{
   company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
   steps?: Prisma.PathwayStepListRelationFilter
   enrollments?: Prisma.PathwayEnrollmentListRelationFilter
+  questions?: Prisma.QuestionListRelationFilter
+  evaluationAttempts?: Prisma.EvaluationAttemptListRelationFilter
+  certificates?: Prisma.CertificateListRelationFilter
 }, "id">
 
 export type PathwayOrderByWithAggregationInput = {
@@ -273,12 +332,16 @@ export type PathwayOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   companyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  passingScore?: Prisma.SortOrder
+  skills?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PathwayCountOrderByAggregateInput
+  _avg?: Prisma.PathwayAvgOrderByAggregateInput
   _max?: Prisma.PathwayMaxOrderByAggregateInput
   _min?: Prisma.PathwayMinOrderByAggregateInput
+  _sum?: Prisma.PathwaySumOrderByAggregateInput
 }
 
 export type PathwayScalarWhereWithAggregatesInput = {
@@ -292,6 +355,8 @@ export type PathwayScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumPathwayStatusWithAggregatesFilter<"Pathway"> | $Enums.PathwayStatus
   creatorId?: Prisma.StringWithAggregatesFilter<"Pathway"> | string
   companyId?: Prisma.StringNullableWithAggregatesFilter<"Pathway"> | string | null
+  passingScore?: Prisma.IntWithAggregatesFilter<"Pathway"> | number
+  skills?: Prisma.StringNullableListFilter<"Pathway">
   publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Pathway"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Pathway"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Pathway"> | Date | string
@@ -303,6 +368,8 @@ export type PathwayCreateInput = {
   description: string
   level?: $Enums.PathwayLevel
   status?: $Enums.PathwayStatus
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -310,6 +377,9 @@ export type PathwayCreateInput = {
   company?: Prisma.CompanyCreateNestedOneWithoutPathwaysInput
   steps?: Prisma.PathwayStepCreateNestedManyWithoutPathwayInput
   enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutPathwayInput
 }
 
 export type PathwayUncheckedCreateInput = {
@@ -320,11 +390,16 @@ export type PathwayUncheckedCreateInput = {
   status?: $Enums.PathwayStatus
   creatorId: string
   companyId?: string | null
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   steps?: Prisma.PathwayStepUncheckedCreateNestedManyWithoutPathwayInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutPathwayInput
 }
 
 export type PathwayUpdateInput = {
@@ -333,6 +408,8 @@ export type PathwayUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -340,6 +417,9 @@ export type PathwayUpdateInput = {
   company?: Prisma.CompanyUpdateOneWithoutPathwaysNestedInput
   steps?: Prisma.PathwayStepUpdateManyWithoutPathwayNestedInput
   enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutPathwayNestedInput
 }
 
 export type PathwayUncheckedUpdateInput = {
@@ -350,11 +430,16 @@ export type PathwayUncheckedUpdateInput = {
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   steps?: Prisma.PathwayStepUncheckedUpdateManyWithoutPathwayNestedInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutPathwayNestedInput
 }
 
 export type PathwayCreateManyInput = {
@@ -365,6 +450,8 @@ export type PathwayCreateManyInput = {
   status?: $Enums.PathwayStatus
   creatorId: string
   companyId?: string | null
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -376,6 +463,8 @@ export type PathwayUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -389,6 +478,8 @@ export type PathwayUncheckedUpdateManyInput = {
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -412,9 +503,15 @@ export type PathwayCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
+  passingScore?: Prisma.SortOrder
+  skills?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type PathwayAvgOrderByAggregateInput = {
+  passingScore?: Prisma.SortOrder
 }
 
 export type PathwayMaxOrderByAggregateInput = {
@@ -425,6 +522,7 @@ export type PathwayMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
+  passingScore?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -438,9 +536,14 @@ export type PathwayMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
+  passingScore?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type PathwaySumOrderByAggregateInput = {
+  passingScore?: Prisma.SortOrder
 }
 
 export type PathwayScalarRelationFilter = {
@@ -532,12 +635,21 @@ export type PathwayUncheckedUpdateManyWithoutCompanyNestedInput = {
   deleteMany?: Prisma.PathwayScalarWhereInput | Prisma.PathwayScalarWhereInput[]
 }
 
+export type PathwayCreateskillsInput = {
+  set: string[]
+}
+
 export type EnumPathwayLevelFieldUpdateOperationsInput = {
   set?: $Enums.PathwayLevel
 }
 
 export type EnumPathwayStatusFieldUpdateOperationsInput = {
   set?: $Enums.PathwayStatus
+}
+
+export type PathwayUpdateskillsInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type PathwayCreateNestedOneWithoutStepsInput = {
@@ -568,18 +680,65 @@ export type PathwayUpdateOneRequiredWithoutEnrollmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PathwayUpdateToOneWithWhereWithoutEnrollmentsInput, Prisma.PathwayUpdateWithoutEnrollmentsInput>, Prisma.PathwayUncheckedUpdateWithoutEnrollmentsInput>
 }
 
+export type PathwayCreateNestedOneWithoutQuestionsInput = {
+  create?: Prisma.XOR<Prisma.PathwayCreateWithoutQuestionsInput, Prisma.PathwayUncheckedCreateWithoutQuestionsInput>
+  connectOrCreate?: Prisma.PathwayCreateOrConnectWithoutQuestionsInput
+  connect?: Prisma.PathwayWhereUniqueInput
+}
+
+export type PathwayUpdateOneRequiredWithoutQuestionsNestedInput = {
+  create?: Prisma.XOR<Prisma.PathwayCreateWithoutQuestionsInput, Prisma.PathwayUncheckedCreateWithoutQuestionsInput>
+  connectOrCreate?: Prisma.PathwayCreateOrConnectWithoutQuestionsInput
+  upsert?: Prisma.PathwayUpsertWithoutQuestionsInput
+  connect?: Prisma.PathwayWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PathwayUpdateToOneWithWhereWithoutQuestionsInput, Prisma.PathwayUpdateWithoutQuestionsInput>, Prisma.PathwayUncheckedUpdateWithoutQuestionsInput>
+}
+
+export type PathwayCreateNestedOneWithoutEvaluationAttemptsInput = {
+  create?: Prisma.XOR<Prisma.PathwayCreateWithoutEvaluationAttemptsInput, Prisma.PathwayUncheckedCreateWithoutEvaluationAttemptsInput>
+  connectOrCreate?: Prisma.PathwayCreateOrConnectWithoutEvaluationAttemptsInput
+  connect?: Prisma.PathwayWhereUniqueInput
+}
+
+export type PathwayUpdateOneRequiredWithoutEvaluationAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.PathwayCreateWithoutEvaluationAttemptsInput, Prisma.PathwayUncheckedCreateWithoutEvaluationAttemptsInput>
+  connectOrCreate?: Prisma.PathwayCreateOrConnectWithoutEvaluationAttemptsInput
+  upsert?: Prisma.PathwayUpsertWithoutEvaluationAttemptsInput
+  connect?: Prisma.PathwayWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PathwayUpdateToOneWithWhereWithoutEvaluationAttemptsInput, Prisma.PathwayUpdateWithoutEvaluationAttemptsInput>, Prisma.PathwayUncheckedUpdateWithoutEvaluationAttemptsInput>
+}
+
+export type PathwayCreateNestedOneWithoutCertificatesInput = {
+  create?: Prisma.XOR<Prisma.PathwayCreateWithoutCertificatesInput, Prisma.PathwayUncheckedCreateWithoutCertificatesInput>
+  connectOrCreate?: Prisma.PathwayCreateOrConnectWithoutCertificatesInput
+  connect?: Prisma.PathwayWhereUniqueInput
+}
+
+export type PathwayUpdateOneRequiredWithoutCertificatesNestedInput = {
+  create?: Prisma.XOR<Prisma.PathwayCreateWithoutCertificatesInput, Prisma.PathwayUncheckedCreateWithoutCertificatesInput>
+  connectOrCreate?: Prisma.PathwayCreateOrConnectWithoutCertificatesInput
+  upsert?: Prisma.PathwayUpsertWithoutCertificatesInput
+  connect?: Prisma.PathwayWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PathwayUpdateToOneWithWhereWithoutCertificatesInput, Prisma.PathwayUpdateWithoutCertificatesInput>, Prisma.PathwayUncheckedUpdateWithoutCertificatesInput>
+}
+
 export type PathwayCreateWithoutCreatorInput = {
   id?: string
   title: string
   description: string
   level?: $Enums.PathwayLevel
   status?: $Enums.PathwayStatus
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   company?: Prisma.CompanyCreateNestedOneWithoutPathwaysInput
   steps?: Prisma.PathwayStepCreateNestedManyWithoutPathwayInput
   enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutPathwayInput
 }
 
 export type PathwayUncheckedCreateWithoutCreatorInput = {
@@ -589,11 +748,16 @@ export type PathwayUncheckedCreateWithoutCreatorInput = {
   level?: $Enums.PathwayLevel
   status?: $Enums.PathwayStatus
   companyId?: string | null
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   steps?: Prisma.PathwayStepUncheckedCreateNestedManyWithoutPathwayInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutPathwayInput
 }
 
 export type PathwayCreateOrConnectWithoutCreatorInput = {
@@ -633,6 +797,8 @@ export type PathwayScalarWhereInput = {
   status?: Prisma.EnumPathwayStatusFilter<"Pathway"> | $Enums.PathwayStatus
   creatorId?: Prisma.StringFilter<"Pathway"> | string
   companyId?: Prisma.StringNullableFilter<"Pathway"> | string | null
+  passingScore?: Prisma.IntFilter<"Pathway"> | number
+  skills?: Prisma.StringNullableListFilter<"Pathway">
   publishedAt?: Prisma.DateTimeNullableFilter<"Pathway"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Pathway"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Pathway"> | Date | string
@@ -644,12 +810,17 @@ export type PathwayCreateWithoutCompanyInput = {
   description: string
   level?: $Enums.PathwayLevel
   status?: $Enums.PathwayStatus
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   creator: Prisma.UserCreateNestedOneWithoutCreatedPathwaysInput
   steps?: Prisma.PathwayStepCreateNestedManyWithoutPathwayInput
   enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutPathwayInput
 }
 
 export type PathwayUncheckedCreateWithoutCompanyInput = {
@@ -659,11 +830,16 @@ export type PathwayUncheckedCreateWithoutCompanyInput = {
   level?: $Enums.PathwayLevel
   status?: $Enums.PathwayStatus
   creatorId: string
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   steps?: Prisma.PathwayStepUncheckedCreateNestedManyWithoutPathwayInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutPathwayInput
 }
 
 export type PathwayCreateOrConnectWithoutCompanyInput = {
@@ -698,12 +874,17 @@ export type PathwayCreateWithoutStepsInput = {
   description: string
   level?: $Enums.PathwayLevel
   status?: $Enums.PathwayStatus
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   creator: Prisma.UserCreateNestedOneWithoutCreatedPathwaysInput
   company?: Prisma.CompanyCreateNestedOneWithoutPathwaysInput
   enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutPathwayInput
 }
 
 export type PathwayUncheckedCreateWithoutStepsInput = {
@@ -714,10 +895,15 @@ export type PathwayUncheckedCreateWithoutStepsInput = {
   status?: $Enums.PathwayStatus
   creatorId: string
   companyId?: string | null
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutPathwayInput
 }
 
 export type PathwayCreateOrConnectWithoutStepsInput = {
@@ -742,12 +928,17 @@ export type PathwayUpdateWithoutStepsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedPathwaysNestedInput
   company?: Prisma.CompanyUpdateOneWithoutPathwaysNestedInput
   enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutPathwayNestedInput
 }
 
 export type PathwayUncheckedUpdateWithoutStepsInput = {
@@ -758,10 +949,15 @@ export type PathwayUncheckedUpdateWithoutStepsInput = {
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutPathwayNestedInput
 }
 
 export type PathwayCreateWithoutEnrollmentsInput = {
@@ -770,12 +966,17 @@ export type PathwayCreateWithoutEnrollmentsInput = {
   description: string
   level?: $Enums.PathwayLevel
   status?: $Enums.PathwayStatus
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   creator: Prisma.UserCreateNestedOneWithoutCreatedPathwaysInput
   company?: Prisma.CompanyCreateNestedOneWithoutPathwaysInput
   steps?: Prisma.PathwayStepCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutPathwayInput
 }
 
 export type PathwayUncheckedCreateWithoutEnrollmentsInput = {
@@ -786,10 +987,15 @@ export type PathwayUncheckedCreateWithoutEnrollmentsInput = {
   status?: $Enums.PathwayStatus
   creatorId: string
   companyId?: string | null
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   steps?: Prisma.PathwayStepUncheckedCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutPathwayInput
 }
 
 export type PathwayCreateOrConnectWithoutEnrollmentsInput = {
@@ -814,12 +1020,17 @@ export type PathwayUpdateWithoutEnrollmentsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedPathwaysNestedInput
   company?: Prisma.CompanyUpdateOneWithoutPathwaysNestedInput
   steps?: Prisma.PathwayStepUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutPathwayNestedInput
 }
 
 export type PathwayUncheckedUpdateWithoutEnrollmentsInput = {
@@ -830,10 +1041,291 @@ export type PathwayUncheckedUpdateWithoutEnrollmentsInput = {
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   steps?: Prisma.PathwayStepUncheckedUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutPathwayNestedInput
+}
+
+export type PathwayCreateWithoutQuestionsInput = {
+  id?: string
+  title: string
+  description: string
+  level?: $Enums.PathwayLevel
+  status?: $Enums.PathwayStatus
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  creator: Prisma.UserCreateNestedOneWithoutCreatedPathwaysInput
+  company?: Prisma.CompanyCreateNestedOneWithoutPathwaysInput
+  steps?: Prisma.PathwayStepCreateNestedManyWithoutPathwayInput
+  enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutPathwayInput
+}
+
+export type PathwayUncheckedCreateWithoutQuestionsInput = {
+  id?: string
+  title: string
+  description: string
+  level?: $Enums.PathwayLevel
+  status?: $Enums.PathwayStatus
+  creatorId: string
+  companyId?: string | null
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  steps?: Prisma.PathwayStepUncheckedCreateNestedManyWithoutPathwayInput
+  enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutPathwayInput
+}
+
+export type PathwayCreateOrConnectWithoutQuestionsInput = {
+  where: Prisma.PathwayWhereUniqueInput
+  create: Prisma.XOR<Prisma.PathwayCreateWithoutQuestionsInput, Prisma.PathwayUncheckedCreateWithoutQuestionsInput>
+}
+
+export type PathwayUpsertWithoutQuestionsInput = {
+  update: Prisma.XOR<Prisma.PathwayUpdateWithoutQuestionsInput, Prisma.PathwayUncheckedUpdateWithoutQuestionsInput>
+  create: Prisma.XOR<Prisma.PathwayCreateWithoutQuestionsInput, Prisma.PathwayUncheckedCreateWithoutQuestionsInput>
+  where?: Prisma.PathwayWhereInput
+}
+
+export type PathwayUpdateToOneWithWhereWithoutQuestionsInput = {
+  where?: Prisma.PathwayWhereInput
+  data: Prisma.XOR<Prisma.PathwayUpdateWithoutQuestionsInput, Prisma.PathwayUncheckedUpdateWithoutQuestionsInput>
+}
+
+export type PathwayUpdateWithoutQuestionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
+  status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedPathwaysNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutPathwaysNestedInput
+  steps?: Prisma.PathwayStepUpdateManyWithoutPathwayNestedInput
+  enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutPathwayNestedInput
+}
+
+export type PathwayUncheckedUpdateWithoutQuestionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
+  status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
+  creatorId?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  steps?: Prisma.PathwayStepUncheckedUpdateManyWithoutPathwayNestedInput
+  enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutPathwayNestedInput
+}
+
+export type PathwayCreateWithoutEvaluationAttemptsInput = {
+  id?: string
+  title: string
+  description: string
+  level?: $Enums.PathwayLevel
+  status?: $Enums.PathwayStatus
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  creator: Prisma.UserCreateNestedOneWithoutCreatedPathwaysInput
+  company?: Prisma.CompanyCreateNestedOneWithoutPathwaysInput
+  steps?: Prisma.PathwayStepCreateNestedManyWithoutPathwayInput
+  enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutPathwayInput
+}
+
+export type PathwayUncheckedCreateWithoutEvaluationAttemptsInput = {
+  id?: string
+  title: string
+  description: string
+  level?: $Enums.PathwayLevel
+  status?: $Enums.PathwayStatus
+  creatorId: string
+  companyId?: string | null
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  steps?: Prisma.PathwayStepUncheckedCreateNestedManyWithoutPathwayInput
+  enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutPathwayInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutPathwayInput
+}
+
+export type PathwayCreateOrConnectWithoutEvaluationAttemptsInput = {
+  where: Prisma.PathwayWhereUniqueInput
+  create: Prisma.XOR<Prisma.PathwayCreateWithoutEvaluationAttemptsInput, Prisma.PathwayUncheckedCreateWithoutEvaluationAttemptsInput>
+}
+
+export type PathwayUpsertWithoutEvaluationAttemptsInput = {
+  update: Prisma.XOR<Prisma.PathwayUpdateWithoutEvaluationAttemptsInput, Prisma.PathwayUncheckedUpdateWithoutEvaluationAttemptsInput>
+  create: Prisma.XOR<Prisma.PathwayCreateWithoutEvaluationAttemptsInput, Prisma.PathwayUncheckedCreateWithoutEvaluationAttemptsInput>
+  where?: Prisma.PathwayWhereInput
+}
+
+export type PathwayUpdateToOneWithWhereWithoutEvaluationAttemptsInput = {
+  where?: Prisma.PathwayWhereInput
+  data: Prisma.XOR<Prisma.PathwayUpdateWithoutEvaluationAttemptsInput, Prisma.PathwayUncheckedUpdateWithoutEvaluationAttemptsInput>
+}
+
+export type PathwayUpdateWithoutEvaluationAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
+  status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedPathwaysNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutPathwaysNestedInput
+  steps?: Prisma.PathwayStepUpdateManyWithoutPathwayNestedInput
+  enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutPathwayNestedInput
+}
+
+export type PathwayUncheckedUpdateWithoutEvaluationAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
+  status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
+  creatorId?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  steps?: Prisma.PathwayStepUncheckedUpdateManyWithoutPathwayNestedInput
+  enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutPathwayNestedInput
+}
+
+export type PathwayCreateWithoutCertificatesInput = {
+  id?: string
+  title: string
+  description: string
+  level?: $Enums.PathwayLevel
+  status?: $Enums.PathwayStatus
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  creator: Prisma.UserCreateNestedOneWithoutCreatedPathwaysInput
+  company?: Prisma.CompanyCreateNestedOneWithoutPathwaysInput
+  steps?: Prisma.PathwayStepCreateNestedManyWithoutPathwayInput
+  enrollments?: Prisma.PathwayEnrollmentCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptCreateNestedManyWithoutPathwayInput
+}
+
+export type PathwayUncheckedCreateWithoutCertificatesInput = {
+  id?: string
+  title: string
+  description: string
+  level?: $Enums.PathwayLevel
+  status?: $Enums.PathwayStatus
+  creatorId: string
+  companyId?: string | null
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  steps?: Prisma.PathwayStepUncheckedCreateNestedManyWithoutPathwayInput
+  enrollments?: Prisma.PathwayEnrollmentUncheckedCreateNestedManyWithoutPathwayInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutPathwayInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedCreateNestedManyWithoutPathwayInput
+}
+
+export type PathwayCreateOrConnectWithoutCertificatesInput = {
+  where: Prisma.PathwayWhereUniqueInput
+  create: Prisma.XOR<Prisma.PathwayCreateWithoutCertificatesInput, Prisma.PathwayUncheckedCreateWithoutCertificatesInput>
+}
+
+export type PathwayUpsertWithoutCertificatesInput = {
+  update: Prisma.XOR<Prisma.PathwayUpdateWithoutCertificatesInput, Prisma.PathwayUncheckedUpdateWithoutCertificatesInput>
+  create: Prisma.XOR<Prisma.PathwayCreateWithoutCertificatesInput, Prisma.PathwayUncheckedCreateWithoutCertificatesInput>
+  where?: Prisma.PathwayWhereInput
+}
+
+export type PathwayUpdateToOneWithWhereWithoutCertificatesInput = {
+  where?: Prisma.PathwayWhereInput
+  data: Prisma.XOR<Prisma.PathwayUpdateWithoutCertificatesInput, Prisma.PathwayUncheckedUpdateWithoutCertificatesInput>
+}
+
+export type PathwayUpdateWithoutCertificatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
+  status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedPathwaysNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutPathwaysNestedInput
+  steps?: Prisma.PathwayStepUpdateManyWithoutPathwayNestedInput
+  enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutPathwayNestedInput
+}
+
+export type PathwayUncheckedUpdateWithoutCertificatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
+  status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
+  creatorId?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  steps?: Prisma.PathwayStepUncheckedUpdateManyWithoutPathwayNestedInput
+  enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutPathwayNestedInput
 }
 
 export type PathwayCreateManyCreatorInput = {
@@ -843,6 +1335,8 @@ export type PathwayCreateManyCreatorInput = {
   level?: $Enums.PathwayLevel
   status?: $Enums.PathwayStatus
   companyId?: string | null
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -854,12 +1348,17 @@ export type PathwayUpdateWithoutCreatorInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneWithoutPathwaysNestedInput
   steps?: Prisma.PathwayStepUpdateManyWithoutPathwayNestedInput
   enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutPathwayNestedInput
 }
 
 export type PathwayUncheckedUpdateWithoutCreatorInput = {
@@ -869,11 +1368,16 @@ export type PathwayUncheckedUpdateWithoutCreatorInput = {
   level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   steps?: Prisma.PathwayStepUncheckedUpdateManyWithoutPathwayNestedInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutPathwayNestedInput
 }
 
 export type PathwayUncheckedUpdateManyWithoutCreatorInput = {
@@ -883,6 +1387,8 @@ export type PathwayUncheckedUpdateManyWithoutCreatorInput = {
   level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -895,6 +1401,8 @@ export type PathwayCreateManyCompanyInput = {
   level?: $Enums.PathwayLevel
   status?: $Enums.PathwayStatus
   creatorId: string
+  passingScore?: number
+  skills?: Prisma.PathwayCreateskillsInput | string[]
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -906,12 +1414,17 @@ export type PathwayUpdateWithoutCompanyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedPathwaysNestedInput
   steps?: Prisma.PathwayStepUpdateManyWithoutPathwayNestedInput
   enrollments?: Prisma.PathwayEnrollmentUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutPathwayNestedInput
 }
 
 export type PathwayUncheckedUpdateWithoutCompanyInput = {
@@ -921,11 +1434,16 @@ export type PathwayUncheckedUpdateWithoutCompanyInput = {
   level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   steps?: Prisma.PathwayStepUncheckedUpdateManyWithoutPathwayNestedInput
   enrollments?: Prisma.PathwayEnrollmentUncheckedUpdateManyWithoutPathwayNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutPathwayNestedInput
+  evaluationAttempts?: Prisma.EvaluationAttemptUncheckedUpdateManyWithoutPathwayNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutPathwayNestedInput
 }
 
 export type PathwayUncheckedUpdateManyWithoutCompanyInput = {
@@ -935,6 +1453,8 @@ export type PathwayUncheckedUpdateManyWithoutCompanyInput = {
   level?: Prisma.EnumPathwayLevelFieldUpdateOperationsInput | $Enums.PathwayLevel
   status?: Prisma.EnumPathwayStatusFieldUpdateOperationsInput | $Enums.PathwayStatus
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
+  passingScore?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.PathwayUpdateskillsInput | string[]
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -948,11 +1468,17 @@ export type PathwayUncheckedUpdateManyWithoutCompanyInput = {
 export type PathwayCountOutputType = {
   steps: number
   enrollments: number
+  questions: number
+  evaluationAttempts: number
+  certificates: number
 }
 
 export type PathwayCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   steps?: boolean | PathwayCountOutputTypeCountStepsArgs
   enrollments?: boolean | PathwayCountOutputTypeCountEnrollmentsArgs
+  questions?: boolean | PathwayCountOutputTypeCountQuestionsArgs
+  evaluationAttempts?: boolean | PathwayCountOutputTypeCountEvaluationAttemptsArgs
+  certificates?: boolean | PathwayCountOutputTypeCountCertificatesArgs
 }
 
 /**
@@ -979,6 +1505,27 @@ export type PathwayCountOutputTypeCountEnrollmentsArgs<ExtArgs extends runtime.T
   where?: Prisma.PathwayEnrollmentWhereInput
 }
 
+/**
+ * PathwayCountOutputType without action
+ */
+export type PathwayCountOutputTypeCountQuestionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QuestionWhereInput
+}
+
+/**
+ * PathwayCountOutputType without action
+ */
+export type PathwayCountOutputTypeCountEvaluationAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EvaluationAttemptWhereInput
+}
+
+/**
+ * PathwayCountOutputType without action
+ */
+export type PathwayCountOutputTypeCountCertificatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CertificateWhereInput
+}
+
 
 export type PathwaySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -988,6 +1535,8 @@ export type PathwaySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   status?: boolean
   creatorId?: boolean
   companyId?: boolean
+  passingScore?: boolean
+  skills?: boolean
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -995,6 +1544,9 @@ export type PathwaySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   company?: boolean | Prisma.Pathway$companyArgs<ExtArgs>
   steps?: boolean | Prisma.Pathway$stepsArgs<ExtArgs>
   enrollments?: boolean | Prisma.Pathway$enrollmentsArgs<ExtArgs>
+  questions?: boolean | Prisma.Pathway$questionsArgs<ExtArgs>
+  evaluationAttempts?: boolean | Prisma.Pathway$evaluationAttemptsArgs<ExtArgs>
+  certificates?: boolean | Prisma.Pathway$certificatesArgs<ExtArgs>
   _count?: boolean | Prisma.PathwayCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pathway"]>
 
@@ -1006,6 +1558,8 @@ export type PathwaySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   status?: boolean
   creatorId?: boolean
   companyId?: boolean
+  passingScore?: boolean
+  skills?: boolean
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1021,6 +1575,8 @@ export type PathwaySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   status?: boolean
   creatorId?: boolean
   companyId?: boolean
+  passingScore?: boolean
+  skills?: boolean
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1036,17 +1592,22 @@ export type PathwaySelectScalar = {
   status?: boolean
   creatorId?: boolean
   companyId?: boolean
+  passingScore?: boolean
+  skills?: boolean
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PathwayOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "level" | "status" | "creatorId" | "companyId" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["pathway"]>
+export type PathwayOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "level" | "status" | "creatorId" | "companyId" | "passingScore" | "skills" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["pathway"]>
 export type PathwayInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   company?: boolean | Prisma.Pathway$companyArgs<ExtArgs>
   steps?: boolean | Prisma.Pathway$stepsArgs<ExtArgs>
   enrollments?: boolean | Prisma.Pathway$enrollmentsArgs<ExtArgs>
+  questions?: boolean | Prisma.Pathway$questionsArgs<ExtArgs>
+  evaluationAttempts?: boolean | Prisma.Pathway$evaluationAttemptsArgs<ExtArgs>
+  certificates?: boolean | Prisma.Pathway$certificatesArgs<ExtArgs>
   _count?: boolean | Prisma.PathwayCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PathwayIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1065,6 +1626,9 @@ export type $PathwayPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     company: Prisma.$CompanyPayload<ExtArgs> | null
     steps: Prisma.$PathwayStepPayload<ExtArgs>[]
     enrollments: Prisma.$PathwayEnrollmentPayload<ExtArgs>[]
+    questions: Prisma.$QuestionPayload<ExtArgs>[]
+    evaluationAttempts: Prisma.$EvaluationAttemptPayload<ExtArgs>[]
+    certificates: Prisma.$CertificatePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1074,6 +1638,8 @@ export type $PathwayPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     status: $Enums.PathwayStatus
     creatorId: string
     companyId: string | null
+    passingScore: number
+    skills: string[]
     publishedAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -1475,6 +2041,9 @@ export interface Prisma__PathwayClient<T, Null = never, ExtArgs extends runtime.
   company<T extends Prisma.Pathway$companyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pathway$companyArgs<ExtArgs>>): Prisma.Prisma__CompanyClient<runtime.Types.Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   steps<T extends Prisma.Pathway$stepsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pathway$stepsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PathwayStepPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   enrollments<T extends Prisma.Pathway$enrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pathway$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PathwayEnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  questions<T extends Prisma.Pathway$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pathway$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  evaluationAttempts<T extends Prisma.Pathway$evaluationAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pathway$evaluationAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EvaluationAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  certificates<T extends Prisma.Pathway$certificatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pathway$certificatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1511,6 +2080,8 @@ export interface PathwayFieldRefs {
   readonly status: Prisma.FieldRef<"Pathway", 'PathwayStatus'>
   readonly creatorId: Prisma.FieldRef<"Pathway", 'String'>
   readonly companyId: Prisma.FieldRef<"Pathway", 'String'>
+  readonly passingScore: Prisma.FieldRef<"Pathway", 'Int'>
+  readonly skills: Prisma.FieldRef<"Pathway", 'String[]'>
   readonly publishedAt: Prisma.FieldRef<"Pathway", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Pathway", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Pathway", 'DateTime'>
@@ -1979,6 +2550,78 @@ export type Pathway$enrollmentsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.PathwayEnrollmentScalarFieldEnum | Prisma.PathwayEnrollmentScalarFieldEnum[]
+}
+
+/**
+ * Pathway.questions
+ */
+export type Pathway$questionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Question
+   */
+  select?: Prisma.QuestionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Question
+   */
+  omit?: Prisma.QuestionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null
+  where?: Prisma.QuestionWhereInput
+  orderBy?: Prisma.QuestionOrderByWithRelationInput | Prisma.QuestionOrderByWithRelationInput[]
+  cursor?: Prisma.QuestionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuestionScalarFieldEnum | Prisma.QuestionScalarFieldEnum[]
+}
+
+/**
+ * Pathway.evaluationAttempts
+ */
+export type Pathway$evaluationAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EvaluationAttempt
+   */
+  select?: Prisma.EvaluationAttemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EvaluationAttempt
+   */
+  omit?: Prisma.EvaluationAttemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EvaluationAttemptInclude<ExtArgs> | null
+  where?: Prisma.EvaluationAttemptWhereInput
+  orderBy?: Prisma.EvaluationAttemptOrderByWithRelationInput | Prisma.EvaluationAttemptOrderByWithRelationInput[]
+  cursor?: Prisma.EvaluationAttemptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EvaluationAttemptScalarFieldEnum | Prisma.EvaluationAttemptScalarFieldEnum[]
+}
+
+/**
+ * Pathway.certificates
+ */
+export type Pathway$certificatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Certificate
+   */
+  select?: Prisma.CertificateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Certificate
+   */
+  omit?: Prisma.CertificateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CertificateInclude<ExtArgs> | null
+  where?: Prisma.CertificateWhereInput
+  orderBy?: Prisma.CertificateOrderByWithRelationInput | Prisma.CertificateOrderByWithRelationInput[]
+  cursor?: Prisma.CertificateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CertificateScalarFieldEnum | Prisma.CertificateScalarFieldEnum[]
 }
 
 /**

@@ -1,11 +1,12 @@
 import { db } from '@/lib/db';
 import { requireApiSession } from '@/lib/auth/guards';
-import { ApiError, json, runApi } from '@/lib/api/http';
+import { ApiError, clientIp, json, rateLimit, runApi } from '@/lib/api/http';
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   return runApi(request, async () => {
     const { id } = await params;
     const user = await requireApiSession(['CANDIDATE']);
+    await rateLimit(`activity:register:${user.id}:${clientIp(request)}`, 10, 60 * 60 * 1000);
 
     const activity = await db().activity.findUnique({
       where: { id },

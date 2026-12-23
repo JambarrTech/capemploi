@@ -2,7 +2,7 @@ import { db } from '@/lib/db';
 import { hashPassword } from '@/lib/auth/password';
 import { createSession, toSessionUser } from '@/lib/auth/session';
 import { homeForUser } from '@/lib/auth/types';
-import { ApiError, clientIp, json, parseBody, rateLimit, runApi } from '@/lib/api/http';
+import { ApiError, clientIp, isSecureRequest, json, parseBody, rateLimit, runApi } from '@/lib/api/http';
 import { signupSchema } from '@/lib/validation/schemas';
 
 export async function POST(request: Request) {
@@ -36,7 +36,11 @@ export async function POST(request: Request) {
         include: { company: true },
       });
 
+<<<<<<< HEAD
       await createSession(user.id);
+=======
+      await createSession(user.id, isSecureRequest(request));
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
       const sessionUser = toSessionUser(user);
 
       return json({ user: sessionUser, redirectTo: homeForUser(sessionUser) }, { status: 201 });
@@ -65,7 +69,11 @@ export async function POST(request: Request) {
       include: { company: true },
     });
 
+<<<<<<< HEAD
     await createSession(user.id);
+=======
+    await createSession(user.id, isSecureRequest(request));
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
     const sessionUser = toSessionUser(user);
 
     return json(

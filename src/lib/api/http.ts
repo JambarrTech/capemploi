@@ -25,6 +25,11 @@ export function json(data: unknown, init: ResponseInit = {}): Response {
 
 /** Vérifie que la mutation vient bien du même site (protection CSRF). */
 export function assertSameOrigin(request: Request): void {
+  const fetchSite = request.headers.get('sec-fetch-site');
+  if (fetchSite && fetchSite !== 'same-origin') {
+    throw new ApiError(403, "Origine de la requête non autorisée.");
+  }
+
   const origin = request.headers.get('origin');
   if (!origin) {
     throw new ApiError(403, 'En-tête Origin manquant.');
@@ -56,6 +61,15 @@ export function assertSameOrigin(request: Request): void {
   if (!allowedOrigins.has(origin)) {
     throw new ApiError(403, "Origine de la requête non autorisée.");
   }
+}
+
+export function isSecureRequest(request: Request): boolean {
+  const forwardedProto = request.headers
+    .get('x-forwarded-proto')
+    ?.split(',')[0]
+    ?.trim()
+    .toLowerCase();
+  return forwardedProto === 'https' || new URL(request.url).protocol === 'https:';
 }
 
 export async function parseBody<T>(request: Request, schema: ZodType<T>): Promise<T> {

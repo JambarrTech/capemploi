@@ -32,7 +32,7 @@ export async function CompanyPathwaysPage() {
   const [pathways, submissions] = await Promise.all([
     db().pathway.findMany({
       where: { OR: [{ companyId: company.id }, { creatorId: user.id }] },
-      include: { _count: { select: { steps: true, enrollments: true } } },
+      include: { _count: { select: { steps: true, enrollments: true, questions: true } } },
       orderBy: { createdAt: 'desc' },
       take: 100,
     }),
@@ -83,16 +83,21 @@ export async function CompanyPathwaysPage() {
         </div>
       ) : (
         <div style={{ overflowX: 'auto', marginTop: 16 }}>
-          <table className="data-table" style={{ minWidth: 860 }}>
+          <table className="data-table" style={{ minWidth: 980 }}>
             <thead>
               <tr>
                 <th scope="col">Parcours</th>
                 <th scope="col">Niveau</th>
                 <th scope="col">Étapes</th>
                 <th scope="col">Inscrits</th>
+                <th scope="col">Questions</th>
                 <th scope="col">Statut</th>
                 <th scope="col">Créé le</th>
+<<<<<<< HEAD
                 <th scope="col">Actions</th>
+=======
+                <th scope="col">Liens</th>
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
               </tr>
             </thead>
             <tbody>
@@ -102,12 +107,14 @@ export async function CompanyPathwaysPage() {
                   <td>{pathwayLevelLabels[pathway.level] ?? pathway.level}</td>
                   <td>{pathway._count.steps}</td>
                   <td>{pathway._count.enrollments}</td>
+                  <td>{pathway._count.questions}</td>
                   <td>
                     <Badge tone={pathwayStatusTones[pathway.status] ?? 'neutral'}>
                       {pathwayStatusLabels[pathway.status] ?? pathway.status}
                     </Badge>
                   </td>
                   <td>{formatDate(pathway.createdAt)}</td>
+<<<<<<< HEAD
                   <td style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     <Button
                       href={routes.company.managePathway(pathway.id)}
@@ -121,6 +128,27 @@ export async function CompanyPathwaysPage() {
                       Voir
                     </Button>
                     <CompanyPathwayActions id={pathway.id} />
+=======
+                  <td>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                      <Button
+                        href={routes.formationDetail(pathway.id)}
+                        variant="outline"
+                        size="sm"
+                        style={{ padding: '8px 12px' }}
+                      >
+                        Voir
+                      </Button>
+                      <Button
+                        href={routes.company.pathwayQuestions(pathway.id)}
+                        variant="outline"
+                        size="sm"
+                        style={{ padding: '8px 12px' }}
+                      >
+                        Questions
+                      </Button>
+                    </div>
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
                   </td>
                 </tr>
               ))}

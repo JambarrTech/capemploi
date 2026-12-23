@@ -64,7 +64,10 @@ export const ModelName = {
   PathwayStep: 'PathwayStep',
   PathwayEnrollment: 'PathwayEnrollment',
   StepProgress: 'StepProgress',
-  CvDiagnostic: 'CvDiagnostic'
+  CvDiagnostic: 'CvDiagnostic',
+  Question: 'Question',
+  EvaluationAttempt: 'EvaluationAttempt',
+  Certificate: 'Certificate'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -231,6 +234,8 @@ export const PathwayScalarFieldEnum = {
   status: 'status',
   creatorId: 'creatorId',
   companyId: 'companyId',
+  passingScore: 'passingScore',
+  skills: 'skills',
   publishedAt: 'publishedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -299,6 +304,47 @@ export const CvDiagnosticScalarFieldEnum = {
 } as const
 
 export type CvDiagnosticScalarFieldEnum = (typeof CvDiagnosticScalarFieldEnum)[keyof typeof CvDiagnosticScalarFieldEnum]
+
+
+export const QuestionScalarFieldEnum = {
+  id: 'id',
+  pathwayId: 'pathwayId',
+  statement: 'statement',
+  options: 'options',
+  correctIndex: 'correctIndex',
+  explanation: 'explanation',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type QuestionScalarFieldEnum = (typeof QuestionScalarFieldEnum)[keyof typeof QuestionScalarFieldEnum]
+
+
+export const EvaluationAttemptScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  pathwayId: 'pathwayId',
+  score: 'score',
+  passed: 'passed',
+  createdAt: 'createdAt'
+} as const
+
+export type EvaluationAttemptScalarFieldEnum = (typeof EvaluationAttemptScalarFieldEnum)[keyof typeof EvaluationAttemptScalarFieldEnum]
+
+
+export const CertificateScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  userId: 'userId',
+  pathwayId: 'pathwayId',
+  score: 'score',
+  skills: 'skills',
+  issuedAt: 'issuedAt',
+  status: 'status',
+  revokedAt: 'revokedAt'
+} as const
+
+export type CertificateScalarFieldEnum = (typeof CertificateScalarFieldEnum)[keyof typeof CertificateScalarFieldEnum]
 
 
 export const SortOrder = {

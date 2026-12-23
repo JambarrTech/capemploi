@@ -44,6 +44,8 @@ export async function POST(request: Request) {
         title: data.title,
         description: data.description,
         level: data.level,
+        passingScore: data.passingScore,
+        skills: data.skills,
         status,
         publishedAt: status === 'PUBLISHED' ? new Date() : null,
         creatorId: session.id,

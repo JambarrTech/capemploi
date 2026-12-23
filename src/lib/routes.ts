@@ -14,15 +14,21 @@ export const routes = {
   login: '/connexion',
   forgotPassword: '/mot-de-passe-oublie',
   resetPassword: '/reinitialiser-mot-de-passe',
+<<<<<<< HEAD
   privacy: '/confidentialite',
   terms: '/conditions-utilisation',
   aiPolicy: '/politique-ia',
+=======
+  verification: (code: string) => `/verification/${encodeURIComponent(code)}`,
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
   candidate: {
     dashboard: '/candidat',
     profile: '/candidat/profil',
     notifications: '/candidat/notifications',
     newPost: '/candidat/nouvelle-publication',
     pathways: '/candidat/parcours',
+    pathwayEvaluation: (id: string) => `/candidat/parcours/${id}/evaluation`,
+    certificates: '/candidat/certificats',
     cvDiagnostic: '/candidat/diagnostic-cv',
   },
   company: {
@@ -35,7 +41,11 @@ export const routes = {
     applications: '/entreprise/candidatures',
     applicantProfile: '/entreprise/candidatures/profil',
     pathways: '/entreprise/formations',
+<<<<<<< HEAD
     managePathway: (id: string) => `/entreprise/formations/${id}`,
+=======
+    pathwayQuestions: (id: string) => `/entreprise/formations/${id}/questions`,
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
   },
   admin: {
     login: '/admin/connexion',
@@ -46,6 +56,7 @@ export const routes = {
     moderators: '/admin/moderateurs',
     listings: '/admin/offres',
     formations: '/admin/formations',
+    certifications: '/admin/certifications',
     community: '/admin/communaute',
     settings: '/admin/parametres',
   },

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* Identité CAP EMPLOI — couleurs et typographies. Source unique de vérité du design. */
 :root {
   --color-primary: #ffb003;
@@ -10,6 +11,24 @@
   --color-ink-soft: #00a585;
   --color-muted: #607477;
   --color-placeholder: #607477;
+=======
+/* Design tokens CAP EMPLOI — charte graphique 2026. Source unique de vérité du design. */
+:root {
+  --color-primary: #ffb003;
+  --color-primary-dark: #cc8d00;
+  --color-primary-ink: #5c3f00;
+  --color-primary-soft: #fbf2d5;
+  --color-primary-border: #f0d88a;
+
+  --color-ink: #001d25;
+  --color-ink-soft: #1f3a40;
+  --color-muted: #4d646a;
+  --color-placeholder: #8aa0a5;
+
+  --color-accent: #00a585;
+  --color-accent-dark: #007a63;
+  --color-accent-soft: #e6f7f3;
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
 
   --color-border: #e7e8de;
   --color-border-strong: #00a585;

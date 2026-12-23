@@ -111,3 +111,18 @@ export type StepProgress = Prisma.StepProgressModel
  * 
  */
 export type CvDiagnostic = Prisma.CvDiagnosticModel
+/**
+ * Model Question
+ * 
+ */
+export type Question = Prisma.QuestionModel
+/**
+ * Model EvaluationAttempt
+ * 
+ */
+export type EvaluationAttempt = Prisma.EvaluationAttemptModel
+/**
+ * Model Certificate
+ * 
+ */
+export type Certificate = Prisma.CertificateModel

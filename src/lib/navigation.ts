@@ -52,8 +52,14 @@ export const adminNav: AdminNavItem[] = [
   { label: 'Modérateurs', href: routes.admin.moderators },
   { label: 'Offres et activités', href: routes.admin.listings, countKey: 'listings' },
   { label: 'Formations', href: routes.admin.formations },
+<<<<<<< HEAD
   { label: 'Communauté', href: routes.admin.community, countKey: 'community' },
   { label: 'Paramètres', href: routes.admin.settings },
+=======
+  { label: 'Certifications', href: routes.admin.certifications },
+  { label: 'Communauté', href: routes.admin.community, countKey: 'community' },
+  { label: 'Param��tres', href: routes.admin.settings },
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
 ];
 
 export function isActivePath(pathname: string, prefix: string, exact = false): boolean {

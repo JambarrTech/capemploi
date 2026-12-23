@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
 
+<<<<<<< HEAD
 /** Logo CAP EMPLOI issu de la charte fournie, lien vers l'accueil. */
 export function Brand() {
   return (
@@ -14,6 +14,14 @@ export function Brand() {
         className="brand__logo"
         priority
       />
+=======
+/** Logo CAP EMPLOI (wordmark), lien vers l'accueil. */
+export function Brand() {
+  return (
+    <Link href={routes.home} className="brand" aria-label="CAP EMPLOI - Accueil">
+      <span className="brand__cap">CAP</span>
+      <span className="brand__emploi">EMPLOI</span>
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
     </Link>
   );
 }

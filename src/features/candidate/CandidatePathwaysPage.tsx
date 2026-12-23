@@ -69,8 +69,13 @@ export async function CandidatePathwaysPage() {
                 <p className="text-muted" style={{ marginTop: 8, fontSize: 14 }}>
                   {done}/{total} étapes terminées ({percent} %)
                 </p>
-                <div style={{ marginTop: 16 }}>
+                <div style={{ marginTop: 16, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                   <Button href={routes.formationDetail(enrollment.pathway.id)} variant="outline">Continuer</Button>
+                  {total > 0 && done === total && (
+                    <Button href={routes.candidate.pathwayEvaluation(enrollment.pathway.id)}>
+                      Passer l’évaluation
+                    </Button>
+                  )}
                 </div>
               </li>
             );

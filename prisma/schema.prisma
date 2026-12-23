@@ -107,6 +107,7 @@ enum ReviewStatus {
   TO_REVISE
 }
 
+<<<<<<< HEAD
 enum NotificationKind {
   APPLICATION
   OFFER_ALERT
@@ -119,6 +120,11 @@ enum CvDocumentStatus {
   DRAFT
   ACTIVE
   ARCHIVED
+=======
+enum CertificateStatus {
+  VALID
+  REVOKED
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
 }
 
 model User {
@@ -152,11 +158,16 @@ model User {
   createdPathways       Pathway[]              @relation("PathwayCreator")
   enrollments           PathwayEnrollment[]
   cvDiagnostics         CvDiagnostic[]
+<<<<<<< HEAD
   favoriteOffers        FavoriteOffer[]
   offerAlerts           OfferAlert[]
   notifications         Notification[]
   cvDocuments           CvDocument[]
   auditLogs             AuditLog[]
+=======
+  evaluationAttempts    EvaluationAttempt[]
+  certificates          Certificate[]
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
   createdAt             DateTime               @default(now())
   updatedAt             DateTime               @updatedAt
 
@@ -322,9 +333,14 @@ model Pathway {
   creator     User            @relation("PathwayCreator", fields: [creatorId], references: [id], onDelete: Cascade)
   companyId   String?
   company     Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  passingScore Int            @default(80)
+  skills       String[]       @default([])
   publishedAt DateTime?
   steps       PathwayStep[]
   enrollments PathwayEnrollment[]
+  questions   Question[]
+  evaluationAttempts EvaluationAttempt[]
+  certificates Certificate[]
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt
 
@@ -404,6 +420,7 @@ model CvDiagnostic {
   @@index([userId, createdAt])
 }
 
+<<<<<<< HEAD
 model FavoriteOffer {
   id        String   @id @default(cuid())
   userId    String
@@ -473,4 +490,50 @@ model AuditLog {
   @@index([actorId, createdAt])
   @@index([entityType, entityId, createdAt])
   @@index([action, createdAt])
+=======
+model Question {
+  id           String   @id @default(cuid())
+  pathwayId    String
+  pathway      Pathway  @relation(fields: [pathwayId], references: [id], onDelete: Cascade)
+  statement    String
+  options      String[]
+  correctIndex Int
+  explanation  String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([pathwayId])
+}
+
+model EvaluationAttempt {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pathwayId String
+  pathway   Pathway  @relation(fields: [pathwayId], references: [id], onDelete: Cascade)
+  score     Int
+  passed    Boolean
+  createdAt DateTime @default(now())
+
+  @@index([userId, pathwayId, createdAt])
+  @@index([pathwayId])
+}
+
+model Certificate {
+  id        String            @id @default(cuid())
+  code      String            @unique
+  userId    String
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pathwayId String
+  pathway   Pathway           @relation(fields: [pathwayId], references: [id], onDelete: Cascade)
+  score     Int
+  skills    String[]          @default([])
+  issuedAt  DateTime          @default(now())
+  status    CertificateStatus @default(VALID)
+  revokedAt DateTime?
+
+  @@index([userId, issuedAt])
+  @@index([pathwayId])
+  @@index([status])
+>>>>>>> 7f78bc5279decf6616d1e5eb7a3ddfe6a86dcaa0
 }

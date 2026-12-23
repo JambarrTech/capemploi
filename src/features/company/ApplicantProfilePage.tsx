@@ -5,6 +5,7 @@ import { db } from '@/lib/db';
 import { requireUser } from '@/lib/auth/session';
 import { Badge, Button, Monogram, PageContainer, Pill } from '@/components/ui';
 import { ApplicationStatusSelect } from '@/features/company/components/ApplicationStatusSelect';
+import { PathwaysShowcase } from '@/features/certifications/components/PathwaysShowcase';
 import {
   applicationStatusLabels,
   applicationStatusTones,
@@ -35,6 +36,7 @@ export async function ApplicantProfilePage({ searchParams }: { searchParams?: Se
     include: {
       candidate: {
         select: {
+          id: true,
           name: true,
           email: true,
           phone: true,
@@ -137,6 +139,8 @@ export async function ApplicantProfilePage({ searchParams }: { searchParams?: Se
             <p className="text-muted">Aucune compétence renseignée.</p>
           )}
         </div>
+
+        <PathwaysShowcase userId={candidate.id} viewer="company" />
 
         <h2 style={{ fontSize: 24, fontWeight: 700, marginTop: 36 }}>Coordonnées</h2>
         <div style={{ marginTop: 12, display: 'grid', gap: 8 }}>

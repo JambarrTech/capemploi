@@ -245,6 +245,14 @@ export function FormationDetailPage({
                   Parcours terminé.
                 </p>
               )}
+              {total > 0 && doneCount === total && (
+                <Button
+                  href={routes.candidate.pathwayEvaluation(pathway.id)}
+                  style={{ width: '100%', marginTop: 16 }}
+                >
+                  Passer l’évaluation
+                </Button>
+              )}
               <Button href={routes.candidate.pathways} variant="outline" style={{ width: '100%', marginTop: 16 }}>
                 Voir mes parcours
               </Button>

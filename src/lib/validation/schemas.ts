@@ -39,6 +39,20 @@ const optionalDate = z
   .or(z.literal(''))
   .transform((value) => (value ? value : undefined));
 
+const httpUrl = z
+  .string()
+  .url('L’URL est invalide.')
+  .refine(
+    (value) => {
+      try {
+        return ['http:', 'https:'].includes(new URL(value).protocol);
+      } catch {
+        return false;
+      }
+    },
+    'Seules les URL http ou https sont autorisées.',
+  );
+
 const optionalUrl = z
   .string()
   .trim()
@@ -47,7 +61,7 @@ const optionalUrl = z
   .nullable()
   .or(z.literal(''))
   .transform((value) => (value ? value : undefined))
-  .pipe(z.string().url('L’URL est invalide.').optional());
+  .pipe(httpUrl.optional());
 
 const commaSeparatedValues = (max: number) =>
   z
@@ -246,6 +260,14 @@ export const adminActivitySchema = z.object({
 
 const pathwayLevel = z.enum(['BEGINNER', 'INTERMEDIATE', 'ADVANCED']);
 const stepType = z.enum(['LESSON', 'WORKSHOP', 'PROJECT', 'INTERVIEW_SIM']);
+const scorePercentField = z.coerce
+  .number()
+  .int('Le score doit être un entier.')
+  .min(0, 'Le score doit être compris entre 0 et 100.')
+  .max(100, 'Le score doit être compris entre 0 et 100.');
+const pathwaySkillsField = z
+  .array(z.string().trim().min(1, 'Une compétence ne peut pas être vide.').max(120))
+  .max(20, '20 compétences maximum.');
 
 export const pathwaySchema = z.object({
   title: z.string().trim().min(3, 'Le titre est obligatoire.').max(160),
@@ -255,6 +277,8 @@ export const pathwaySchema = z.object({
     .min(20, 'La description doit contenir au moins 20 caractères.')
     .max(5000),
   level: pathwayLevel.default('BEGINNER'),
+  passingScore: scorePercentField.default(80),
+  skills: pathwaySkillsField.optional().default([]),
 });
 
 export const pathwayStepSchema = z.object({
@@ -271,6 +295,49 @@ export const pathwayCreateSchema = pathwaySchema.extend({
 
 export const pathwayStatusSchema = z.object({
   status: z.enum(['DRAFT', 'PUBLISHED', 'HIDDEN']),
+  passingScore: scorePercentField.optional(),
+  skills: pathwaySkillsField.optional(),
+});
+
+export const questionSchema = z.object({
+  statement: z
+    .string()
+    .trim()
+    .min(5, 'L’énoncé doit contenir au moins 5 caractères.')
+    .max(2000),
+  options: z
+    .array(z.string().trim().min(1, 'Chaque option est obligatoire.').max(500))
+    .length(4, 'Quatre options sont requises.'),
+  correctIndex: z.coerce
+    .number()
+    .int('La bonne réponse doit être un entier.')
+    .min(0, 'La bonne réponse doit être une option valide.')
+    .max(3, 'La bonne réponse doit être une option valide.'),
+  explanation: z
+    .string()
+    .trim()
+    .min(5, 'L’explication doit contenir au moins 5 caractères.')
+    .max(2000),
+});
+
+export const evaluationSubmitSchema = z.object({
+  answers: z
+    .array(
+      z.object({
+        questionId: z.string().trim().min(1, 'Question invalide.').max(80),
+        selectedIndex: z.coerce
+          .number()
+          .int('Réponse invalide.')
+          .min(0, 'Réponse invalide.')
+          .max(3, 'Réponse invalide.'),
+      }),
+    )
+    .min(1, 'Répondez à toutes les questions.')
+    .max(200),
+});
+
+export const certificateStatusSchema = z.object({
+  status: z.enum(['VALID', 'REVOKED']),
 });
 
 export const stepCompleteSchema = z.object({
