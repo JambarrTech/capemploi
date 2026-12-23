@@ -5,7 +5,7 @@ import { Button, Chip, PageContainer } from '@/components/ui';
 import { ActivityCard } from '@/features/employability/components/ActivityCard';
 import { activityTypeLabels } from '@/lib/format';
 
-const TYPE_OPTIONS = ['ATELIER', 'FORMATION', 'JOB_DATING', 'HACKATHON'] as const;
+const TYPE_OPTIONS = ['ATELIER', 'FORMATION', 'JOB_DATING', 'HACKATHON', 'CONCOURS'] as const;
 type ActivityType = (typeof TYPE_OPTIONS)[number];
 
 function first(value: string | string[] | undefined): string {
@@ -76,7 +76,7 @@ export async function EmployabilityPage({
               marginTop: 10,
             }}
           >
-            Employabilité
+            Événements et concours
           </h1>
           <p
             style={{
@@ -87,8 +87,8 @@ export async function EmployabilityPage({
               color: 'var(--color-ink-soft)',
             }}
           >
-            Ateliers, formations et job datings publiés par les entreprises pour préparer votre
-            entrée dans le monde du travail.
+            Ateliers, formations, job datings, hackathons et concours pour progresser et créer des
+            opportunités.
           </p>
         </PageContainer>
       </section>
@@ -201,6 +201,12 @@ export async function EmployabilityPage({
                   isLoggedIn={Boolean(session)}
                   isCandidate={session?.role === 'CANDIDATE'}
                   alreadyRegistered={registeredIds.has(item.id)}
+                  organizer={item.organizer}
+                  deadline={item.deadline}
+                  eligibility={item.eligibility}
+                  prize={item.prize}
+                  registrationUrl={item.registrationUrl}
+                  resultsUrl={item.resultsUrl}
                 />
               );
             })}

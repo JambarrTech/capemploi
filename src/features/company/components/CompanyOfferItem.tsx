@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { routes } from '@/lib/routes';
 import { Badge, Button, Monogram } from '@/components/ui';
 import type { BadgeTone } from '@/components/ui';
+import { CompanyOfferActions } from './CompanyOfferActions';
 
 export interface CompanyOfferItemData {
   id: string;
@@ -11,6 +12,7 @@ export interface CompanyOfferItemData {
   applicantsLabel: string;
   statusLabel: string;
   tone: BadgeTone;
+  status: string;
 }
 
 export function CompanyOfferItem({
@@ -21,6 +23,7 @@ export function CompanyOfferItem({
   title,
   statusLabel,
   tone,
+  status,
 }: CompanyOfferItemData) {
   return (
     <li
@@ -48,6 +51,10 @@ export function CompanyOfferItem({
         >
           Gérer
         </Button>
+        <Button href={routes.company.manageOffer(id)} variant="outline" style={{ padding: '8px 16px' }}>
+          Modifier
+        </Button>
+        <CompanyOfferActions id={id} status={status} />
       </div>
     </li>
   );

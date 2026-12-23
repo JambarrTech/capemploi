@@ -1,13 +1,13 @@
 export const cardTokens = {
   color: {
     bg: '#FFFFFF',
-    border: '#E7E5E4',
-    borderHover: 'rgba(255, 106, 0, 0.4)',
-    text: '#2A2522',
-    muted: '#5F5750',
-    tint: '#FFF1E6',
-    accent: '#FF6A00',
-    accentText: '#B04400',
+    border: '#E7E8DE',
+    borderHover: '#00A585',
+    text: '#001D25',
+    muted: '#607477',
+    tint: '#FBF2D5',
+    accent: '#FFB003',
+    accentText: '#007A63',
   },
   radius: {
     card: 16,

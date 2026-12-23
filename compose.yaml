@@ -1,0 +1,85 @@
+name: jobsinc
+
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-jobsinc}
+      POSTGRES_USER: ${POSTGRES_USER:-jobsinc}
+      # Valeur de développement local uniquement. Remplacez-la via un fichier .env non versionné si nécessaire.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jobsinc_local_only_change_me}
+    # Pas de port publié : l'application accède à PostgreSQL exclusivement via
+    # le réseau Docker interne (hôte `db`). Cela évite les conflits avec un
+    # PostgreSQL local déjà présent sur Windows.
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: .
+      target: migration
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-jobsinc}:${POSTGRES_PASSWORD:-jobsinc_local_only_change_me}@db:5432/${POSTGRES_DB:-jobsinc}?schema=public
+      DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-jobsinc}:${POSTGRES_PASSWORD:-jobsinc_local_only_change_me}@db:5432/${POSTGRES_DB:-jobsinc}?schema=public
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      target: runner
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-jobsinc}:${POSTGRES_PASSWORD:-jobsinc_local_only_change_me}@db:5432/${POSTGRES_DB:-jobsinc}?schema=public
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      # Autorise les deux adresses usuelles de l'hôte Windows en local. En
+      # production, définissez uniquement l'origine HTTPS publique canonique.
+      CSRF_ALLOWED_ORIGINS: ${CSRF_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      # L'application Docker locale est servie en HTTP. En production, laissez
+      # COOKIE_SECURE absent (true par défaut) et servez l'app derrière HTTPS.
+      COOKIE_SECURE: "false"
+      TRUST_PROXY_HEADERS: "false"
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  seed:
+    build:
+      context: .
+      target: migration
+    command: ["npx", "prisma", "db", "seed"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-jobsinc}:${POSTGRES_PASSWORD:-jobsinc_local_only_change_me}@db:5432/${POSTGRES_DB:-jobsinc}?schema=public
+      DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-jobsinc}:${POSTGRES_PASSWORD:-jobsinc_local_only_change_me}@db:5432/${POSTGRES_DB:-jobsinc}?schema=public
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    profiles: ["seed"]
+    restart: "no"
+
+volumes:
+  postgres_data:

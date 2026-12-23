@@ -20,6 +20,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       throw new ApiError(400, 'Cette activité est déjà passée.');
     }
 
+    if (activity.deadline && activity.deadline.getTime() < Date.now()) {
+      throw new ApiError(400, "La date limite d'inscription est dépassée.");
+    }
+
     if (activity.capacity && activity._count.registrations >= activity.capacity) {
       throw new ApiError(409, 'Cet événement est complet.');
     }

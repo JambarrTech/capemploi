@@ -4,7 +4,7 @@ import { EnterprisesPage } from '@/features/enterprises/EnterprisesPage';
 export const metadata: Metadata = {
   title: 'Recruter au Sénégal',
   description:
-    'Recrutez des talents vérifiés au Sénégal : publiez vos offres, stages et alternances sur JobsInc.',
+    'Recrutez des talents vérifiés au Sénégal : publiez vos offres, stages et alternances sur CAP EMPLOI.',
 };
 
 export default function Page() {

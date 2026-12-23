@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
-import { db } from '@/lib/db';
+import { getHomeData } from '@/lib/public-data';
 import { Button, PageContainer, Reveal, StatCard } from '@/components/ui';
 import { FaqItem } from '@/features/home/components/FaqItem';
 import { HighlightItem } from '@/features/home/components/HighlightItem';
@@ -9,20 +9,14 @@ import { StepItem } from '@/features/home/components/StepItem';
 import { candidateSteps, companySteps, faqs, highlights, partners } from '@/data/home';
 import { initialsFor, offerTypeLabels, relativeTime } from '@/lib/format';
 
+// `unstable_cache` sérialise les objets Date en chaînes entre deux requêtes.
+// La page accepte donc les deux représentations sans supposer une méthode Date.
+function toIso(value: Date | string): string {
+  return new Date(value).toISOString();
+}
+
 export async function HomePage() {
-  const [offers, offersCount, companiesCount, candidatesCount, applicationsCount] =
-    await Promise.all([
-      db().offer.findMany({
-        where: { status: 'PUBLISHED' },
-        include: { company: { select: { name: true, status: true } } },
-        orderBy: { createdAt: 'desc' },
-        take: 9,
-      }),
-      db().offer.count({ where: { status: 'PUBLISHED' } }),
-      db().company.count({ where: { status: 'VERIFIED' } }),
-      db().user.count({ where: { role: 'CANDIDATE', status: 'ACTIVE' } }),
-      db().application.count(),
-    ]);
+  const { offers, offersCount, companiesCount, candidatesCount, applicationsCount } = await getHomeData();
 
   const stats = [
     { value: String(offersCount), label: 'Offres publiées' },
@@ -33,84 +27,63 @@ export async function HomePage() {
 
   return (
     <>
-      <section style={{ background: 'var(--color-primary)' }}>
-        <PageContainer
-          as="div"
-          style={{
-            paddingTop: 'clamp(48px, 9vw, 80px)',
-            paddingBottom: 'clamp(56px, 10vw, 112px)',
-          }}
-        >
+      <section className="cap-hero cap-hero--prototype">
+        <PageContainer as="div" className="cap-hero__inner">
           <Reveal>
-            <h1
-              style={{
-                maxWidth: 760,
-                fontSize: 'clamp(36px,6vw,60px)',
-                fontWeight: 800,
-                lineHeight: 1.05,
-              }}
-            >
-              Des offres vérifiées, du stage au CDI.
-            </h1>
-            <p style={{ maxWidth: 560, marginTop: 20, fontSize: 'clamp(15px, 2.5vw, 18px)' }}>
-              Chaque entreprise s&apos;inscrit avec son NINEA. Vous postulez en quelques minutes,
-              sans intermédiaire.
-            </p>
+            <div className="cap-hero__prototype-copy">
+              <p className="cap-eyebrow cap-eyebrow--light">EMPLOI, STAGE, ALTERNANCE, FREELANCE</p>
+              <h1>
+                Décrochez votre<br /><em>premier stage</em>
+              </h1>
+              <p className="cap-hero__description">
+                Des offres d&apos;entreprises vérifiées, des formations pour progresser et des
+                opportunités concrètes pour construire votre avenir.
+              </p>
+              <form action={routes.offers} method="get" className="cap-hero-search" role="search">
+                <input name="q" type="search" placeholder="Métier, entreprise, mot-clé" aria-label="Métier, entreprise, mot-clé" />
+                <select name="type" aria-label="Type de contrat" defaultValue="">
+                  <option value="">Tous les types</option>
+                  <option value="EMPLOI">Emploi</option>
+                  <option value="STAGE">Stage</option>
+                  <option value="ALTERNANCE">Alternance</option>
+                  <option value="FREELANCE">Freelance</option>
+                  <option value="JOB_ETUDIANT">Job étudiant</option>
+                </select>
+                <input name="city" placeholder="Ville" aria-label="Ville" />
+                <Button type="submit">Rechercher</Button>
+              </form>
+              <div className="cap-hero-chips" aria-label="Accès rapides">
+                <Link href={`${routes.offers}?type=STAGE`}>Stages</Link>
+                <Link href={`${routes.offers}?type=EMPLOI`}>Emplois</Link>
+                <Link href={routes.formations}>Formations</Link>
+                <Link href={routes.employability}>Événements</Link>
+              </div>
+            </div>
           </Reveal>
         </PageContainer>
       </section>
 
-      <PageContainer
-        as="div"
-        style={{ position: 'relative', marginTop: -36, marginBottom: 32 }}
-      >
-        <form
-          action={routes.offers}
-          method="get"
-          style={{
-            background: 'var(--color-white)',
-            borderRadius: 16,
-            padding: 12,
-            boxShadow: '0 12px 32px rgba(42,37,34,.14)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-          }}
-        >
-          <input
-            className="input"
-            style={{ flex: 1, minWidth: 0 }}
-            placeholder="Métier, compétence ou entreprise"
-            aria-label="Métier, compétence ou entreprise"
-            name="q"
-          />
-          <Button type="submit" style={{ padding: '0 20px', whiteSpace: 'nowrap' }}>
-            Rechercher
-          </Button>
-        </form>
-      </PageContainer>
+      <section className="cap-trust-strip" aria-label="Les engagements CAP EMPLOI">
+        <PageContainer as="div" className="cap-trust-strip__inner">
+          <div><strong>Offres fiables</strong><span>Entreprises contrôlées</span></div>
+          <div><strong>Préparation</strong><span>Formations pré-emploi</span></div>
+          <div><strong>Progression</strong><span>Suivi des candidatures</span></div>
+          <div><strong>Reconnaissance</strong><span>Certificats vérifiables</span></div>
+        </PageContainer>
+      </section>
 
-      <PageContainer as="section" style={{ marginTop: 'clamp(48px, 8vw, 80px)' }}>
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'nowrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 12,
-          }}
-        >
-          <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>Dernières offres</h2>
+      <PageContainer as="section" className="cap-offers-section">
+        <div className="cap-section-heading">
+          <div>
+            <p className="cap-eyebrow">OPPORTUNITÉS</p>
+            <h2>Les dernières <em>offres.</em></h2>
+            <p>Stage, emploi, alternance ou freelance : faites le prochain pas.</p>
+          </div>
           <Link
             href={routes.offers}
-            style={{
-              fontWeight: 600,
-              color: 'var(--color-primary-dark)',
-              textDecoration: 'underline',
-              textUnderlineOffset: 4,
-            }}
+            className="cap-text-link"
           >
-            Voir plus
+            Toutes les offres <span aria-hidden="true">→</span>
           </Link>
         </div>
         {offers.length === 0 ? (
@@ -129,9 +102,9 @@ export async function HomePage() {
               initials: initialsFor(item.company.name),
               postedAgo: relativeTime(item.createdAt),
               verified: item.company.status === 'VERIFIED',
-              createdAt: item.createdAt.toISOString(),
+              createdAt: toIso(item.createdAt),
               isClosed: item.status === 'CLOSED',
-              deadline: item.deadline?.toISOString() ?? null,
+              deadline: item.deadline ? toIso(item.deadline) : null,
             }))}
           />
         )}
@@ -224,7 +197,7 @@ export async function HomePage() {
 
       <PageContainer as="section" className="section-block" aria-labelledby="chiffres-title">
         <div className="section-block__heading">
-          <h2 id="chiffres-title" className="section-block__title">JobsInc en chiffres</h2>
+          <h2 id="chiffres-title" className="section-block__title">CAP EMPLOI en chiffres</h2>
           <p className="section-block__subtitle">
             Une plateforme qui grandit avec la communauté emploi au Sénégal.
           </p>

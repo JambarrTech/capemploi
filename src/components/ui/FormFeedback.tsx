@@ -21,9 +21,9 @@ export function FormFeedback({
         borderRadius: 8,
         fontSize: 14,
         lineHeight: 1.5,
-        background: error ? '#fdecec' : 'var(--color-primary-soft)',
-        color: error ? '#8a1c1c' : 'var(--color-primary-ink)',
-        border: `1px solid ${error ? '#f3c4c4' : 'var(--color-primary)'}`,
+        background: error ? 'var(--color-surface)' : 'var(--color-primary-soft)',
+        color: 'var(--color-primary-ink)',
+        border: `1px solid ${error ? 'var(--color-ink)' : 'var(--color-primary)'}`,
         ...style,
       }}
     >

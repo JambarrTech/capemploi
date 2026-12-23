@@ -85,7 +85,14 @@ export async function requireUser(roles?: readonly UserRole[]): Promise<SessionU
 }
 
 /** Crée une session et pose le cookie httpOnly. */
-export async function createSession(userId: string, secure: boolean): Promise<void> {
+function secureCookies(): boolean {
+  const configured = process.env.COOKIE_SECURE;
+  if (configured === 'true') return true;
+  if (configured === 'false') return false;
+  return process.env.NODE_ENV === 'production';
+}
+
+export async function createSession(userId: string): Promise<void> {
   const now = new Date();
   const expiresAt = new Date(now.getTime() + SESSION_TTL_MS);
   const token = createToken();
@@ -107,7 +114,7 @@ export async function createSession(userId: string, secure: boolean): Promise<vo
     name: SESSION_COOKIE,
     value: token,
     httpOnly: true,
-    secure,
+    secure: secureCookies(),
     sameSite: 'lax',
     path: '/',
     expires: expiresAt,

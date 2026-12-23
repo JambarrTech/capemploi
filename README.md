@@ -1,10 +1,10 @@
-﻿# JobsInc — plateforme web emploi & employabilité
+﻿# CAP EMPLOI — plateforme web emploi & employabilité
 
-JobsInc est une application web full-stack pour connecter des candidats et des entreprises au Sénégal : publication d’offres, candidatures, activités d’employabilité et espace communautaire.
+CAP EMPLOI est une application web full-stack pour connecter des candidats et des entreprises au Sénégal : publication d’offres, candidatures, activités d’employabilité et espace communautaire.
 
 - **Stack** : Next.js 16 (App Router) + React 19 + TypeScript
 - **Base de données** : PostgreSQL (Neon) via Prisma
-- **Auth** : session cookie `httpOnly` (jeton hashé en base), rôles `CANDIDATE`, `COMPANY`, `ADMIN`
+- **Auth** : session cookie `httpOnly` (jeton hashé en base), rôles `CANDIDATE`, `COMPANY`, `ADMIN`, `MODERATOR`
 
 ## Fonctionnalités
 
@@ -36,8 +36,9 @@ JobsInc est une application web full-stack pour connecter des candidats et des e
 - Dashboard (`/admin`).
 - Validation des entreprises / dossier NINEA (`/admin/entreprises`, `/admin/entreprises/dossier`).
 - Gestion des utilisateurs (`/admin/utilisateurs`).
+- Création, activation et suspension de modérateurs (`/admin/moderateurs`).
 - Modération des offres (`/admin/offres`).
-- Modération de la communauté (`/admin/communaute`).
+- Modération de la communauté (`/admin/communaute`) : masquage ou suppression avec justification obligatoire et journal d'audit.
 - Paramètres (`/admin/parametres`).
 
 ## Démarrage
@@ -57,6 +58,26 @@ npm run dev                  # http://localhost:3000
 
 > Évitez de placer le projet dans un dossier synchronisé (OneDrive/Dropbox) : cela peut verrouiller `.next`/`node_modules` sous Windows. Ne lancez pas `next build` pendant qu’un `next dev` tourne sur le même dossier.
 
+### Démarrage avec Docker (recommandé pour le local)
+
+Prérequis : Docker Desktop avec Docker Compose v2. Aucun Node.js ni PostgreSQL n'est requis sur la machine hôte.
+
+```bash
+docker compose up --build
+```
+
+L'application est disponible sur `http://localhost:3000`. Compose démarre PostgreSQL sur son réseau interne, attend son état sain, applique les migrations Prisma, puis lance l'application. Seul le port web est lié à `127.0.0.1` : PostgreSQL n'est pas exposé à l'hôte ni au réseau local.
+
+Pour charger les comptes et données de démonstration, dans un second terminal :
+
+```bash
+docker compose --profile seed run --rm seed
+```
+
+Le jeu de démonstration contient des mots de passe connus : ne l'utilisez jamais dans un environnement partagé ou de production. Pour arrêter l'environnement, utilisez `docker compose down`. La base est conservée dans le volume `postgres_data`; pour la supprimer volontairement avec les données locales, utilisez `docker compose down -v`.
+
+Après le seed local, ouvrez `http://localhost:3000/admin/connexion` et connectez-vous avec `admin@jobsinc.sn` / `Password123!`. L'administrateur peut ensuite créer les modérateurs depuis `/admin/moderateurs` ; ce rôle est limité au tableau de bord et à la modération communautaire.
+
 ## Variables d’environnement
 
 Voir `.env.example` :
@@ -70,6 +91,14 @@ DATABASE_URL_UNPOOLED="postgresql://...direct..."
 - `DATABASE_URL` : connexion PostgreSQL (pooler recommandé en production).
 - `DATABASE_URL_UNPOOLED` : connexion directe (migrations Prisma).
 - `NEXT_PUBLIC_APP_URL` : URL publique (utile pour les liens de réinitialisation de mot de passe).
+- `CSRF_ALLOWED_ORIGINS` : liste d'origines séparées par des virgules autorisées à soumettre des requêtes mutantes. Docker local autorise `localhost:3000` et `127.0.0.1:3000` ; en production, conservez uniquement le domaine HTTPS public.
+- `COOKIE_SECURE` : à laisser absent en production (cookie HTTPS obligatoire). Docker local le positionne à `false` uniquement parce qu'il sert l'application en HTTP sur `localhost`.
+- `TRUST_PROXY_HEADERS` : à mettre à `true` uniquement derrière un reverse proxy de confiance qui remplace les en-têtes `X-Forwarded-*` envoyés par les clients.
+- `RATE_LIMIT_REQUIRED` : `true` en production avec les deux variables Upstash ; une panne Redis protège alors l'API par un refus temporaire plutôt que par un fallback local.
+- `RESEND_API_KEY` / `RESEND_FROM` : envoi transactionnel de la réinitialisation de mot de passe. L'adresse expéditrice doit appartenir à un domaine vérifié chez Resend.
+- `ANTHROPIC_API_KEY`, `CV_DIAGNOSTIC_MODEL`, `CV_DIAGNOSTIC_ENABLED` : diagnostic CV côté serveur. L'interrupteur doit rester à `false` jusqu'à la recette IA.
+
+La procédure complète et toutes les valeurs à saisir pour Render sont dans [docs/RENDER_DEPLOYMENT.md](docs/RENDER_DEPLOYMENT.md). Le Blueprint [render.yaml](render.yaml) ne contient aucun secret.
 
 ## Scripts
 
@@ -147,7 +176,8 @@ Entités principales (Prisma) :
 
 - Sessions `httpOnly` (hash SHA-256 en base, expiration, révocation), mots de passe hashés (`bcryptjs`).
 - Contrôles d’accès serveur (proxy + layouts + handlers API) selon rôle/statut.
-- Vérification same-origin sur les mutations et rate limiting.
+- Vérification stricte de l'origine sur les mutations et rate limiting.
+- Jetons de réinitialisation à usage unique, non journalisés en production ; cookies sécurisés par défaut en production.
 - En-têtes de sécurité dans `next.config.mjs` (CSP, HSTS en production, X-Frame-Options, nosniff, Referrer/Permissions-Policy).
 - Réponses sensibles en `no-store`.
 
@@ -162,5 +192,6 @@ Entités principales (Prisma) :
 ## Notes de développement
 
 - Le client Prisma est généré dans `src/generated/prisma` (`npx prisma generate`).
-- Le rate limit API est en mémoire (adapté à une instance) ; prévoir un store partagé (ex. Redis) pour du multi-instance.
+- Le rate limit API utilise Upstash Redis lorsqu'il est configuré ; `RATE_LIMIT_REQUIRED=true` l'impose en production. Sans cette option, le fallback mémoire n'est adapté qu'au développement local ou à une instance unique.
 - Le détail d’offre est servi par la route dynamique `/offres/[id]`.
+- Les fonctionnalités et prérequis de production restants sont suivis dans [ROADMAP.md](ROADMAP.md).

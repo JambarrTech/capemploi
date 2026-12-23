@@ -3,8 +3,10 @@ import { AdminShell } from '@/components/layout';
 import { requireUser } from '@/lib/auth/session';
 import { db } from '@/lib/db';
 
+export const dynamic = 'force-dynamic';
+
 export default async function Layout({ children }: { children: ReactNode }) {
-  const user = await requireUser(['ADMIN']);
+  const user = await requireUser(['ADMIN', 'MODERATOR']);
 
   const [companies, offers, activities, reportedPosts] = await Promise.all([
     db().company.count({ where: { status: 'PENDING' } }),

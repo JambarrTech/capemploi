@@ -23,22 +23,37 @@ export function json(data: unknown, init: ResponseInit = {}): Response {
   });
 }
 
-/** Vérifie que la mutation vient bien du même site (protection CSRF simple). */
+/** Vérifie que la mutation vient bien du même site (protection CSRF). */
 export function assertSameOrigin(request: Request): void {
   const origin = request.headers.get('origin');
-  if (!origin) return;
+  if (!origin) {
+    throw new ApiError(403, 'En-tête Origin manquant.');
+  }
 
-  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
-  if (!host) throw new ApiError(403, 'Origine de la requête invalide.');
+  let requestOrigin: string;
+  const configuredOrigins = [
+    process.env.NEXT_PUBLIC_APP_URL,
+    ...(process.env.CSRF_ALLOWED_ORIGINS?.split(',') ?? []),
+  ]
+    .map((value) => value?.trim())
+    .filter((value): value is string => Boolean(value));
 
-  let originHost: string;
+  let allowedOrigins: Set<string>;
   try {
-    originHost = new URL(origin).host;
+    requestOrigin = new URL(request.url).origin;
+    allowedOrigins = new Set(
+      configuredOrigins.length > 0
+        ? configuredOrigins.map((configuredOrigin) => new URL(configuredOrigin).origin)
+        : [requestOrigin],
+    );
   } catch {
     throw new ApiError(403, 'Origine de la requête invalide.');
   }
 
-  if (originHost !== host) {
+  // En production, configurez uniquement l'URL publique canonique. Docker
+  // local autorise explicitement localhost et 127.0.0.1 pour ne pas casser
+  // les navigateurs ouverts avec l'une ou l'autre adresse.
+  if (!allowedOrigins.has(origin)) {
     throw new ApiError(403, "Origine de la requête non autorisée.");
   }
 }
@@ -58,6 +73,10 @@ type Bucket = { count: number; resetAt: number };
 const buckets = new Map<string, Bucket>();
 
 export function clientIp(request: Request): string {
+  // Les en-têtes X-Forwarded-* sont contrôlables par le client tant qu'un
+  // reverse proxy ne les nettoie pas. Ils sont donc opt-in uniquement.
+  if (process.env.TRUST_PROXY_HEADERS !== 'true') return 'direct';
+
   const forwarded = request.headers.get('x-forwarded-for');
   if (forwarded) return forwarded.split(',')[0]!.trim();
   return request.headers.get('x-real-ip') ?? 'inconnue';
@@ -112,12 +131,19 @@ export async function rateLimit(
   windowMs: number,
   message = 'Trop de tentatives. Réessayez dans quelques minutes.',
 ): Promise<void> {
+  const requireSharedStore = process.env.RATE_LIMIT_REQUIRED === 'true';
   let allowed: boolean;
   try {
     const shared = await rateLimitUpstash(key, limit, windowMs);
+    if (shared === null && requireSharedStore) {
+      throw new ApiError(503, 'La protection anti-abus est momentanément indisponible.');
+    }
     allowed = shared ?? rateLimitMemory(key, limit, windowMs);
   } catch {
-    // Ne pas bloquer l'API si le store partagé est indisponible : fallback mémoire.
+    if (requireSharedStore) {
+      throw new ApiError(503, 'La protection anti-abus est momentanément indisponible.');
+    }
+    // En développement, le fallback mémoire garde les parcours locaux utilisables.
     allowed = rateLimitMemory(key, limit, windowMs);
   }
 

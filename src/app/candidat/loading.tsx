@@ -7,7 +7,7 @@ export default function Loading() {
         <div className="skeleton skeleton-line--lg" style={{ height: 32, width: '60%' }} />
         <div className="skeleton skeleton-line" style={{ width: '80%' }} />
       </div>
-      <CardsLoading count={4} label="Chargement de l'espace candidat..." />
+      <CardsLoading count={4} label="Chargement de l'espace étudiant / élève..." />
     </PageContainer>
   );
 }

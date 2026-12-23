@@ -13,7 +13,7 @@ test('initialsFor gère un nom court ou vide', () => {
 });
 
 test('les libellés de rôles exposent les rôles supportés', () => {
-  assert.equal(roleLabels.CANDIDATE, 'Candidat');
+  assert.equal(roleLabels.CANDIDATE, 'Étudiant / élève');
   assert.equal(roleLabels.COMPANY, 'Entreprise');
   assert.equal(roleLabels.ADMIN, 'Administrateur');
 });

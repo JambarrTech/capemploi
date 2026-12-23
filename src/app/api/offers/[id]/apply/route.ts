@@ -7,7 +7,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   return runApi(request, async () => {
     const { id } = await params;
     const user = await requireApiSession(['CANDIDATE']);
-    rateLimit(`apply:${user.id}:${clientIp(request)}`, 20, 60 * 60 * 1000);
+    await rateLimit(`apply:${user.id}:${clientIp(request)}`, 20, 60 * 60 * 1000);
 
     const data = await parseBody(request, applicationSchema);
 

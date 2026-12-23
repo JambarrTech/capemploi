@@ -24,13 +24,27 @@ export function SiteHeader({
   user?: SessionUser | null;
 }) {
   const pathname = usePathname();
+  const [sessionUser, setSessionUser] = useState<SessionUser | null>(user ?? null);
   const [openPath, setOpenPath] = useState<string | null>(null);
   const [canStick, setCanStick] = useState(false);
   const rootRef = useRef<HTMLElement | null>(null);
   const menuOpen = openPath === pathname;
 
+  useEffect(() => {
+    if (variant !== 'visitor') {
+      setSessionUser(user ?? null);
+      return;
+    }
+    let active = true;
+    fetch('/api/auth/session')
+      .then((response) => (response.ok ? response.json() as Promise<{ user?: SessionUser | null }> : null))
+      .then((data) => { if (active) setSessionUser(data?.user ?? null); })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, [user, variant]);
+
   // S'assurer que les rôles admin ne s'affichent pas dans l'en-tête public
-  const isAdmin = user?.role === 'ADMIN';
+  const isAdmin = sessionUser?.role === 'ADMIN';
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -118,15 +132,15 @@ export function SiteHeader({
             })}
           </nav>
 
-          {user && !(isAdmin && variant === 'visitor') ? (
+          {sessionUser && !(isAdmin && variant === 'visitor') ? (
             <div className="header-user">
-              <Avatar initials={user.initials} />
+              <Avatar initials={sessionUser.initials} />
               <span className="header-user__text">
-                <span className="header-user__name">{user.name}</span>
-                <span className="header-user__role">{roleLabels[user.role] ?? user.role}</span>
+                <span className="header-user__name">{sessionUser.name}</span>
+                <span className="header-user__role">{roleLabels[sessionUser.role] ?? sessionUser.role}</span>
               </span>
               {variant === 'visitor' && (
-                <Button href={homeForUser(user)} size="sm" onClick={() => setOpenPath(null)}>
+                <Button href={homeForUser(sessionUser)} size="sm" onClick={() => setOpenPath(null)}>
                   Mon espace
                 </Button>
               )}
@@ -135,7 +149,7 @@ export function SiteHeader({
                 redirectTo={variant === 'visitor' ? routes.home : routes.login}
               />
             </div>
-          ) : user && isAdmin && variant === 'visitor' ? (
+          ) : sessionUser && isAdmin && variant === 'visitor' ? (
             <div className="header-actions">
               <LogoutButton variant="outline" redirectTo={routes.home} />
             </div>

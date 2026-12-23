@@ -29,7 +29,7 @@ export function CardSkeleton() {
         style={{
           marginTop: 'auto',
           paddingTop: 14,
-          borderTop: '1px solid #F0EEEC',
+          borderTop: '1px solid var(--color-border)',
           display: 'flex',
           justifyContent: 'space-between',
           gap: 12,

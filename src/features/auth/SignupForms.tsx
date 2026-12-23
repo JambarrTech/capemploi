@@ -44,6 +44,10 @@ export function CandidateSignupForm() {
         email: form.get('email'),
         phone: form.get('phone'),
         city: form.get('city'),
+        schoolName: form.get('schoolName'),
+        studyLevel: form.get('studyLevel'),
+        studyField: form.get('studyField'),
+        graduationYear: form.get('graduationYear'),
         password: form.get('password'),
       });
 
@@ -103,6 +107,45 @@ export function CandidateSignupForm() {
           disabled={loading}
         />
       </Field>
+      <Field label="Établissement (facultatif)">
+        <input
+          className="input"
+          type="text"
+          name="schoolName"
+          autoComplete="organization"
+          disabled={loading}
+        />
+      </Field>
+      <Field label="Niveau d'études (facultatif)">
+        <input
+          className="input"
+          type="text"
+          name="studyLevel"
+          placeholder="Ex. Licence 2, Terminale, BTS 1"
+          disabled={loading}
+        />
+      </Field>
+      <Field label="Filière / domaine (facultatif)">
+        <input
+          className="input"
+          type="text"
+          name="studyField"
+          placeholder="Ex. Informatique, Gestion"
+          disabled={loading}
+        />
+      </Field>
+      <Field label="Année de fin d'études prévue (facultatif)">
+        <input
+          className="input"
+          type="number"
+          name="graduationYear"
+          min="2000"
+          max="2100"
+          inputMode="numeric"
+          placeholder="Ex. 2027"
+          disabled={loading}
+        />
+      </Field>
       <Field label="Mot de passe (8 caractères minimum)">
         <input
           className="input"
@@ -119,10 +162,10 @@ export function CandidateSignupForm() {
       {error && <FormFeedback tone="error">{error}</FormFeedback>}
 
       <Button type="submit" style={{ marginTop: 24, width: '100%' }} disabled={loading}>
-        {loading ? 'Création…' : 'Créer mon compte candidat'}
+        {loading ? 'Création…' : 'Créer mon compte étudiant / élève'}
       </Button>
       <p className="text-muted" style={{ marginTop: 12, fontSize: 14 }}>
-        Après l’envoi : vous arrivez directement dans votre espace candidat.
+        Après l’envoi : vous arrivez directement dans votre espace étudiant / élève.
       </p>
     </form>
   );

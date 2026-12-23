@@ -33,7 +33,7 @@ export async function SignupPage() {
               boxSizing: 'border-box',
             }}
           >
-            <h2 style={{ fontSize: 26, fontWeight: 700 }}>Je cherche un emploi ou un stage</h2>
+            <h2 style={{ fontSize: 26, fontWeight: 700 }}>Je suis étudiant / élève</h2>
             <CandidateSignupForm />
           </div>
           <div

@@ -20,3 +20,17 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     return json({ offer: updated });
   });
 }
+
+export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  return runApi(request, async () => {
+    await requireApiSession(['ADMIN']);
+    const { id } = await params;
+    const offer = await db().offer.findUnique({ where: { id }, select: { id: true } });
+    if (!offer) throw new ApiError(404, 'Offre introuvable.');
+    await db().$transaction([
+      db().application.deleteMany({ where: { offerId: id } }),
+      db().offer.delete({ where: { id } }),
+    ]);
+    return json({ ok: true });
+  });
+}

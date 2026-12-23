@@ -3,7 +3,15 @@ import { requireVerifiedCompany } from '@/lib/auth/guards';
 import { clientIp, json, parseBody, rateLimit, runApi } from '@/lib/api/http';
 import { offerSchema } from '@/lib/validation/schemas';
 
-const OFFER_TYPES = new Set(['EMPLOI', 'STAGE', 'ALTERNANCE', 'FREELANCE']);
+const OFFER_TYPES = new Set([
+  'EMPLOI',
+  'STAGE',
+  'ALTERNANCE',
+  'FREELANCE',
+  'STAGE_VACANCES',
+  'JOB_ETUDIANT',
+  'MISSION_FREELANCE_ETUDIANTE',
+]);
 
 export async function GET(request: Request) {
   return runApi(request, async () => {
@@ -29,7 +37,18 @@ export async function GET(request: Request) {
           }
         : {}),
       ...(city ? { city: { contains: city, mode: 'insensitive' as const } } : {}),
-      ...(type ? { type: type as 'EMPLOI' | 'STAGE' | 'ALTERNANCE' | 'FREELANCE' } : {}),
+      ...(type
+        ? {
+            type: type as
+              | 'EMPLOI'
+              | 'STAGE'
+              | 'ALTERNANCE'
+              | 'FREELANCE'
+              | 'STAGE_VACANCES'
+              | 'JOB_ETUDIANT'
+              | 'MISSION_FREELANCE_ETUDIANTE',
+          }
+        : {}),
     };
 
     const [total, offers] = await Promise.all([
@@ -63,6 +82,11 @@ export async function POST(request: Request) {
         profile: data.profile,
         conditions: data.conditions,
         salary: data.salary,
+        duration: data.duration,
+        hoursPerWeek: data.hoursPerWeek ?? null,
+        remote: data.remote,
+        minimumAge: data.minimumAge ?? null,
+        studentCharterAccepted: data.studentCharterAccepted,
         deadline: data.deadline ? new Date(`${data.deadline}T23:59:59.000Z`) : null,
         status: 'PUBLISHED',
       },

@@ -7,17 +7,39 @@ import { routes } from '@/lib/routes';
 import { Button, Field, PageContainer } from '@/components/ui';
 import { FormFeedback } from '@/components/ui/FormFeedback';
 
-export function PublishActivityForm() {
+export interface ActivityFormInitial {
+  id: string;
+  title: string;
+  type: string;
+  date: string;
+  location: string;
+  capacity: number | null;
+  description: string;
+  organizer: string | null;
+  deadline: string | null;
+  eligibility: string | null;
+  prize: string | null;
+  registrationUrl: string | null;
+  resultsUrl: string | null;
+}
+
+export function PublishActivityForm({ initial }: { initial?: ActivityFormInitial }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({
-    title: '',
-    type: 'ATELIER',
-    date: '',
-    location: '',
-    capacity: '',
-    description: '',
+    title: initial?.title ?? '',
+    type: initial?.type ?? 'ATELIER',
+    date: initial?.date ?? '',
+    location: initial?.location ?? '',
+    capacity: initial?.capacity?.toString() ?? '',
+    description: initial?.description ?? '',
+    organizer: initial?.organizer ?? '',
+    deadline: initial?.deadline ?? '',
+    eligibility: initial?.eligibility ?? '',
+    prize: initial?.prize ?? '',
+    registrationUrl: initial?.registrationUrl ?? '',
+    resultsUrl: initial?.resultsUrl ?? '',
   });
 
   function set<K extends keyof typeof form>(key: K, value: string) {
@@ -29,12 +51,18 @@ export function PublishActivityForm() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/activities', {
-        method: 'POST',
+      const res = await fetch(initial ? `/api/activities/${initial.id}` : '/api/activities', {
+        method: initial ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
           capacity: form.capacity ? Number(form.capacity) : undefined,
+          organizer: form.organizer || null,
+          deadline: form.deadline || null,
+          eligibility: form.eligibility || null,
+          prize: form.prize || null,
+          registrationUrl: form.registrationUrl || null,
+          resultsUrl: form.resultsUrl || null,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
@@ -62,7 +90,7 @@ export function PublishActivityForm() {
           Retour
         </Link>
         <div style={{ marginTop: 20 }}>
-          <h1 style={{ fontSize: 40, fontWeight: 800 }}>Publier une activité</h1>
+          <h1 style={{ fontSize: 40, fontWeight: 800 }}>{initial ? 'Modifier une activité' : 'Publier une activité'}</h1>
           <p className="text-muted" style={{ marginTop: 8, fontSize: 18 }}>
             Votre activité sera visible par les candidats.
           </p>
@@ -95,6 +123,7 @@ export function PublishActivityForm() {
               <option value="FORMATION">Formation</option>
               <option value="JOB_DATING">Job dating</option>
               <option value="HACKATHON">Hackathon</option>
+              <option value="CONCOURS">Concours</option>
             </select>
           </Field>
           <Field label="Date">
@@ -123,6 +152,55 @@ export function PublishActivityForm() {
               onChange={(e) => set('capacity', e.target.value)}
             />
           </Field>
+          <Field label="Organisateur (facultatif)">
+            <input
+              className="input"
+              value={form.organizer}
+              onChange={(e) => set('organizer', e.target.value)}
+              placeholder="Ex. CAP EMPLOI, université, entreprise"
+            />
+          </Field>
+          <Field label="Date limite d'inscription (facultatif)">
+            <input
+              className="input"
+              type="date"
+              value={form.deadline}
+              onChange={(e) => set('deadline', e.target.value)}
+            />
+          </Field>
+          <Field label="Conditions de participation (facultatif)">
+            <textarea
+              className="input"
+              style={{ height: 96, padding: '12px 16px', resize: 'vertical' }}
+              value={form.eligibility}
+              onChange={(e) => set('eligibility', e.target.value)}
+            />
+          </Field>
+          <Field label="Prix ou récompense (facultatif)">
+            <input
+              className="input"
+              value={form.prize}
+              onChange={(e) => set('prize', e.target.value)}
+            />
+          </Field>
+          <Field label="Lien d'inscription (facultatif)">
+            <input
+              className="input"
+              type="url"
+              value={form.registrationUrl}
+              onChange={(e) => set('registrationUrl', e.target.value)}
+              placeholder="https://..."
+            />
+          </Field>
+          <Field label="Lien des résultats (facultatif)">
+            <input
+              className="input"
+              type="url"
+              value={form.resultsUrl}
+              onChange={(e) => set('resultsUrl', e.target.value)}
+              placeholder="https://..."
+            />
+          </Field>
           <Field label="Description">
             <textarea
               className="input"
@@ -135,7 +213,7 @@ export function PublishActivityForm() {
           {error && <FormFeedback tone="error">{error}</FormFeedback>}
           <div style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <Button type="submit" disabled={loading}>
-              {loading ? 'Publication…' : "Publier l'activité"}
+              {loading ? 'Enregistrement…' : initial ? 'Enregistrer les modifications' : "Publier l'activité"}
             </Button>
             <Button href={routes.company.dashboard} variant="outline">
               Annuler

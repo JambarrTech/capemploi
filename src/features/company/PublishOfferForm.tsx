@@ -7,22 +7,44 @@ import { routes } from '@/lib/routes';
 import { Button, Field, PageContainer } from '@/components/ui';
 import { FormFeedback } from '@/components/ui/FormFeedback';
 
-export function PublishOfferForm() {
+export type OfferFormInitial = {
+  id: string;
+  title: string;
+  type: string;
+  city: string;
+  description: string;
+  profile: string;
+  conditions: string | null;
+  salary: string | null;
+  duration: string | null;
+  hoursPerWeek: number | null;
+  remote: boolean;
+  minimumAge: number | null;
+  studentCharterAccepted: boolean;
+  deadline: string | null;
+};
+
+export function PublishOfferForm({ initial }: { initial?: OfferFormInitial }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({
-    title: '',
-    type: 'EMPLOI',
-    city: '',
-    description: '',
-    profile: '',
-    conditions: '',
-    salary: '',
-    deadline: '',
+    title: initial?.title ?? '',
+    type: initial?.type ?? 'EMPLOI',
+    city: initial?.city ?? '',
+    description: initial?.description ?? '',
+    profile: initial?.profile ?? '',
+    conditions: initial?.conditions ?? '',
+    salary: initial?.salary ?? '',
+    duration: initial?.duration ?? '',
+    hoursPerWeek: initial?.hoursPerWeek?.toString() ?? '',
+    remote: initial?.remote ?? false,
+    minimumAge: initial?.minimumAge?.toString() ?? '',
+    studentCharterAccepted: initial?.studentCharterAccepted ?? false,
+    deadline: initial?.deadline ?? '',
   });
 
-  function set<K extends keyof typeof form>(key: K, value: string) {
+  function set<K extends keyof typeof form>(key: K, value: (typeof form)[K]) {
     setForm((f) => ({ ...f, [key]: value }));
   }
 
@@ -31,19 +53,22 @@ export function PublishOfferForm() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/offers', {
-        method: 'POST',
+      const res = await fetch(initial ? `/api/offers/${initial.id}` : '/api/offers', {
+        method: initial ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
           conditions: form.conditions || null,
           salary: form.salary || null,
+          duration: form.duration || null,
+          hoursPerWeek: form.hoursPerWeek ? Number(form.hoursPerWeek) : null,
+          minimumAge: form.minimumAge ? Number(form.minimumAge) : null,
           deadline: form.deadline || null,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
-        setError(data.error ?? "Impossible de publier l'offre.");
+        setError(data.error ?? (initial ? "Impossible de modifier l'offre." : "Impossible de publier l'offre."));
         return;
       }
       router.push(routes.company.dashboard);
@@ -66,7 +91,7 @@ export function PublishOfferForm() {
           Retour
         </Link>
         <div style={{ marginTop: 20 }}>
-          <h1 style={{ fontSize: 40, fontWeight: 800 }}>Publier une offre</h1>
+          <h1 style={{ fontSize: 40, fontWeight: 800 }}>{initial ? "Modifier l'offre" : 'Publier une offre'}</h1>
           <p className="text-muted" style={{ marginTop: 8, fontSize: 18 }}>
             Votre offre apparaît dans la liste dès sa publication.
           </p>
@@ -100,6 +125,9 @@ export function PublishOfferForm() {
               <option value="STAGE">Stage</option>
               <option value="ALTERNANCE">Alternance</option>
               <option value="FREELANCE">Freelance</option>
+              <option value="STAGE_VACANCES">Stage de vacances</option>
+              <option value="JOB_ETUDIANT">Job étudiant</option>
+              <option value="MISSION_FREELANCE_ETUDIANTE">Mission freelance étudiante</option>
             </select>
           </Field>
           <Field label="Ville">
@@ -137,6 +165,56 @@ export function PublishOfferForm() {
               onChange={(e) => set('conditions', e.target.value)}
             />
           </Field>
+          <Field label="Durée (facultatif)">
+            <input
+              className="input"
+              type="text"
+              value={form.duration}
+              onChange={(e) => set('duration', e.target.value)}
+              placeholder="Ex. 2 mois, juillet-août"
+            />
+          </Field>
+          <Field label="Volume horaire hebdomadaire (facultatif)">
+            <input
+              className="input"
+              type="number"
+              min="1"
+              max="80"
+              value={form.hoursPerWeek}
+              onChange={(e) => set('hoursPerWeek', e.target.value)}
+              placeholder="Ex. 20"
+            />
+          </Field>
+          <label className="profile-consent">
+            <input
+              type="checkbox"
+              checked={form.remote}
+              onChange={(e) => set('remote', e.target.checked)}
+            />
+            <span>Cette opportunité peut être réalisée à distance.</span>
+          </label>
+          <Field label="Âge minimum (requis pour les opportunités étudiantes)">
+            <input
+              className="input"
+              type="number"
+              min="14"
+              max="99"
+              value={form.minimumAge}
+              onChange={(e) => set('minimumAge', e.target.value)}
+              placeholder="Ex. 18"
+            />
+          </Field>
+          <label className="profile-consent">
+            <input
+              type="checkbox"
+              checked={form.studentCharterAccepted}
+              onChange={(e) => set('studentCharterAccepted', e.target.checked)}
+            />
+            <span>
+              Je confirme que l’offre respecte la réglementation applicable, les horaires compatibles
+              avec les études et la charte CAP EMPLOI pour les opportunités étudiantes.
+            </span>
+          </label>
           <Field label="Date limite de candidature">
             <input
               className="input"
@@ -158,7 +236,7 @@ export function PublishOfferForm() {
             <Button type="submit" disabled={loading}>
               <>
                 {loading ? <span className="btn__spinner" aria-hidden="true" /> : null}
-                {loading ? 'Publication...' : "Publier l'offre"}
+                {loading ? 'Enregistrement...' : initial ? 'Enregistrer les modifications' : "Publier l'offre"}
               </>
             </Button>
             <Button href={routes.company.dashboard} variant="outline">

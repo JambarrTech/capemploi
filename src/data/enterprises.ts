@@ -116,7 +116,7 @@ export const pricingPlans: PricingPlan[] = [
     name: 'Lancement',
     price: 'Gratuit',
     period: 'pendant la phase de lancement',
-    description: 'Tout ce qu’il faut pour commencer à recruter sur JobsInc.',
+    description: 'Tout ce qu’il faut pour commencer à recruter sur CAP EMPLOI.',
     features: [
       'Compte entreprise vérifié (NINEA)',
       'Publication d’offres, stages et alternances',

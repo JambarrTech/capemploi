@@ -82,7 +82,7 @@ export async function CvDiagnosticPage() {
           <strong>Confidentialité :</strong> votre CV est analysé côté serveur. Le texte complet
           n&apos;est pas conservé : seuls la note, les conseils et le métier visé sont enregistrés
           dans votre historique. Les e-mails, téléphones et adresses sont automatiquement masqués
-          avant l&apos;analyse. Le service est réservé aux candidats connectés.
+          avant l&apos;analyse. Le service est réservé aux étudiants / élèves connectés.
         </div>
         <CvDiagnosticForm history={history} />
       </div>

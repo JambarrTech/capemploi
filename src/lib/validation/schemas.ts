@@ -19,7 +19,17 @@ const optionalText = (max: number) =>
     .trim()
     .max(max)
     .optional()
+    .nullable()
     .transform((value) => (value ? value : undefined));
+
+const optionalYear = z
+  .union([
+    z.coerce.number().int().min(2000).max(2100),
+    z.literal(''),
+    z.null(),
+    z.undefined(),
+  ])
+  .transform((value) => (typeof value === 'number' ? value : undefined));
 
 const optionalDate = z
   .string()
@@ -34,9 +44,27 @@ const optionalUrl = z
   .trim()
   .max(500)
   .optional()
+  .nullable()
   .or(z.literal(''))
   .transform((value) => (value ? value : undefined))
   .pipe(z.string().url('L’URL est invalide.').optional());
+
+const commaSeparatedValues = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .optional()
+    .nullable()
+    .transform((value) =>
+      value
+        ? value
+            .split(',')
+            .map((item) => item.trim())
+            .filter(Boolean)
+            .slice(0, 12)
+        : [],
+    );
 
 const signupBase = {
   name: z.string().trim().min(2, 'Le nom est obligatoire.').max(120),
@@ -50,6 +78,10 @@ export const signupSchema = z.discriminatedUnion('role', [
     role: z.literal('CANDIDATE'),
     ...signupBase,
     city: optionalText(80),
+    schoolName: optionalText(160),
+    studyLevel: optionalText(80),
+    studyField: optionalText(160),
+    graduationYear: optionalYear,
   }),
   z.object({
     role: z.literal('COMPANY'),
@@ -98,9 +130,25 @@ export const profileSchema = z.object({
         : [],
     ),
   cvUrl: optionalUrl,
+  schoolName: optionalText(160),
+  studyLevel: optionalText(80),
+  studyField: optionalText(160),
+  graduationYear: optionalYear,
+  degreeName: optionalText(160),
+  availability: optionalText(160),
+  interests: commaSeparatedValues(500),
+  aiConsent: z.boolean().optional().default(false),
 });
 
-const offerType = z.enum(['EMPLOI', 'STAGE', 'ALTERNANCE', 'FREELANCE']);
+const offerType = z.enum([
+  'EMPLOI',
+  'STAGE',
+  'ALTERNANCE',
+  'FREELANCE',
+  'STAGE_VACANCES',
+  'JOB_ETUDIANT',
+  'MISSION_FREELANCE_ETUDIANTE',
+]);
 
 export const offerSchema = z.object({
   title: z.string().trim().min(3, 'Le titre est obligatoire.').max(160),
@@ -114,7 +162,20 @@ export const offerSchema = z.object({
   profile: z.string().trim().min(10, 'Décrivez le profil recherché.').max(5000),
   conditions: optionalText(2000),
   salary: optionalText(120),
+  duration: optionalText(120),
+  hoursPerWeek: z.coerce.number().int().positive().max(80).optional().nullable(),
+  remote: z.boolean().optional().default(false),
+  minimumAge: z.coerce.number().int().min(14).max(99).optional().nullable(),
+  studentCharterAccepted: z.boolean().optional().default(false),
   deadline: optionalDate,
+}).superRefine((data, context) => {
+  const studentOpportunity = ['STAGE_VACANCES', 'JOB_ETUDIANT', 'MISSION_FREELANCE_ETUDIANTE'].includes(data.type);
+  if (studentOpportunity && !data.studentCharterAccepted) {
+    context.addIssue({ code: 'custom', path: ['studentCharterAccepted'], message: 'Confirmez le respect de la charte emploi étudiant.' });
+  }
+  if (studentOpportunity && !data.minimumAge) {
+    context.addIssue({ code: 'custom', path: ['minimumAge'], message: 'Indiquez l’âge minimum requis.' });
+  }
 });
 
 export const applicationSchema = z.object({
@@ -131,7 +192,7 @@ export const postSchema = z.object({
   content: z.string().trim().min(10, 'Le contenu est trop court.').max(5000),
 });
 
-const activityType = z.enum(['ATELIER', 'FORMATION', 'JOB_DATING', 'HACKATHON']);
+const activityType = z.enum(['ATELIER', 'FORMATION', 'JOB_DATING', 'HACKATHON', 'CONCOURS']);
 
 export const activitySchema = z.object({
   title: z.string().trim().min(3, 'Le titre est obligatoire.').max(160),
@@ -143,6 +204,12 @@ export const activitySchema = z.object({
   location: z.string().trim().min(2, 'Le lieu est obligatoire.').max(200),
   capacity: z.coerce.number().int().positive().max(10000).optional(),
   description: z.string().trim().min(10, 'La description est trop courte.').max(3000),
+  organizer: optionalText(160),
+  deadline: optionalDate,
+  eligibility: optionalText(1200),
+  prize: optionalText(500),
+  registrationUrl: optionalUrl,
+  resultsUrl: optionalUrl,
 });
 
 export const adminCompanySchema = z.object({
@@ -160,6 +227,17 @@ export const adminOfferSchema = z.object({
 
 export const adminPostSchema = z.object({
   status: z.enum(['PUBLISHED', 'HIDDEN']),
+  reason: optionalText(1000),
+}).superRefine((data, context) => {
+  if (data.status === 'HIDDEN' && (!data.reason || data.reason.length < 10)) {
+    context.addIssue({ code: 'custom', path: ['reason'], message: 'Une justification d’au moins 10 caractères est obligatoire.' });
+  }
+});
+
+export const adminModeratorCreateSchema = z.object({
+  name: z.string().trim().min(2, 'Le nom est obligatoire.').max(120),
+  email: emailField,
+  password: passwordField,
 });
 
 export const adminActivitySchema = z.object({

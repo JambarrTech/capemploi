@@ -172,7 +172,7 @@ export function OfferDetailPage({
                   Postuler à cette offre
                 </Button>
                 <p className="text-muted" style={{ marginTop: 12, fontSize: 14 }}>
-                  Il faut un compte candidat pour postuler.{' '}
+                  Il faut un compte étudiant / élève pour postuler.{' '}
                   <Link
                     href={routes.signup}
                     style={{ color: 'var(--color-primary-dark)', textDecoration: 'underline' }}

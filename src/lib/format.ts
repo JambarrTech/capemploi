@@ -56,6 +56,9 @@ export const offerTypeLabels: Record<string, string> = {
   STAGE: 'Stage',
   ALTERNANCE: 'Alternance',
   FREELANCE: 'Freelance',
+  STAGE_VACANCES: 'Stage de vacances',
+  JOB_ETUDIANT: 'Job étudiant',
+  MISSION_FREELANCE_ETUDIANTE: 'Mission freelance étudiante',
 };
 
 export const applicationStatusLabels: Record<string, string> = {
@@ -91,6 +94,7 @@ export const postCategoryLabels: Record<string, string> = {
   PROJECT: 'Projet',
   QUESTION: 'Question',
   HACKATHON: 'Hackathon',
+  CONCOURS: 'Concours',
 };
 
 export const activityTypeLabels: Record<string, string> = {
@@ -101,9 +105,10 @@ export const activityTypeLabels: Record<string, string> = {
 };
 
 export const roleLabels: Record<string, string> = {
-  CANDIDATE: 'Candidat',
+  CANDIDATE: 'Étudiant / élève',
   COMPANY: 'Entreprise',
   ADMIN: 'Administrateur',
+  MODERATOR: 'Modérateur',
 };
 
 export const pathwayLevelLabels: Record<string, string> = {

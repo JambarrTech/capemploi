@@ -1,4 +1,5 @@
 import { Pill } from '@/components/ui';
+import type { ReactNode } from 'react';
 
 export interface PostCardData {
   kind: 'candidate' | 'company';
@@ -6,11 +7,12 @@ export interface PostCardData {
   title: string;
   meta: string;
   replies: string;
+  actions?: ReactNode;
 }
 
 const AUTHOR = {
   candidate: {
-    label: 'Candidat',
+    label: 'Étudiant / élève',
     avatar: { borderRadius: 999, background: 'var(--color-hover)', color: 'var(--color-ink)' },
   },
   company: {
@@ -23,7 +25,7 @@ const AUTHOR = {
   },
 } as const;
 
-export function PostCard({ kind, initials, title, meta, replies }: PostCardData) {
+export function PostCard({ kind, initials, title, meta, replies, actions }: PostCardData) {
   const author = AUTHOR[kind];
   return (
     <li
@@ -57,6 +59,7 @@ export function PostCard({ kind, initials, title, meta, replies }: PostCardData)
             {replies}
           </p>
         ) : null}
+        {actions ? <div style={{ marginTop: 10 }}>{actions}</div> : null}
       </div>
     </li>
   );

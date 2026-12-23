@@ -1,5 +1,5 @@
 /** Types partagés entre le serveur et les composants clients. */
-export type UserRole = 'CANDIDATE' | 'COMPANY' | 'ADMIN';
+export type UserRole = 'CANDIDATE' | 'COMPANY' | 'ADMIN' | 'MODERATOR';
 export type CompanyStatus = 'PENDING' | 'VERIFIED' | 'REJECTED';
 
 export interface SessionCompany {
@@ -21,7 +21,7 @@ export interface SessionUser {
 
 /** Destination naturelle après connexion ou en cas d'accès refusé. */
 export function homeForUser(user: Pick<SessionUser, 'role' | 'company'>): string {
-  if (user.role === 'ADMIN') return '/admin';
+  if (user.role === 'ADMIN' || user.role === 'MODERATOR') return '/admin';
   if (user.role === 'COMPANY') {
     return user.company?.status === 'VERIFIED' ? '/entreprise' : '/inscription/en-attente';
   }

@@ -66,7 +66,7 @@ export function ApplicationStatusSelect({
         ))}
       </select>
       {error ? (
-        <span style={{ color: 'var(--color-danger, #b42318)', fontSize: 13 }}>{error}</span>
+        <span style={{ color: 'var(--color-ink)', fontSize: 13 }}>{error}</span>
       ) : null}
     </label>
   );

@@ -1,0 +1,50 @@
+databases:
+  - name: cap-emploi-db
+    databaseName: capemploi
+    user: capemploi
+    plan: 0.1c-256mb
+
+services:
+  - type: web
+    name: cap-emploi
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    preDeployCommand: npx prisma migrate deploy
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.17.0"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cap-emploi-db
+          property: connectionString
+      - key: DATABASE_URL_UNPOOLED
+        fromDatabase:
+          name: cap-emploi-db
+          property: connectionString
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+      - key: CSRF_ALLOWED_ORIGINS
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: RATE_LIMIT_REQUIRED
+        value: "true"
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: CV_DIAGNOSTIC_MODEL
+        sync: false
+      - key: CV_DIAGNOSTIC_ENABLED
+        value: "false"

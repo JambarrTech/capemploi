@@ -3,6 +3,7 @@ import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
 import { Badge, Chip } from '@/components/ui';
 import { companyStatusLabels, companyStatusTones, formatDate } from '@/lib/format';
+import { AdminCompanyActions } from './components/AdminCompanyActions';
 
 function first(value: string | string[] | undefined): string {
   return (Array.isArray(value) ? value[0] : value)?.trim() ?? '';
@@ -82,12 +83,15 @@ export async function AdminCompaniesPage({
               <th scope="col" style={{ textAlign: 'right' }}>
                 Contact
               </th>
+              <th scope="col" style={{ textAlign: 'right' }}>
+                Décision
+              </th>
             </tr>
           </thead>
           <tbody>
             {companies.length === 0 ? (
               <tr>
-                <td colSpan={6} className="text-muted">
+                <td colSpan={7} className="text-muted">
                   Aucune entreprise.
                 </td>
               </tr>
@@ -117,6 +121,9 @@ export async function AdminCompaniesPage({
                     >
                       {c.owner.email}
                     </Link>
+                  </td>
+                  <td style={{ textAlign: 'right' }}>
+                    <AdminCompanyActions companyId={c.id} currentStatus={c.status} />
                   </td>
                 </tr>
               ))

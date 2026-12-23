@@ -3,7 +3,7 @@ import type { RecentSignup } from '@/data/admin-dashboard';
 
 const KIND = {
   company: { label: 'Entreprise', radius: 8, tone: 'soft', status: 'En attente' },
-  candidate: { label: 'Candidat', radius: 999, tone: 'solid', status: 'Actif' },
+  candidate: { label: 'Étudiant / élève', radius: 999, tone: 'solid', status: 'Actif' },
 } as const;
 
 /** Ligne du tableau « dernières inscriptions » (entreprise ou candidat). */

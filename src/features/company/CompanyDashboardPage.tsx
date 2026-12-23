@@ -40,11 +40,17 @@ export async function CompanyDashboardPage() {
       | 'dark';
   const statusLabel = (s: string) =>
     s === 'PUBLISHED' ? 'Publiée' : s === 'DRAFT' ? 'Brouillon' : 'Fermée';
+  const totalApplications = company.offers.reduce(
+    (total, offer) => total + offer._count.applications,
+    0,
+  );
+  const publishedOffers = company.offers.filter((offer) => offer.status === 'PUBLISHED').length;
 
   return (
     <>
-      <section style={{ background: 'var(--color-primary-soft)' }}>
+      <section className="dashboard-hero dashboard-hero--company">
         <PageContainer
+          className="dashboard-hero__inner"
           style={{
             paddingTop: 'clamp(32px, 6vw, 48px)',
             paddingBottom: 'clamp(32px, 6vw, 48px)',
@@ -55,8 +61,11 @@ export async function CompanyDashboardPage() {
             gap: 20,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <h1 style={{ fontSize: 'clamp(26px, 5vw, 40px)', fontWeight: 800 }}>{company.name}</h1>
+          <div className="dashboard-hero__copy" style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <div style={{ width: '100%' }}>
+              <p className="dashboard-kicker">Espace recruteur</p>
+              <h1 style={{ fontSize: 'clamp(26px, 5vw, 40px)', fontWeight: 800 }}>{company.name}</h1>
+            </div>
             {company.status === 'VERIFIED' ? (
               <span
                 className="verified-badge"
@@ -73,7 +82,7 @@ export async function CompanyDashboardPage() {
               </span>
             )}
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+          <div className="dashboard-hero__actions">
             <Button href={routes.company.publishOffer}>Publier une offre</Button>
             <Button href={routes.company.publishActivity} variant="outline">
               Publier une activitǸ
@@ -87,7 +96,30 @@ export async function CompanyDashboardPage() {
           </div>
         </PageContainer>
       </section>
+      <PageContainer className="dashboard-metrics dashboard-metrics--company" as="section" aria-label="Indicateurs de recrutement">
+        <article className="dashboard-metric dashboard-metric--accent">
+          <span>Offres publiées</span>
+          <strong>{publishedOffers}</strong>
+          <small>visibles actuellement</small>
+        </article>
+        <article className="dashboard-metric">
+          <span>Candidatures</span>
+          <strong>{totalApplications}</strong>
+          <small>reçues sur vos offres</small>
+        </article>
+        <article className="dashboard-metric">
+          <span>Événements</span>
+          <strong>{company.activities.length}</strong>
+          <small>programmés à venir</small>
+        </article>
+        <article className="dashboard-metric dashboard-metric--progress">
+          <span>Statut</span>
+          <strong>{company.status === 'VERIFIED' ? 'OK' : '…'}</strong>
+          <small>{company.status === 'VERIFIED' ? 'entreprise vérifiée' : 'validation en attente'}</small>
+        </article>
+      </PageContainer>
       <PageContainer
+        className="dashboard-layout"
         as="section"
         style={{
           marginTop: 'clamp(32px, 5vw, 48px)',
@@ -97,7 +129,7 @@ export async function CompanyDashboardPage() {
           alignItems: 'flex-start',
         }}
       >
-        <div style={{ flex: '2 1 560px', minWidth: 0 }}>
+        <div className="dashboard-primary" style={{ flex: '2 1 560px', minWidth: 0 }}>
           <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 0 }}>
             Mes offres
           </h2>
@@ -125,6 +157,7 @@ export async function CompanyDashboardPage() {
                   meta={`${offerTypeLabels[offer.type] ?? offer.type} · ${offer.city}`}
                   statusLabel={statusLabel(offer.status)}
                   tone={statusTone(offer.status)}
+                  status={offer.status}
                   applicantsLabel={`${offer._count.applications} candidature${offer._count.applications > 1 ? 's' : ''}`}
                 />
               ))}
@@ -211,7 +244,7 @@ export async function CompanyDashboardPage() {
           </div>
         </div>
 
-        <aside style={{ flex: '1 1 280px', minWidth: 0 }}>
+        <aside className="dashboard-side dashboard-activities-panel" style={{ flex: '1 1 280px', minWidth: 0 }}>
           <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 0 }}>
             Mes activités
           </h2>
@@ -235,6 +268,9 @@ export async function CompanyDashboardPage() {
                   <p className="text-muted" style={{ fontSize: 14 }}>
                     {formatDate(activity.date)} · {activity.location}
                   </p>
+                  <Button href={routes.company.manageActivity(activity.id)} variant="outline" size="sm" style={{ marginTop: 8, alignSelf: 'flex-start' }}>
+                    Gérer
+                  </Button>
                 </li>
               ))}
             </ul>

@@ -19,7 +19,7 @@ export async function LoginPage() {
         <div style={{ width: '100%', maxWidth: 440 }}>
           <h1 style={{ fontSize: 'clamp(28px, 5vw, 40px)', fontWeight: 800 }}>Se connecter</h1>
           <p className="text-muted" style={{ marginTop: 8 }}>
-            Selon votre profil, vous arrivez dans votre espace candidat ou entreprise. Les
+            Selon votre profil, vous arrivez dans votre espace étudiant / élève ou entreprise. Les
             administrateurs ont leur propre application.
           </p>
           <div
@@ -46,27 +46,6 @@ export async function LoginPage() {
               Créer un compte
             </Link>
           </p>
-
-          {process.env.NODE_ENV === 'development' && (
-            <div
-              style={{
-                marginTop: 24,
-                padding: 16,
-                border: '1px dashed var(--color-border)',
-                borderRadius: 10,
-                fontSize: 13,
-                lineHeight: 1.7,
-              }}
-            >
-              <strong>Comptes de démonstration</strong>
-              <br />
-              Candidat : aminata@jobsinc.sn / Candidat123!
-              <br />
-              Entreprise : contact@terangadigital.sn / Entreprise123!
-              <br />
-              Admin : admin@jobsinc.sn / Admin123!
-            </div>
-          )}
         </div>
       </PageContainer>
     </>

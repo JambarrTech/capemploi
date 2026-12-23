@@ -11,6 +11,7 @@ import {
 } from '@/lib/format';
 import { CreatePathwayForm } from './components/CreatePathwayForm';
 import { ReviewSubmissionForm } from './components/ReviewSubmissionForm';
+import { CompanyPathwayActions } from './components/CompanyPathwayActions';
 
 export async function CompanyPathwaysPage() {
   const user = await requireUser(['COMPANY']);
@@ -91,7 +92,7 @@ export async function CompanyPathwaysPage() {
                 <th scope="col">Inscrits</th>
                 <th scope="col">Statut</th>
                 <th scope="col">Créé le</th>
-                <th scope="col">Lien</th>
+                <th scope="col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -107,15 +108,19 @@ export async function CompanyPathwaysPage() {
                     </Badge>
                   </td>
                   <td>{formatDate(pathway.createdAt)}</td>
-                  <td>
+                  <td style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     <Button
-                      href={routes.formationDetail(pathway.id)}
+                      href={routes.company.managePathway(pathway.id)}
                       variant="outline"
                       size="sm"
                       style={{ padding: '8px 12px' }}
                     >
+                      Modifier
+                    </Button>
+                    <Button href={routes.formationDetail(pathway.id)} variant="outline" size="sm" style={{ padding: '8px 12px' }}>
                       Voir
                     </Button>
+                    <CompanyPathwayActions id={pathway.id} />
                   </td>
                 </tr>
               ))}

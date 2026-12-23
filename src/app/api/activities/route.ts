@@ -19,6 +19,12 @@ export async function POST(request: Request) {
         location: data.location,
         capacity: data.capacity ?? null,
         description: data.description,
+        organizer: data.organizer,
+        deadline: data.deadline ? new Date(`${data.deadline}T23:59:59.000Z`) : null,
+        eligibility: data.eligibility,
+        prize: data.prize,
+        registrationUrl: data.registrationUrl,
+        resultsUrl: data.resultsUrl,
         status: 'PUBLISHED',
       },
     });

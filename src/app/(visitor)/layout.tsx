@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react';
 import { VisitorShell } from '@/components/layout';
-import { getSession } from '@/lib/auth/session';
 
-export default async function Layout({ children }: { children: ReactNode }) {
-  const user = await getSession();
-  return <VisitorShell user={user}>{children}</VisitorShell>;
+export default function Layout({ children }: { children: ReactNode }) {
+  return <VisitorShell>{children}</VisitorShell>;
 }

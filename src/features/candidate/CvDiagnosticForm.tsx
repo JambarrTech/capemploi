@@ -56,15 +56,15 @@ function deltaStyle(delta: number): CSSProperties {
     fontSize: 13,
     fontWeight: 700,
     whiteSpace: 'nowrap',
-    background: positive ? '#dcfce7' : negative ? '#fdecec' : 'var(--color-hover)',
-    color: positive ? '#166534' : negative ? '#8a1c1c' : 'var(--color-muted)',
+    background: positive ? 'var(--color-primary-soft)' : negative ? 'var(--color-surface)' : 'var(--color-hover)',
+    color: positive ? 'var(--color-ink-soft)' : negative ? 'var(--color-ink)' : 'var(--color-muted)',
   };
 }
 
 function scoreColor(score: number): string {
-  if (score >= 75) return '#166534';
+  if (score >= 75) return 'var(--color-ink-soft)';
   if (score >= 50) return 'var(--color-primary)';
-  return '#8a1c1c';
+  return 'var(--color-ink)';
 }
 
 function ListCard({
@@ -219,8 +219,8 @@ function DiagnosticResult({
           gap: 16,
         }}
       >
-        <ListCard title="Points forts" items={result.strengths} accent="#166534" />
-        <ListCard title="Points à améliorer" items={result.improvements} accent="#8a1c1c" />
+        <ListCard title="Points forts" items={result.strengths} accent="var(--color-ink-soft)" />
+        <ListCard title="Points à améliorer" items={result.improvements} accent="var(--color-ink)" />
         <ListCard title="Conseils précis" items={result.advice} accent="var(--color-primary-ink)" />
       </div>
 

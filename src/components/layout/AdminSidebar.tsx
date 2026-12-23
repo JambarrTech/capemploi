@@ -7,16 +7,20 @@ import { useEffect, useRef, useState } from 'react';
 import { Badge } from '@/components/ui';
 import { adminNav, isActivePath, type AdminCounts } from '@/lib/navigation';
 import { routes } from '@/lib/routes';
+import type { UserRole } from '@/lib/auth/types';
 
 /** Menu latéral de l'administration ; l'entrée active suit l'URL. */
-export function AdminSidebar({ counts = {} }: { counts?: AdminCounts }) {
+export function AdminSidebar({ counts = {}, role }: { counts?: AdminCounts; role: UserRole }) {
   const pathname = usePathname();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const navRef = useRef<HTMLDivElement | null>(null);
   const [indicator, setIndicator] = useState({ top: 0, height: 0, ready: false });
 
-  const activeIndex = adminNav.findIndex((item) => isActivePath(pathname, item.href, item.exact));
+  const visibleNav = role === 'MODERATOR'
+    ? adminNav.filter((item) => item.href === routes.admin.dashboard || item.href === routes.admin.community)
+    : adminNav;
+  const activeIndex = visibleNav.findIndex((item) => isActivePath(pathname, item.href, item.exact));
 
   useEffect(() => {
     const nav = navRef.current;
@@ -47,13 +51,13 @@ export function AdminSidebar({ counts = {} }: { counts?: AdminCounts }) {
       <Link
         href={routes.admin.dashboard}
         className="admin-brand"
-        aria-label="JobsInc administration"
+        aria-label="Administration CAP EMPLOI"
       >
         <Image
-          src="/logo.png"
-          alt="JobsInc"
-          width={132}
-          height={46}
+          src="/cap-emploi-logo.png"
+          alt="CAP EMPLOI"
+          width={196}
+          height={124}
           className="admin-brand__logo"
           priority
         />
@@ -69,7 +73,7 @@ export function AdminSidebar({ counts = {} }: { counts?: AdminCounts }) {
             opacity: indicator.ready ? 1 : 0,
           }}
         />
-        {adminNav.map((item, index) => {
+        {visibleNav.map((item, index) => {
           const current = isActivePath(pathname, item.href, item.exact);
           const count = item.countKey ? counts[item.countKey] : undefined;
           return (

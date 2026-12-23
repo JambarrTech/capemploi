@@ -31,7 +31,7 @@ p {
 .page-frame {
   font-family: var(--font-body);
   color: var(--color-ink);
-  background: var(--color-white);
+  background: var(--color-page);
   font-size: 16px;
   line-height: 1.5;
   min-width: 0;

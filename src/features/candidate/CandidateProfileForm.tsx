@@ -15,6 +15,14 @@ export interface ProfileInitial {
   bio: string;
   skills: string;
   cvUrl: string;
+  schoolName: string;
+  studyLevel: string;
+  studyField: string;
+  graduationYear: string;
+  degreeName: string;
+  availability: string;
+  interests: string;
+  aiConsent: boolean;
 }
 
 export function CandidateProfileForm({ initial }: { initial: ProfileInitial }) {
@@ -45,6 +53,14 @@ export function CandidateProfileForm({ initial }: { initial: ProfileInitial }) {
           bio: form.bio || null,
           skills: form.skills,
           cvUrl: form.cvUrl || null,
+          schoolName: form.schoolName || null,
+          studyLevel: form.studyLevel || null,
+          studyField: form.studyField || null,
+          graduationYear: form.graduationYear || null,
+          degreeName: form.degreeName || null,
+          availability: form.availability || null,
+          interests: form.interests,
+          aiConsent: form.aiConsent,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
@@ -112,6 +128,72 @@ export function CandidateProfileForm({ initial }: { initial: ProfileInitial }) {
               onChange={(e) => set('city', e.target.value)}
             />
           </Field>
+          <Field label="Établissement (facultatif)">
+            <input
+              className="input"
+              type="text"
+              value={form.schoolName}
+              onChange={(e) => set('schoolName', e.target.value)}
+              placeholder="Ex. Université Cheikh Anta Diop"
+            />
+          </Field>
+          <Field label="Niveau d'études (facultatif)">
+            <input
+              className="input"
+              type="text"
+              value={form.studyLevel}
+              onChange={(e) => set('studyLevel', e.target.value)}
+              placeholder="Ex. Licence 2, Terminale, BTS 1"
+            />
+          </Field>
+          <Field label="Filière / domaine (facultatif)">
+            <input
+              className="input"
+              type="text"
+              value={form.studyField}
+              onChange={(e) => set('studyField', e.target.value)}
+              placeholder="Ex. Informatique, Gestion, Électronique"
+            />
+          </Field>
+          <Field label="Année de fin d'études prévue (facultatif)">
+            <input
+              className="input"
+              type="number"
+              min="2000"
+              max="2100"
+              inputMode="numeric"
+              value={form.graduationYear}
+              onChange={(e) => set('graduationYear', e.target.value)}
+              placeholder="Ex. 2027"
+            />
+          </Field>
+          <Field label="Diplôme préparé (facultatif)">
+            <input
+              className="input"
+              type="text"
+              value={form.degreeName}
+              onChange={(e) => set('degreeName', e.target.value)}
+              placeholder="Ex. Licence en informatique"
+            />
+          </Field>
+          <Field label="Disponibilités (facultatif)">
+            <input
+              className="input"
+              type="text"
+              value={form.availability}
+              onChange={(e) => set('availability', e.target.value)}
+              placeholder="Ex. Après les cours, week-end, juillet-août"
+            />
+          </Field>
+          <Field label="Centres d'intérêt (facultatif, séparés par des virgules)">
+            <input
+              className="input"
+              type="text"
+              value={form.interests}
+              onChange={(e) => set('interests', e.target.value)}
+              placeholder="Ex. Design, entrepreneuriat, environnement"
+            />
+          </Field>
           <Field label="Titre / Formation">
             <input
               className="input"
@@ -147,6 +229,17 @@ export function CandidateProfileForm({ initial }: { initial: ProfileInitial }) {
               placeholder="https://..."
             />
           </Field>
+          <label className="profile-consent">
+            <input
+              type="checkbox"
+              checked={form.aiConsent}
+              onChange={(e) => set('aiConsent', e.target.checked)}
+            />
+            <span>
+              J'accepte que mes informations de profil utiles à l'orientation soient utilisées pour
+              personnaliser mes conseils IA. Je peux retirer cet accord à tout moment.
+            </span>
+          </label>
 
           {error && <FormFeedback tone="error">{error}</FormFeedback>}
           {ok && <FormFeedback tone="success">Profil enregistré.</FormFeedback>}

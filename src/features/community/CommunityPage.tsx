@@ -4,6 +4,7 @@ import { getSession } from '@/lib/auth/session';
 import { Button, Chip, PageContainer } from '@/components/ui';
 import { HackathonCard } from '@/features/community/components/HackathonCard';
 import { PostCard } from '@/features/community/components/PostCard';
+import { PostOwnerActions } from '@/features/community/components/PostOwnerActions';
 import { initialsFor, postCategoryLabels, relativeTime, formatDateLong } from '@/lib/format';
 
 const CATEGORIES = ['FORUM', 'PROJECT', 'QUESTION', 'HACKATHON'] as const;
@@ -128,6 +129,7 @@ export async function CommunityPage({
                   title={post.title}
                   meta={`${post.author.name} Â· ${postCategoryLabels[post.category] ?? post.category} Â· ${relativeTime(post.createdAt)}`}
                   replies=""
+                  actions={session?.id === post.authorId ? <PostOwnerActions id={post.id} /> : undefined}
                 />
               ))}
             </ul>

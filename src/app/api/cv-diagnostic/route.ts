@@ -41,6 +41,24 @@ async function readInput(request: Request): Promise<{ targetJob: string; cvText:
 export async function POST(request: Request) {
   return runApi(request, async () => {
     const user = await requireApiSession(['CANDIDATE']);
+
+    // Le traitement de CV est volontairement opt-in : une clé fournisseur
+    // présente ne suffit pas à l'activer par erreur après un déploiement.
+    if (process.env.CV_DIAGNOSTIC_ENABLED !== 'true') {
+      throw new ApiError(503, "Le diagnostic IA est temporairement désactivé.");
+    }
+
+    const candidate = await db().user.findUnique({
+      where: { id: user.id },
+      select: { aiConsentAt: true, aiConsentVersion: true },
+    });
+    if (!candidate?.aiConsentAt || !candidate.aiConsentVersion) {
+      throw new ApiError(
+        403,
+        "Votre consentement explicite est requis avant l'analyse IA du CV. Vous pouvez l'activer ou le retirer depuis votre profil.",
+      );
+    }
+
     await rateLimit(
       `cv-diagnostic:${user.id}`,
       5,

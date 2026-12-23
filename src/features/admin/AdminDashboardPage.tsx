@@ -3,221 +3,137 @@ import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
 import { Badge, CountUp } from '@/components/ui';
 import { companyStatusLabels, companyStatusTones, formatDate, roleLabels } from '@/lib/format';
+import { getSession } from '@/lib/auth/session';
 
 export async function AdminDashboardPage() {
-  const [
-    candidates,
-    companies,
-    offers,
-    applications,
-    pendingCompanies,
-    draftOffers,
-    reportedPosts,
-    recentUsers,
-  ] = await Promise.all([
-    db().user.count({ where: { role: 'CANDIDATE' } }),
-    db().company.count(),
-    db().offer.count({ where: { status: 'PUBLISHED' } }),
-    db().application.count(),
-    db().company.count({ where: { status: 'PENDING' } }),
-    db().offer.count({ where: { status: 'DRAFT' } }),
+  const session = await getSession();
+  const isAdmin = session?.role === 'ADMIN';
+
+  const [candidates, companies, offers, applications, pendingCompanies, draftOffers, reportedPosts, recentUsers] = await Promise.all([
+    isAdmin ? db().user.count({ where: { role: 'CANDIDATE' } }) : Promise.resolve(0),
+    isAdmin ? db().company.count() : Promise.resolve(0),
+    isAdmin ? db().offer.count({ where: { status: 'PUBLISHED' } }) : Promise.resolve(0),
+    isAdmin ? db().application.count() : Promise.resolve(0),
+    isAdmin ? db().company.count({ where: { status: 'PENDING' } }) : Promise.resolve(0),
+    isAdmin ? db().offer.count({ where: { status: 'DRAFT' } }) : Promise.resolve(0),
     db().post.count({ where: { status: 'PUBLISHED', reports: { gt: 0 } } }),
-    db().user.findMany({
-      orderBy: { createdAt: 'desc' },
-      take: 8,
-      select: {
-        id: true,
-        name: true,
-        role: true,
-        createdAt: true,
-        status: true,
-        company: { select: { status: true } },
-      },
-    }),
+    isAdmin
+      ? db().user.findMany({
+          orderBy: { createdAt: 'desc' },
+          take: 8,
+          select: {
+            id: true,
+            name: true,
+            role: true,
+            createdAt: true,
+            status: true,
+            company: { select: { status: true } },
+          },
+        })
+      : Promise.resolve([]),
   ]);
 
-  const stats = [
-    { label: 'Candidats', value: String(candidates), note: 'Comptes candidats' },
-    { label: 'Entreprises', value: String(companies), note: 'Comptes entreprises' },
-    { label: 'Offres publiées', value: String(offers), note: 'Visibles sur la plateforme' },
-    { label: 'Candidatures', value: String(applications), note: 'Total des candidatures' },
-  ];
+  const stats = isAdmin
+    ? [
+        { label: 'Candidats', value: candidates, note: 'Comptes étudiants et élèves' },
+        { label: 'Entreprises', value: companies, note: 'Comptes recruteurs' },
+        { label: 'Offres publiées', value: offers, note: 'Visibles sur la plateforme' },
+        { label: 'Candidatures', value: applications, note: 'Total des demandes' },
+      ]
+    : [{ label: 'Publications signalées', value: reportedPosts, note: 'À examiner dans la communauté' }];
 
-  const pendingTasks = [
-    { label: 'Entreprises à vérifier', count: pendingCompanies, href: routes.admin.companies },
-    { label: 'Offres en brouillon', count: draftOffers, href: routes.admin.listings },
-    { label: 'Publications signalées', count: reportedPosts, href: routes.admin.community },
-  ];
+  const pendingTasks = isAdmin
+    ? [
+        { label: 'Entreprises à vérifier', count: pendingCompanies, href: routes.admin.companies },
+        { label: 'Offres en brouillon', count: draftOffers, href: routes.admin.listings },
+        { label: 'Publications signalées', count: reportedPosts, href: routes.admin.community },
+      ]
+    : [{ label: 'Publications signalées', count: reportedPosts, href: routes.admin.community }];
+
+  const chartValues = stats.map((item) => item.value);
+  const maxChartValue = Math.max(...chartValues, 1);
 
   return (
-    <>
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'flex-end',
-          justifyContent: 'space-between',
-          gap: 16,
-        }}
-      >
+    <div className="admin-dashboard">
+      <header className="admin-dashboard__header">
         <div>
-          <h1 style={{ fontSize: 32, fontWeight: 800 }}>Tableau de bord</h1>
-          <p className="text-muted" style={{ marginTop: 4 }}>
-            Vue d&apos;ensemble de la plateforme.
-          </p>
+          <p className="dashboard-kicker dashboard-kicker--dark">Pilotage CAP EMPLOI</p>
+          <h1>Tableau de bord</h1>
+          <p>{isAdmin ? 'Vue d’ensemble, modération et priorités de la plateforme.' : 'Espace de modération des publications signalées.'}</p>
         </div>
-      </div>
+        <Link className="admin-dashboard__action" href={isAdmin ? routes.admin.companies : routes.admin.community}>
+          {isAdmin ? 'Examiner les entreprises' : 'Modérer la communauté'}
+        </Link>
+      </header>
 
-      <div
-        style={{
-          marginTop: 24,
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))',
-          gap: 20,
-        }}
-      >
+      <section className="admin-dashboard__metrics" aria-label="Indicateurs de la plateforme">
         {stats.map((item) => (
-          <div key={item.label} className="card">
-            <p className="text-muted" style={{ fontSize: 14 }}>
-              {item.label}
-            </p>
-            <p style={{ marginTop: 8, fontSize: 36, fontWeight: 800, lineHeight: 1 }}>
-              <CountUp value={Number(item.value)} />
-            </p>
-            <p className="text-muted" style={{ marginTop: 8, fontSize: 14 }}>
-              {item.note}
-            </p>
-          </div>
+          <article key={item.label} className="admin-dashboard__metric">
+            <p>{item.label}</p>
+            <strong><CountUp value={item.value} /></strong>
+            <small>{item.note}</small>
+          </article>
         ))}
-      </div>
+      </section>
 
-      <div
-        style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'stretch' }}
-      >
-        <div className="card" style={{ flex: '1 1 320px' }}>
-          <h3 style={{ fontSize: 20, fontWeight: 700 }}>Activité récente</h3>
-          <div
-            style={{ marginTop: 16, display: 'flex', alignItems: 'flex-end', gap: 12, height: 100 }}
-          >
-            {[candidates, companies, offers, applications].map((v, i) => {
-              const max = Math.max(candidates, companies, offers, applications, 1);
-              return (
-                <div key={i} style={{ flex: 1, display: 'grid', gap: 6, justifyItems: 'center' }}>
-                  <span className="text-muted" style={{ fontSize: 12 }}>
-                    {v}
-                  </span>
-                  <div
-                    className="bar-grow"
-                    style={{
-                      width: '100%',
-                      height: `${Math.max(8, (v / max) * 64)}px`,
-                      background: 'var(--color-primary-soft)',
-                      borderTop: '3px solid var(--color-primary)',
-                      borderRadius: '6px 6px 0 0',
-                      animationDelay: `${i * 50}ms`,
-                    }}
-                  />
-                </div>
-              );
-            })}
+      {isAdmin ? (
+        <section className="admin-dashboard__queue" style={{ marginTop: 24 }}>
+          <div className="admin-dashboard__panel-heading"><div><p className="dashboard-kicker dashboard-kicker--dark">Administration</p><h2>Gestion des accès</h2></div></div>
+          <div className="admin-dashboard__tasks">
+            <Link href={routes.admin.moderators} className="admin-dashboard__task"><span>Créer ou suspendre un modérateur</span><strong>→</strong></Link>
+            <Link href={routes.admin.users} className="admin-dashboard__task"><span>Suspendre ou réactiver un compte</span><strong>→</strong></Link>
           </div>
-          <p className="text-muted" style={{ marginTop: 8, fontSize: 13 }}>
-            Candidats · Entreprises · Offres · Candidatures
-          </p>
-        </div>
-        <div className="card" style={{ flex: '1 1 320px' }}>
-          <h3 style={{ fontSize: 20, fontWeight: 700 }}>À traiter</h3>
-          <div style={{ marginTop: 8 }}>
-            {pendingTasks.map((task) => (
-              <Link
-                key={task.label}
-                href={task.href}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  gap: 12,
-                  padding: '12px 0',
-                  borderBottom: '1px solid var(--color-border)',
-                  textDecoration: 'none',
-                }}
-              >
-                <span style={{ fontWeight: 500 }}>{task.label}</span>
-                <span style={{ fontWeight: 700 }}>{task.count}</span>
-              </Link>
+        </section>
+      ) : null}
+
+      <section className="admin-dashboard__overview">
+        <article className="admin-dashboard__chart">
+          <div className="admin-dashboard__panel-heading">
+            <div><p className="dashboard-kicker dashboard-kicker--dark">Repères</p><h2>{isAdmin ? 'Activité récente' : 'File de modération'}</h2></div>
+            <span>{isAdmin ? 'Comptes et interactions' : 'Signalements ouverts'}</span>
+          </div>
+          <div className="admin-dashboard__bars">
+            {chartValues.map((value, index) => (
+              <div key={stats[index]!.label} className="admin-dashboard__bar">
+                <span>{value}</span>
+                <div style={{ height: `${Math.max(8, (value / maxChartValue) * 88)}px` }} />
+                <small>{stats[index]!.label}</small>
+              </div>
             ))}
           </div>
-        </div>
-      </div>
+        </article>
 
-      <div
-        style={{
-          marginTop: 32,
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 12,
-        }}
-      >
-        <h2 style={{ fontSize: 22, fontWeight: 700 }}>Dernières inscriptions</h2>
-        <Link
-          href={routes.admin.users}
-          style={{
-            fontWeight: 600,
-            color: 'var(--color-primary-dark)',
-            textDecoration: 'underline',
-          }}
-        >
-          Voir tous les utilisateurs
-        </Link>
-      </div>
-      <div style={{ overflowX: 'auto', marginTop: 16 }}>
-        <table className="data-table" style={{ minWidth: 760 }}>
-          <thead>
-            <tr>
-              <th style={{ width: '40%' }} scope="col">
-                Nom
-              </th>
-              <th style={{ width: '20%' }} scope="col">
-                Profil
-              </th>
-              <th style={{ width: '20%' }} scope="col">
-                Inscrit le
-              </th>
-              <th style={{ width: '20%' }} scope="col">
-                Statut
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {recentUsers.map((u) => {
-              const status = u.role === 'COMPANY' ? (u.company?.status ?? 'PENDING') : u.status;
-              const tone =
-                u.role === 'COMPANY'
-                  ? (companyStatusTones[status] ?? 'neutral')
-                  : status === 'ACTIVE'
-                    ? 'solid'
-                    : 'dark';
-              const label =
-                u.role === 'COMPANY'
-                  ? (companyStatusLabels[status] ?? status)
-                  : status === 'ACTIVE'
-                    ? 'Actif'
-                    : 'Suspendu';
-              return (
-                <tr key={u.id}>
-                  <td style={{ fontWeight: 600 }}>{u.name}</td>
-                  <td>{roleLabels[u.role] ?? u.role}</td>
-                  <td>{formatDate(u.createdAt)}</td>
-                  <td>
-                    <Badge tone={tone}>{label}</Badge>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </>
+        <article className="admin-dashboard__queue">
+          <div className="admin-dashboard__panel-heading"><div><p className="dashboard-kicker dashboard-kicker--dark">Modération</p><h2>À traiter</h2></div></div>
+          <div className="admin-dashboard__tasks">
+            {pendingTasks.map((task) => (
+              <Link key={task.label} href={task.href} className="admin-dashboard__task"><span>{task.label}</span><strong>{task.count}</strong></Link>
+            ))}
+          </div>
+        </article>
+      </section>
+
+      {isAdmin ? (
+        <section className="admin-dashboard__registrations">
+          <div className="admin-dashboard__section-heading">
+            <div><p className="dashboard-kicker dashboard-kicker--dark">Communauté</p><h2>Dernières inscriptions</h2></div>
+            <Link href={routes.admin.users}>Voir tous les utilisateurs</Link>
+          </div>
+          <div className="admin-dashboard__table">
+            <table className="data-table" style={{ minWidth: 760 }}>
+              <thead><tr><th scope="col">Nom</th><th scope="col">Profil</th><th scope="col">Inscrit le</th><th scope="col">Statut</th></tr></thead>
+              <tbody>
+                {recentUsers.map((user) => {
+                  const status = user.role === 'COMPANY' ? (user.company?.status ?? 'PENDING') : user.status;
+                  const tone = user.role === 'COMPANY' ? (companyStatusTones[status] ?? 'neutral') : status === 'ACTIVE' ? 'solid' : 'dark';
+                  const label = user.role === 'COMPANY' ? (companyStatusLabels[status] ?? status) : status === 'ACTIVE' ? 'Actif' : 'Suspendu';
+                  return <tr key={user.id}><td style={{ fontWeight: 700 }}>{user.name}</td><td>{roleLabels[user.role] ?? user.role}</td><td>{formatDate(user.createdAt)}</td><td><Badge tone={tone}>{label}</Badge></td></tr>;
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
+    </div>
   );
 }

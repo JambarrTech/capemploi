@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Button, Field, FormFeedback } from '@/components/ui';
 
 type StepDraft = {
+  id?: string;
   type: string;
   title: string;
   content: string;
@@ -16,6 +17,15 @@ type ActivityOption = {
   title: string;
 };
 
+export type PathwayFormInitial = {
+  id: string;
+  title: string;
+  description: string;
+  level: string;
+  status: string;
+  steps: StepDraft[];
+};
+
 const emptyStep = (): StepDraft => ({ type: 'LESSON', title: '', content: '', activityId: '' });
 
 const stepTypes = [
@@ -25,11 +35,11 @@ const stepTypes = [
   { value: 'INTERVIEW_SIM', label: 'Simulation d’entretien' },
 ];
 
-export function CreatePathwayForm({ activities }: { activities: ActivityOption[] }) {
+export function CreatePathwayForm({ activities, initial }: { activities: ActivityOption[]; initial?: PathwayFormInitial }) {
   const router = useRouter();
-  const [form, setForm] = useState({ title: '', description: '', level: 'BEGINNER' });
-  const [steps, setSteps] = useState<StepDraft[]>([emptyStep()]);
-  const [publish, setPublish] = useState(false);
+  const [form, setForm] = useState({ title: initial?.title ?? '', description: initial?.description ?? '', level: initial?.level ?? 'BEGINNER' });
+  const [steps, setSteps] = useState<StepDraft[]>(initial?.steps.length ? initial.steps : [emptyStep()]);
+  const [publish, setPublish] = useState(initial?.status === 'PUBLISHED');
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState<{ tone: 'error' | 'success'; message: string } | null>(null);
 
@@ -49,8 +59,8 @@ export function CreatePathwayForm({ activities }: { activities: ActivityOption[]
     setFeedback(null);
 
     try {
-      const res = await fetch('/api/pathways', {
-        method: 'POST',
+      const res = await fetch(initial ? `/api/pathways/${initial.id}` : '/api/pathways', {
+        method: initial ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           title: form.title,
@@ -75,9 +85,11 @@ export function CreatePathwayForm({ activities }: { activities: ActivityOption[]
         tone: 'success',
         message: publish ? 'Parcours publié avec succès.' : 'Brouillon enregistré avec succès.',
       });
-      setForm({ title: '', description: '', level: 'BEGINNER' });
-      setSteps([emptyStep()]);
-      setPublish(false);
+      if (!initial) {
+        setForm({ title: '', description: '', level: 'BEGINNER' });
+        setSteps([emptyStep()]);
+        setPublish(false);
+      }
       router.refresh();
     } catch {
       setFeedback({ tone: 'error', message: 'Erreur réseau.' });

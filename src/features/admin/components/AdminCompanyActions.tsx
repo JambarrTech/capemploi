@@ -79,7 +79,7 @@ export function AdminCompanyActions({
         ) : null}
       </div>
       {error ? (
-        <p style={{ color: 'var(--color-danger, #b42318)', fontSize: 14 }}>{error}</p>
+        <p style={{ color: 'var(--color-ink)', fontSize: 14 }}>{error}</p>
       ) : null}
       {toast ? (
         <ToastViewport>

@@ -146,7 +146,7 @@ export function EnterprisesPage() {
                     <path
                       d="M4.5 8.3l2.3 2.3L11.5 6"
                       fill="none"
-                      stroke="#2A2522"
+                      stroke="#001D25"
                       strokeWidth="1.6"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -160,15 +160,15 @@ export function EnterprisesPage() {
         </PageContainer>
       </section>
 
-      {/* 3. Pourquoi JobsInc */}
+      {/* 3. Pourquoi CAP EMPLOI */}
       <PageContainer
         as="section"
-        aria-labelledby="pourquoi-jobsinc"
+        aria-labelledby="pourquoi-cap-emploi"
         style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
       >
         <div style={{ maxWidth: 700 }}>
-          <h2 id="pourquoi-jobsinc" style={{ fontSize: 32, fontWeight: 700 }}>
-            Pourquoi recruter avec JobsInc
+          <h2 id="pourquoi-cap-emploi" style={{ fontSize: 32, fontWeight: 700 }}>
+            Pourquoi recruter avec CAP EMPLOI
           </h2>
           <p className="text-muted" style={{ marginTop: 10, lineHeight: 1.75 }}>
             Un espace pensÃ© pour les recruteurs : fiable pour les candidats, simple pour vos
@@ -449,7 +449,7 @@ export function EnterprisesPage() {
       >
         <div style={{ maxWidth: 720 }}>
           <h2 id="temoignages" style={{ fontSize: 32, fontWeight: 700 }}>
-            Ils recrutent avec JobsInc
+            Ils recrutent avec CAP EMPLOI
           </h2>
           <p className="text-muted" style={{ marginTop: 10, lineHeight: 1.75 }}>
             TÃ©moignages dâ€™illustration (exemples) â€” retours reprÃ©sentatifs des recruteurs que nous

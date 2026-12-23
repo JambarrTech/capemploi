@@ -61,7 +61,7 @@ export function AdminShell({
   return (
     <PageFrame>
       <div className="admin-shell">
-        <AdminSidebar counts={counts} />
+        <AdminSidebar counts={counts} role={user.role} />
         <div className="admin-main">
           <AdminTopbar user={user} />
           <PageTransition>

@@ -46,7 +46,7 @@ export function ApplyForm({ offerId }: { offerId: string }) {
   if (success) {
     return (
       <FormFeedback tone="success">
-        Votre candidature a bien été envoyée. Suivez son statut depuis votre espace candidat.
+        Votre candidature a bien été envoyée. Suivez son statut depuis votre espace étudiant / élève.
       </FormFeedback>
     );
   }

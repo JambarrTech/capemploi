@@ -18,7 +18,7 @@ export function PricingCard({
       style={{
         maxWidth: 560,
         borderColor: highlighted ? 'var(--color-primary)' : undefined,
-        boxShadow: highlighted ? '0 8px 24px rgba(42, 37, 34, 0.08)' : undefined,
+        boxShadow: highlighted ? '0 8px 24px color-mix(in srgb, var(--color-ink) 12%, transparent)' : undefined,
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>

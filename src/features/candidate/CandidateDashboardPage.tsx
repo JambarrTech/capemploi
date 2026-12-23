@@ -15,7 +15,7 @@ export async function CandidateDashboardPage() {
   const user = await getSession();
   if (!user) return null;
 
-  const [applications, registrations, enrollments, profile] = await Promise.all([
+  const [applications, registrations, enrollments, profile, unreadNotifications] = await Promise.all([
     db().application.findMany({
       where: { candidateId: user.id },
       include: {
@@ -51,25 +51,44 @@ export async function CandidateDashboardPage() {
     }),
     db().user.findUnique({
       where: { id: user.id },
-      select: { name: true, city: true, headline: true, bio: true, skills: true, cvUrl: true },
+      select: {
+        name: true,
+        city: true,
+        headline: true,
+        bio: true,
+        skills: true,
+        cvUrl: true,
+        studyField: true,
+        studyLevel: true,
+        degreeName: true,
+        availability: true,
+      },
     }),
+    db().notification.count({ where: { userId: user.id, readAt: null } }),
   ]);
 
   const firstName = (profile?.name ?? user.name).split(/\s+/)[0] ?? user.name;
   const hasCv = Boolean(profile?.cvUrl);
   const hasSkills = (profile?.skills?.length ?? 0) > 0;
   const hasProfileBasics = Boolean(profile?.headline && profile?.city);
+  const hasOrientationProfile = Boolean(profile?.studyField && profile?.studyLevel && profile?.degreeName);
 
   const checklist = [
     { label: 'CV ajouté', done: hasCv },
     { label: 'Compétences renseignées', done: hasSkills },
     { label: 'Profil complété (titre, ville)', done: hasProfileBasics },
+    { label: 'Filière et diplôme renseignés', done: hasOrientationProfile },
+    { label: 'Disponibilités renseignées', done: Boolean(profile?.availability) },
   ];
+  const profileCompletion = Math.round(
+    (checklist.filter((item) => item.done).length / checklist.length) * 100,
+  );
 
   return (
     <>
-      <section style={{ background: 'var(--color-primary-soft)' }}>
+      <section className="dashboard-hero">
         <PageContainer
+          className="dashboard-hero__inner"
           style={{
             paddingTop: 'clamp(32px, 6vw, 48px)',
             paddingBottom: 'clamp(32px, 6vw, 48px)',
@@ -80,16 +99,50 @@ export async function CandidateDashboardPage() {
             gap: 20,
           }}
         >
-          <div>
+          <div className="dashboard-hero__copy">
+            <p className="dashboard-kicker">Espace étudiant · élève</p>
             <h1 style={{ fontSize: 'clamp(28px, 5vw, 40px)', fontWeight: 800 }}>
               Bonjour {firstName}
             </h1>
-            <p style={{ marginTop: 8, fontSize: 18 }}>Voici où en sont vos candidatures.</p>
+            <p style={{ marginTop: 8, fontSize: 18 }}>
+              Suivez vos candidatures, vos formations et les opportunités qui vous correspondent.
+            </p>
           </div>
-          <Button href={routes.offers}>Voir les offres</Button>
+          <div className="dashboard-hero__actions">
+            <Button href={routes.offers}>Explorer les offres</Button>
+            <Button href={routes.candidate.profile} variant="outline">
+              Mon profil
+            </Button>
+            <Button href={routes.candidate.notifications} variant="outline">
+              Notifications{unreadNotifications ? ` (${unreadNotifications})` : ''}
+            </Button>
+          </div>
         </PageContainer>
       </section>
+      <PageContainer className="dashboard-metrics" as="section" aria-label="Mes repères">
+        <article className="dashboard-metric dashboard-metric--accent">
+          <span>Candidatures</span>
+          <strong>{applications.length}</strong>
+          <small>suivies récemment</small>
+        </article>
+        <article className="dashboard-metric">
+          <span>Activités</span>
+          <strong>{registrations.length}</strong>
+          <small>inscriptions en cours</small>
+        </article>
+        <article className="dashboard-metric">
+          <span>Parcours</span>
+          <strong>{enrollments.length}</strong>
+          <small>formations engagées</small>
+        </article>
+        <article className="dashboard-metric dashboard-metric--progress">
+          <span>Profil</span>
+          <strong>{profileCompletion}%</strong>
+          <small>à compléter pour être visible</small>
+        </article>
+      </PageContainer>
       <PageContainer
+        className="dashboard-layout"
         as="section"
         style={{
           marginTop: 'clamp(32px, 5vw, 48px)',
@@ -99,7 +152,7 @@ export async function CandidateDashboardPage() {
           alignItems: 'flex-start',
         }}
       >
-        <div style={{ flex: '2 1 560px', minWidth: 0 }}>
+        <div className="dashboard-primary" style={{ flex: '2 1 560px', minWidth: 0 }}>
           <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 0 }}>
             Mes candidatures
           </h2>
@@ -247,6 +300,16 @@ export async function CandidateDashboardPage() {
           </Button>
 
           <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 40 }}>
+            Mon orientation
+          </h2>
+          <p className="text-muted" style={{ marginTop: 8 }}>
+            Explorez les métiers possibles et les compétences à renforcer dans votre domaine.
+          </p>
+          <Button href={routes.orientation} variant="outline" style={{ marginTop: 16 }}>
+            Voir mes débouchés
+          </Button>
+
+          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 40 }}>
             Mes publications
           </h2>
           <p className="text-muted" style={{ marginTop: 8 }}>
@@ -257,6 +320,7 @@ export async function CandidateDashboardPage() {
           </Button>
         </div>
         <aside
+          className="dashboard-side dashboard-profile-panel"
           style={{
             flex: '1 1 300px',
             maxWidth: 380,
@@ -266,7 +330,13 @@ export async function CandidateDashboardPage() {
             boxSizing: 'border-box',
           }}
         >
-          <h3 style={{ fontSize: 20, fontWeight: 700 }}>Mon profil</h3>
+          <div className="dashboard-profile-panel__header">
+            <div>
+              <p className="dashboard-kicker dashboard-kicker--dark">Visibilité</p>
+              <h3 style={{ fontSize: 20, fontWeight: 700 }}>Mon profil</h3>
+            </div>
+            <strong className="dashboard-profile-panel__score">{profileCompletion}%</strong>
+          </div>
           <p className="text-muted" style={{ marginTop: 4, fontSize: 14 }}>
             Un profil complet est plus visible des recruteurs.
           </p>
@@ -291,18 +361,18 @@ export async function CandidateDashboardPage() {
                 >
                   {item.done ? (
                     <>
-                      <circle cx="8" cy="8" r="8" fill="#FF6A00" />
+                      <circle cx="8" cy="8" r="8" fill="#FFB003" />
                       <path
                         d="M4.5 8.3l2.3 2.3L11.5 6"
                         fill="none"
-                        stroke="#2A2522"
+                        stroke="#001D25"
                         strokeWidth="1.8"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       />
                     </>
                   ) : (
-                    <circle cx="8" cy="8" r="7" fill="none" stroke="#A8A29E" strokeWidth="1.5" />
+                    <circle cx="8" cy="8" r="7" fill="none" stroke="#00A585" strokeWidth="1.5" />
                   )}
                 </svg>
                 <div>

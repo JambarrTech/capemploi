@@ -1,9 +1,18 @@
 import { db } from '@/lib/db';
+import { getSession } from '@/lib/auth/session';
 import { Button, PageContainer } from '@/components/ui';
 import { OfferCard } from '@/features/offers/components/OfferCard';
 import { initialsFor, offerTypeLabels, relativeTime } from '@/lib/format';
 
-const OFFER_TYPES = new Set(['EMPLOI', 'STAGE', 'ALTERNANCE', 'FREELANCE']);
+const OFFER_TYPES = new Set([
+  'EMPLOI',
+  'STAGE',
+  'ALTERNANCE',
+  'FREELANCE',
+  'STAGE_VACANCES',
+  'JOB_ETUDIANT',
+  'MISSION_FREELANCE_ETUDIANTE',
+]);
 
 function first(value: string | string[] | undefined): string {
   return (Array.isArray(value) ? value[0] : value)?.trim() ?? '';
@@ -35,12 +44,29 @@ export async function OffersPage({
         }
       : {}),
     ...(city ? { city: { contains: city, mode: 'insensitive' as const } } : {}),
-    ...(type ? { type: type as 'EMPLOI' | 'STAGE' | 'ALTERNANCE' | 'FREELANCE' } : {}),
+    ...(type
+      ? {
+          type: type as
+            | 'EMPLOI'
+            | 'STAGE'
+            | 'ALTERNANCE'
+            | 'FREELANCE'
+            | 'STAGE_VACANCES'
+            | 'JOB_ETUDIANT'
+            | 'MISSION_FREELANCE_ETUDIANTE',
+        }
+      : {}),
   };
 
+  const session = await getSession();
   const offers = await db().offer.findMany({
     where,
-    include: { company: { select: { name: true, status: true } } },
+    include: {
+      company: { select: { name: true, status: true } },
+      ...(session?.role === 'CANDIDATE'
+        ? { favoritedBy: { where: { userId: session.id }, select: { id: true } } }
+        : {}),
+    },
     orderBy: { createdAt: 'desc' },
     take: 50,
   });
@@ -75,6 +101,9 @@ export async function OffersPage({
             <option value="STAGE">Stage</option>
             <option value="ALTERNANCE">Alternance</option>
             <option value="FREELANCE">Freelance</option>
+            <option value="STAGE_VACANCES">Stage de vacances</option>
+            <option value="JOB_ETUDIANT">Job étudiant</option>
+            <option value="MISSION_FREELANCE_ETUDIANTE">Mission freelance étudiante</option>
           </select>
           <Button type="submit" style={{ padding: '0 28px' }}>
             Filtrer
@@ -113,6 +142,7 @@ export async function OffersPage({
                 verified={item.company.status === 'VERIFIED'}
                 createdAt={item.createdAt}
                 isClosed={item.status === 'CLOSED'}
+                initiallySaved={'favoritedBy' in item && item.favoritedBy.length > 0}
               />
             ))}
           </ul>

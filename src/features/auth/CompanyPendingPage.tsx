@@ -45,11 +45,11 @@ export function CompanyPendingPage() {
                 viewBox="0 0 16 16"
                 aria-hidden="true"
               >
-                <circle cx="8" cy="8" r="8" fill="#FF6A00" />
+                <circle cx="8" cy="8" r="8" fill="#FFB003" />
                 <path
                   d="M4.5 8.3l2.3 2.3L11.5 6"
                   fill="none"
-                  stroke="#2A2522"
+                  stroke="#001D25"
                   strokeWidth="1.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -70,7 +70,7 @@ export function CompanyPendingPage() {
                 viewBox="0 0 16 16"
                 aria-hidden="true"
               >
-                <circle cx="8" cy="8" r="7" fill="#FFF1E6" stroke="#FF6A00" strokeWidth="2" />
+                <circle cx="8" cy="8" r="7" fill="#FBF2D5" stroke="#FFB003" strokeWidth="2" />
               </svg>
               <div>
                 <p style={{ fontWeight: 600 }}>Vérification du NINEA et du RCCM</p>
@@ -87,7 +87,7 @@ export function CompanyPendingPage() {
                 viewBox="0 0 16 16"
                 aria-hidden="true"
               >
-                <circle cx="8" cy="8" r="7" fill="none" stroke="#A8A29E" strokeWidth="1.5" />
+                <circle cx="8" cy="8" r="7" fill="none" stroke="#00A585" strokeWidth="1.5" />
               </svg>
               <div>
                 <p style={{ fontWeight: 600 }}>Compte entreprise activé</p>

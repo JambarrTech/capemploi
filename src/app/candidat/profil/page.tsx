@@ -19,6 +19,14 @@ export default async function Page() {
       bio: true,
       skills: true,
       cvUrl: true,
+      schoolName: true,
+      studyLevel: true,
+      studyField: true,
+      graduationYear: true,
+      degreeName: true,
+      availability: true,
+      interests: true,
+      aiConsentAt: true,
     },
   });
 
@@ -32,6 +40,14 @@ export default async function Page() {
         bio: user?.bio ?? '',
         skills: (user?.skills ?? []).join(', '),
         cvUrl: user?.cvUrl ?? '',
+        schoolName: user?.schoolName ?? '',
+        studyLevel: user?.studyLevel ?? '',
+        studyField: user?.studyField ?? '',
+        graduationYear: user?.graduationYear ? String(user.graduationYear) : '',
+        degreeName: user?.degreeName ?? '',
+        availability: user?.availability ?? '',
+        interests: (user?.interests ?? []).join(', '),
+        aiConsent: Boolean(user?.aiConsentAt),
       }}
     />
   );

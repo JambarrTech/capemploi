@@ -42,6 +42,9 @@ if (!isDev) {
 }
 
 const nextConfig = {
+  // Produit un serveur autonome : l'image Docker de production ne contient
+  // que les fichiers réellement nécessaires à l'exécution.
+  output: 'standalone',
   reactStrictMode: true,
   poweredByHeader: false,
   turbopack: {

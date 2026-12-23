@@ -13,7 +13,7 @@ export function VerifiedBadge({ children = 'Vérifiée', style }: VerifiedBadgeP
         <path
           d="M3 8.5l3.2 3.2L13 5"
           fill="none"
-          stroke="#B04400"
+          stroke="#007A63"
           strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"

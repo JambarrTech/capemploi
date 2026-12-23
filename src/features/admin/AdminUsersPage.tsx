@@ -2,6 +2,7 @@ import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
 import { Badge, Chip } from '@/components/ui';
 import { formatDate, roleLabels } from '@/lib/format';
+import { AdminModerationActions } from './components/AdminModerationActions';
 
 function first(value: string | string[] | undefined): string {
   return (Array.isArray(value) ? value[0] : value)?.trim() ?? '';
@@ -15,12 +16,12 @@ export async function AdminUsersPage({
   const params = (await searchParams) ?? {};
   const roleParam = first(params.role).toUpperCase();
   const statusParam = first(params.status).toUpperCase();
-  const role = ['CANDIDATE', 'COMPANY', 'ADMIN'].includes(roleParam) ? roleParam : '';
+  const role = ['CANDIDATE', 'COMPANY', 'ADMIN', 'MODERATOR'].includes(roleParam) ? roleParam : '';
   const status = ['ACTIVE', 'SUSPENDED'].includes(statusParam) ? statusParam : '';
 
   const users = await db().user.findMany({
     where: {
-      ...(role ? { role: role as 'CANDIDATE' | 'COMPANY' | 'ADMIN' } : {}),
+      ...(role ? { role: role as 'CANDIDATE' | 'COMPANY' | 'ADMIN' | 'MODERATOR' } : {}),
       ...(status ? { status: status as 'ACTIVE' | 'SUSPENDED' } : {}),
     },
     orderBy: { createdAt: 'desc' },
@@ -86,12 +87,13 @@ export async function AdminUsersPage({
               <th scope="col">Inscrit le</th>
               <th scope="col">Activité</th>
               <th scope="col">Statut</th>
+              <th scope="col" style={{ textAlign: 'right' }}>Actions</th>
             </tr>
           </thead>
           <tbody>
             {users.length === 0 ? (
               <tr>
-                <td colSpan={5} className="text-muted">
+                <td colSpan={6} className="text-muted">
                   Aucun utilisateur.
                 </td>
               </tr>
@@ -116,6 +118,15 @@ export async function AdminUsersPage({
                     <Badge tone={u.status === 'ACTIVE' ? 'solid' : 'dark'}>
                       {u.status === 'ACTIVE' ? 'Actif' : 'Suspendu'}
                     </Badge>
+                  </td>
+                  <td style={{ textAlign: 'right' }}>
+                    <AdminModerationActions
+                      endpoint={`/api/admin/users/${u.id}`}
+                      actions={[
+                        { label: 'Activer', status: 'ACTIVE' },
+                        { label: 'Suspendre', status: 'SUSPENDED', variant: 'outline' },
+                      ]}
+                    />
                   </td>
                 </tr>
               ))

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
-import { Button, Field, PageContainer } from '@/components/ui';
+import { PageContainer } from '@/components/ui';
+import { PostEditorForm } from '@/features/community/PostEditorForm';
 
 export function CompanyNewPostPage() {
   return (
@@ -29,29 +30,7 @@ export function CompanyNewPostPage() {
               boxSizing: 'border-box',
             }}
           >
-            <Field label="Catégorie">
-              <select className="input">
-                <option>Forum</option>
-                <option>Projet</option>
-                <option>Question</option>
-                <option>Hackathon</option>
-              </select>
-            </Field>
-            <Field label="Titre">
-              <input className="input" type="text" />
-            </Field>
-            <Field label="Contenu">
-              <textarea
-                className="input"
-                style={{ height: 200, padding: '12px 16px', resize: 'vertical' }}
-              />
-            </Field>
-            <div style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-              <Button href={routes.community}>Publier</Button>
-              <Button href={routes.company.dashboard} variant="outline">
-                Annuler
-              </Button>
-            </div>
+            <PostEditorForm cancelHref={routes.company.dashboard} />
           </div>
         </div>
       </PageContainer>

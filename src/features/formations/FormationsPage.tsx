@@ -2,6 +2,7 @@ import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
 import { Button, Chip, PageContainer, Pill } from '@/components/ui';
 import { pathwayLevelLabels } from '@/lib/format';
+import { certificationPreparations } from '@/lib/certifications/catalog';
 
 const LEVELS = ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'] as const;
 
@@ -192,6 +193,30 @@ export async function FormationsPage({
             ))}
           </ul>
         )}
+      </PageContainer>
+
+      <PageContainer as="section" className="certifications-section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Préparation aux certifications</p>
+            <h2>Préparez vos prochaines étapes</h2>
+          </div>
+        </div>
+        <p className="text-muted certifications-intro">
+          Ces fiches indiquent les compétences à travailler. Les organismes, dates, coûts et modalités
+          d’examen seront affichés après validation par CAP EMPLOI.
+        </p>
+        <div className="certification-grid">
+          {certificationPreparations.map((item) => (
+            <article key={item.id} className="certification-card">
+              <span>{item.domain}</span>
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
+              <p className="orientation-tags">{item.skills.join(' · ')}</p>
+              <ol>{item.preparation.map((step) => <li key={step}>{step}</li>)}</ol>
+            </article>
+          ))}
+        </div>
       </PageContainer>
     </>
   );

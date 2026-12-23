@@ -32,7 +32,7 @@ export function CandidateRow({
         </div>
       </td>
       <td>
-        <Pill>Candidat</Pill>
+        <Pill>Étudiant / élève</Pill>
       </td>
       <td>{joinedAt}</td>
       <td>{applications}</td>

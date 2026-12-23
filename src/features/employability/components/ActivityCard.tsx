@@ -14,6 +14,12 @@ export interface ActivityCardData {
   alreadyRegistered: boolean;
   capacity?: number | null;
   registeredCount?: number;
+  organizer?: string | null;
+  deadline?: Date | string | null;
+  eligibility?: string | null;
+  prize?: string | null;
+  registrationUrl?: string | null;
+  resultsUrl?: string | null;
 }
 
 function IconPin() {
@@ -57,6 +63,12 @@ export function ActivityCard({
   alreadyRegistered,
   capacity,
   registeredCount = 0,
+  organizer,
+  deadline,
+  eligibility,
+  prize,
+  registrationUrl,
+  resultsUrl,
 }: ActivityCardData & { day: string; month: string }) {
   const isOnline = /en ligne|online|visi/i.test(location);
   const remaining = typeof capacity === 'number' ? Math.max(0, capacity - registeredCount) : null;
@@ -100,7 +112,16 @@ export function ActivityCard({
 
       <p className="text-muted" style={{ fontSize: 14, margin: 0 }}>
         {formatDate(date)}
+        {organizer ? ` · ${organizer}` : ''}
       </p>
+
+      {(deadline || eligibility || prize) && (
+        <div className="activity-card__details">
+          {deadline && <p><strong>Inscription avant le {formatDate(deadline)}</strong></p>}
+          {eligibility && <p>{eligibility}</p>}
+          {prize && <p><strong>Récompense :</strong> {prize}</p>}
+        </div>
+      )}
 
       <div className="listing-card__footer">
         <span className={`activity-card__places${isFull ? ' is-full' : ''}`}>
@@ -117,6 +138,16 @@ export function ActivityCard({
           alreadyRegistered={alreadyRegistered}
           isFull={isFull}
         />
+        {registrationUrl ? (
+          <a href={registrationUrl} target="_blank" rel="noreferrer" className="activity-card__external-link">
+            Informations externes
+          </a>
+        ) : null}
+        {resultsUrl ? (
+          <a href={resultsUrl} target="_blank" rel="noreferrer" className="activity-card__external-link">
+            Voir les résultats
+          </a>
+        ) : null}
       </div>
     </Reveal>
   );

@@ -207,7 +207,7 @@ export function FormationDetailPage({
                 Se connecter pour s’inscrire
               </Button>
               <p className="text-muted" style={{ marginTop: 12, fontSize: 14 }}>
-                Il faut un compte candidat pour suivre ce parcours.
+                Il faut un compte étudiant / élève pour suivre ce parcours.
               </p>
             </>
           )}

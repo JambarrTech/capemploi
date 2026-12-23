@@ -21,7 +21,7 @@ export const faqs: Faq[] = [
   {
     question: 'Comment sont vérifiées les entreprises ?',
     answer:
-      "Chaque entreprise s'inscrit avec son NINEA. L'équipe JobsInc vérifie le dossier avant l'activation du compte.",
+      "Chaque entreprise s'inscrit avec son NINEA. L'équipe CAP EMPLOI vérifie le dossier avant l'activation du compte.",
   },
   {
     question: 'La plateforme est-elle gratuite pour les candidats ?',

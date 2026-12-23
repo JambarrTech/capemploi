@@ -8,7 +8,7 @@ import { signupSchema } from '@/lib/validation/schemas';
 export async function POST(request: Request) {
   return runApi(request, async () => {
     const ip = clientIp(request);
-    rateLimit(`signup:${ip}`, 5, 15 * 60 * 1000);
+    await rateLimit(`signup:${ip}`, 5, 15 * 60 * 1000);
 
     const data = await parseBody(request, signupSchema);
 
@@ -27,12 +27,16 @@ export async function POST(request: Request) {
           passwordHash,
           phone: data.phone,
           city: data.city,
+          schoolName: data.schoolName,
+          studyLevel: data.studyLevel,
+          studyField: data.studyField,
+          graduationYear: data.graduationYear,
           role: 'CANDIDATE',
         },
         include: { company: true },
       });
 
-      await createSession(user.id, new URL(request.url).protocol === 'https:');
+      await createSession(user.id);
       const sessionUser = toSessionUser(user);
 
       return json({ user: sessionUser, redirectTo: homeForUser(sessionUser) }, { status: 201 });
@@ -61,7 +65,7 @@ export async function POST(request: Request) {
       include: { company: true },
     });
 
-    await createSession(user.id, new URL(request.url).protocol === 'https:');
+    await createSession(user.id);
     const sessionUser = toSessionUser(user);
 
     return json(

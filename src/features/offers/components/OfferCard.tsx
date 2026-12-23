@@ -19,6 +19,7 @@ export interface OfferCardData {
   skills?: string[];
   isClosed?: boolean;
   createdAt?: Date | string;
+  initiallySaved?: boolean;
 }
 
 function isRecent(date?: Date | string) {
@@ -86,6 +87,7 @@ export function OfferCard({
   skills = [],
   isClosed = false,
   createdAt,
+  initiallySaved = false,
 }: OfferCardData) {
   const label = typeLabel ?? type;
   const href = routes.offerDetail(id);
@@ -164,7 +166,7 @@ export function OfferCard({
 
       <div className="listing-card__footer">
         <div className="listing-card__footer-left">
-          <FavoriteButton offerId={id} />
+          <FavoriteButton offerId={id} initialSaved={initiallySaved} />
           <span className="listing-card__time">
             <IconClock />
             Publiée {postedAgo.replace(/^il y a\s+/i, '')}

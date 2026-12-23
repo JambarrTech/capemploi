@@ -14,6 +14,7 @@ enum Role {
   CANDIDATE
   COMPANY
   ADMIN
+  MODERATOR
 }
 
 enum UserStatus {
@@ -32,6 +33,9 @@ enum OfferType {
   STAGE
   ALTERNANCE
   FREELANCE
+  STAGE_VACANCES
+  JOB_ETUDIANT
+  MISSION_FREELANCE_ETUDIANTE
 }
 
 enum OfferStatus {
@@ -65,6 +69,7 @@ enum ActivityType {
   FORMATION
   JOB_DATING
   HACKATHON
+  CONCOURS
 }
 
 enum ActivityStatus {
@@ -102,6 +107,20 @@ enum ReviewStatus {
   TO_REVISE
 }
 
+enum NotificationKind {
+  APPLICATION
+  OFFER_ALERT
+  ACTIVITY
+  FORMATION
+  SYSTEM
+}
+
+enum CvDocumentStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
 model User {
   id                    String                 @id @default(cuid())
   email                 String                 @unique
@@ -115,6 +134,15 @@ model User {
   bio                   String?
   skills                String[]               @default([])
   cvUrl                 String?
+  schoolName            String?
+  studyLevel            String?
+  studyField            String?
+  graduationYear        Int?
+  degreeName            String?
+  availability          String?
+  interests             String[]               @default([])
+  aiConsentAt           DateTime?
+  aiConsentVersion      String?
   company               Company?
   sessions              Session[]
   applications          Application[]
@@ -124,10 +152,16 @@ model User {
   createdPathways       Pathway[]              @relation("PathwayCreator")
   enrollments           PathwayEnrollment[]
   cvDiagnostics         CvDiagnostic[]
+  favoriteOffers        FavoriteOffer[]
+  offerAlerts           OfferAlert[]
+  notifications         Notification[]
+  cvDocuments           CvDocument[]
+  auditLogs             AuditLog[]
   createdAt             DateTime               @default(now())
   updatedAt             DateTime               @updatedAt
 
   @@index([role, status])
+  @@index([studyField])
 }
 
 model Company {
@@ -165,9 +199,15 @@ model Offer {
   profile      String
   conditions   String?
   salary       String?
+  duration     String?
+  hoursPerWeek Int?
+  remote       Boolean         @default(false)
+  minimumAge   Int?
+  studentCharterAccepted Boolean @default(false)
   deadline     DateTime?
   status       OfferStatus     @default(PUBLISHED)
   applications Application[]
+  favoritedBy   FavoriteOffer[]
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
 
@@ -225,6 +265,7 @@ model Post {
   content   String
   status    PostStatus   @default(PUBLISHED)
   reports   Int          @default(0)
+  moderationReason String?
   eventDate DateTime?
   location  String?
   createdAt DateTime     @default(now())
@@ -244,6 +285,12 @@ model Activity {
   date          DateTime
   location      String
   capacity      Int?
+  organizer     String?
+  deadline      DateTime?
+  eligibility   String?
+  prize         String?
+  registrationUrl String?
+  resultsUrl      String?
   status        ActivityStatus         @default(PUBLISHED)
   registrations ActivityRegistration[]
   pathwaySteps  PathwayStep[]
@@ -355,4 +402,75 @@ model CvDiagnostic {
   createdAt      DateTime @default(now())
 
   @@index([userId, createdAt])
+}
+
+model FavoriteOffer {
+  id        String   @id @default(cuid())
+  userId    String
+  offerId   String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  offer     Offer    @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, offerId])
+  @@index([userId, createdAt])
+}
+
+model OfferAlert {
+  id        String   @id @default(cuid())
+  userId    String
+  query     String?
+  city      String?
+  type      OfferType?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, active])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  kind      NotificationKind
+  title     String
+  body      String
+  href      String?
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+model CvDocument {
+  id           String           @id @default(cuid())
+  userId       String
+  storageKey   String           @unique
+  filename     String
+  mimeType     String
+  sizeBytes    Int
+  status       CvDocumentStatus @default(DRAFT)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  ipHash     String?
+  createdAt  DateTime @default(now())
+
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId, createdAt])
+  @@index([action, createdAt])
 }
